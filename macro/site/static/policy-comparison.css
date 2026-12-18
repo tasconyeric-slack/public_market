@@ -44,3 +44,58 @@
   .policy-diff-row .diff-label { background: var(--surface-soft); }
   .diff-caption { display: block; color: var(--muted); }
 }
+.wording-heading h1 { margin-bottom: 1.5rem; }
+.wording-comparison { margin-bottom: 3rem; }
+.wording-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.wording-intro h2 { margin: 0 0 .85rem; }
+.wording-legend { display: flex; gap: .5rem; margin: 0 0 .85rem; font-size: .875rem; }
+.wording-comparison del {
+  background: #fbe6e1;
+  color: #7d2b23;
+  text-decoration-thickness: 1px;
+}
+.wording-comparison ins {
+  background: #dff0e9;
+  color: #155d48;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.wording-legend :is(del,ins) { padding: .1rem .4rem; border-radius: .2rem; }
+.wording-documents, .wording-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wording-documents {
+  border: 1px solid #dce3e9;
+  border-radius: 7px 7px 0 0;
+  background: #f3f6f9;
+}
+@media (min-width: 691px) {
+  .wording-documents { position: sticky; top: 106px; z-index: 2; }
+}
+.wording-documents a {
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  padding: .85rem 1rem;
+  text-decoration: none;
+}
+.wording-documents a:hover small { text-decoration: underline; }
+.wording-documents :is(span,small), .wording-side-label { color: #46576a; font-size: .84rem; }
+.wording-documents small { margin-left: auto; color: var(--accent); }
+.wording-documents a + a, .wording-cell + .wording-cell { border-left: 1px solid #dce3e9; }
+.wording-row { border: solid #dce3e9; border-width: 0 1px 1px; }
+.wording-cell { min-width: 0; padding: 1rem; }
+.wording-cell p { font-size: 1rem; line-height: 1.85; margin: 0; overflow-wrap: anywhere; }
+.wording-empty { color: #46576a; font-size: .875rem; }
+.wording-side-label { display: none; }
+.wording-more summary { cursor: pointer; color: var(--accent); padding-block: .85rem; }
+.wording-more .wording-row:first-of-type { border-top-width: 1px; }
+@media (max-width: 690px) {
+  .wording-documents a { padding: .65rem; display: grid; }
+  .wording-documents small { margin-left: 0; }
+  .wording-row { grid-template-columns: 1fr; }
+  .wording-cell { padding: .65rem .8rem; }
+  .wording-cell + .wording-cell { border-left: none; border-top: 1px dashed #dce3e9; }
+  .wording-side-label { display: block; }
+  .wording-row + .wording-row { margin-top: .7rem; border-top-width: 1px; }
+}

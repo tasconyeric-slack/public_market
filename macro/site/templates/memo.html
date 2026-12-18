@@ -3,13 +3,15 @@
 {% block body %}
 <div class="memo-head">
   <div>
-    <div class="eyebrow">{{ t('nav.memo') }}{% if baseline %} · {{ t('memo.baseline_asof', date=baseline.as_of|date) }}{% endif %}</div>
+    <div class="eyebrow">{{ '中国宏观 · 深度研究' if embedded else t('nav.memo') }}{% if baseline and not embedded %} · {{ t('memo.baseline_asof', date=baseline.as_of|date) }}{% endif %}</div>
     <h1>{{ case.question }}</h1>
-    <p class="small muted printonly">{{ t('memo.print_line', url=meta.canonical, date=built_at|date) }}</p>
+{% if embedded %}<p class="small"><a href="data-prices.html#metric-cn_ppi_yoy">{{ prices_now.SUMMARY }}</a> <a href="index.html">查看最新宏观判断 →</a></p>
+<p class="small muted">下文保留 {{ judgment_doc.as_of|date }} 形成判断时的证据与推理。</p>{% endif %}
+    {% if not embedded %}<p class="small muted printonly">{{ t('memo.print_line', url=meta.canonical, date=built_at|date) }}</p>{% endif %}
   </div>
   <button type="button" class="printbtn mr-btn" data-print>{{ t('memo.print') }}</button>
 </div>
-<p><a class="more" href="research.html">{{ t('research.title') }} ›</a></p>
+<p><a class="more" href="research.html">← {{ '宏观月报' if loc == 'zh' else t('research.title') }}</a></p>
 {% if memo %}
 <div class="memo-layout">
 <article class="memo">{{ memo }}</article>
@@ -21,13 +23,13 @@
     <dl>
       <dt>{{ t('home.fig.confidence') }}</dt><dd>{{ confidence_label }}</dd>
       <dt>{{ t('home.fig.status') }}</dt><dd>{{ status_label }}</dd>
-      <dt>{{ t('home.fig.evidence_as_of') }}</dt><dd>{{ evidence_as_of|when }}</dd>
+      {% if not embedded %}<dt>{{ t('home.fig.evidence_as_of') }}</dt><dd>{{ evidence_as_of|when }}</dd>{% endif %}
     </dl>
   </div>
   <nav class="report-toc" data-report-toc hidden aria-label="{{ t('nav.memo') }}">
     <details><summary class="report-toc-title">{{ t('jp.toc_label') }}</summary><ol></ol></details>
   </nav>
-  <nav class="memo-links" aria-label="{{ t('nav.memo') }}"><a href="evidence.html">{{ t('nav.evidence') }} ›</a><a href="updates.html">{{ t('nav.updates') }} ›</a><a href="charts.html">{{ t('nav.charts') }} ›</a></nav>
+  <nav class="memo-links" aria-label="{{ t('nav.memo') }}"><a href="evidence.html">{{ t('nav.evidence') }} ›</a><a href="charts.html">{{ t('nav.charts') }} ›</a></nav>
 </aside>
 </div>
 <section class="memo-refs" aria-labelledby="refs">
@@ -40,10 +42,10 @@
       {% for line in r.prov_all[:3] %}<span class="prov-line">{{ line }}</span> {% endfor %}
       {% if r.prov_all|length > 3 %}<span class="muted small">{{ t('claim.more_sources', n=r.prov_all|length - 3) }}</span>{% endif %}
       <a class="more small" href="evidence.html#{{ r.id }}">{{ t('claim.open_evidence') }} ›</a>
-      <details class="lineage"><summary>{{ t('claim.lineage') }}</summary>
+      {% if not embedded %}<details class="lineage"><summary>{{ t('claim.lineage') }}</summary>
         <dl><dt>{{ t('claim.id') }}</dt><dd class="mono">{{ r.id }} · {{ r.type }} · {{ r.hypotheses|join(", ") }}</dd>
         <dt>{{ t('claim.refs') }}</dt><dd>{% for x in r.lineage %}<div class="mono small">{{ x.ref }}{% if x.value is not none %} = {{ x.value }}{% endif %}</div>{% endfor %}</dd></dl>
-      </details>
+      </details>{% endif %}
     </li>
   {% endfor %}
   </ol>

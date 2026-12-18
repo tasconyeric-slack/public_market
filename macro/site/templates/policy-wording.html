@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ asset }}policy-comparison.css">
+{% endblock %}
+{% macro wording(parts, tag, empty_label) -%}
+  {%- for text, changed in parts -%}
+    {%- if changed and tag == 'del' -%}<del>{{ text }}</del>
+    {%- elif changed -%}<ins>{{ text }}</ins>
+    {%- else -%}{{ text }}{%- endif -%}
+  {%- else -%}<span class="wording-empty">{{ empty_label }}</span>
+  {%- endfor -%}
+{%- endmacro %}
+{% macro comparison_rows(rows) %}
+  {% for row in rows %}
+  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}">
+    <div class="wording-cell">
+      <span class="wording-side-label">前次</span>
+      <p>{{ wording(row.before, 'del', '前次无此句') }}</p>
+    </div>
+    <div class="wording-cell">
+      <span class="wording-side-label">本次</span>
+      <p>{{ wording(row.after, 'ins', '本次删去此句') }}</p>
+    </div>
+  </div>
+  {% endfor %}
+{% endmacro %}
+{% block body %}
+<header class="wording-heading"><h1>政策对比</h1></header>
+{% for pair in policy_comparisons %}
+<section class="wording-comparison" id="{{ pair.comparison_id }}" aria-labelledby="{{ pair.comparison_id }}-title">
+  <div class="wording-intro">
+    <h2 id="{{ pair.comparison_id }}-title">{{ pair.title }}</h2>
+    <p class="wording-legend"><del>删去</del> <ins>新增</ins></p>
+  </div>
+  <div class="wording-documents">
+    <a href="{{ pair.before.canonical_url }}"><span>前次发布</span><strong>{{ pair.before.published_at|date }}</strong><small>阅读原文 ↗</small></a>
+    <a href="{{ pair.after.canonical_url }}"><span>本次发布</span><strong>{{ pair.after.published_at|date }}</strong><small>阅读原文 ↗</small></a>
+  </div>
+  {{ comparison_rows(pair.wording|selectattr('changed')|rejectattr('procedural')) }}
+  {% set others = (pair.wording|rejectattr('changed')|list) + (pair.wording|selectattr('changed')|selectattr('procedural')|list) %}
+  {% if others %}
+  <details class="wording-more">
+    <summary>查看沿用措辞与会议安排</summary>
+    {{ comparison_rows(others) }}
+  </details>
+  {% endif %}
+</section>
+{% else %}
+<p>暂无可对照的声明。</p>
+{% endfor %}
+{% endblock %}

@@ -88,13 +88,15 @@ def fmt_date(value, loc: str) -> str:
     return f"{t.year}年{t.month}月{t.day}日" if loc == "zh" else f"{t.day} {MONTHS_EN[t.month - 1]} {t.year}"
 
 
-def fmt_when(value, loc: str) -> str:
+def fmt_when(value, loc: str, *, beijing: bool = False) -> str:
     """'2026-10-14T09:30:00+08:00' -> '14 Oct 2026, 09:30 Beijing' | '2026年10月14日 09:30 北京时间'."""
     t = _stamp(value)
     if t is None:
         return "–"
+    if beijing and t.tzinfo is not None:
+        t = t.tz_convert("Asia/Shanghai")
     s = fmt_date(t, loc)
-    if t.hour or t.minute:
+    if t.hour or t.minute or (beijing and t.tzinfo is not None):
         clock = t.strftime("%H:%M")
         if t.tzinfo is not None:
             off = t.utcoffset().total_seconds()

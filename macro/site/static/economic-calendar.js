@@ -1,8 +1,7 @@
 /* Progressive enhancement for the China release calendar.
    Events come from the server-rendered list (official releases and dated news / policy occurrences);
    no synthetic dates. Month cells carry names, times and state only; readings open on click or tap. */
-(() => {
-  const root = document.querySelector('[data-calendar-root]');
+window.initMacroCalendar = root => {
   if (!root || root.dataset.calendarReady) return;
   root.dataset.calendarReady = 'true';
   const list = root.querySelector('[data-calendar-source]');
@@ -14,13 +13,24 @@
   const events = Array.from(list.querySelectorAll('[data-calendar-event]')).map(node => ({
     date: node.dataset.date, time: node.dataset.time, status: node.dataset.status, node
   }));
+  const months = new Set([today.slice(0, 7), ...events.map(event => event.date.slice(0, 7))]);
+  function selectMonth(month) {
+    months.add(month);
+    input.replaceChildren(...[...months].sort().map(value => {
+      const [year, number] = value.split('-').map(Number);
+      const label = language === 'zh' ? year + ' 年 ' + number + ' 月'
+        : new Date(Date.UTC(year, number - 1, 1)).toLocaleDateString('en-US', {year:'numeric', month:'long', timeZone:'UTC'});
+      return new Option(label, value);
+    }));
+    input.value = month;
+  }
   const days = {};
   for (const event of events) (days[event.date] ||= []).push(event);
   // Timed events first, in Beijing order; date-only items close the day.
   for (const day of Object.values(days)) day.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
   const upcoming = events.map(event => event.date).filter(date => date >= today).sort();
   let selected = days[today] ? today : (upcoming.find(date => date.slice(0, 7) === today.slice(0, 7)) || today);
-  const statusText = {released: language === 'zh' ? '已发布' : 'Released', upcoming: language === 'zh' ? '即将发布' : 'Upcoming'};
+  const statusText = {elapsed: language === 'zh' ? '排期已过' : 'Scheduled date passed', released: language === 'zh' ? '已发布' : 'Released', upcoming: language === 'zh' ? '即将发布' : 'Upcoming'};
 
   function chip(event, tag) {
     const name = event.node.querySelector('.desk-calendar-name');
@@ -31,7 +41,7 @@
     const dot = document.createElement('i');
     dot.setAttribute('aria-hidden', 'true');
     button.append(dot);
-    if (event.time) {
+    if (event.time && !root.hasAttribute('data-compact')) {
       const time = document.createElement('time');
       time.textContent = event.time;
       button.append(time);
@@ -41,7 +51,7 @@
     if (name.lang) label.lang = name.lang;
     button.append(label);
     button.title = name.textContent.trim();
-    button.setAttribute('aria-label', [event.time, name.textContent.trim(), statusText[event.status]].filter(Boolean).join(' '));
+    button.setAttribute('aria-label', [event.time, name.textContent.trim(), statusText[event.status] || statusText.upcoming].filter(Boolean).join(' '));
     return button;
   }
 
@@ -149,12 +159,13 @@
       const first = events.find(event => event.date.startsWith(input.value));
       selected = first ? first.date : input.value + '-01';
     }
-    for (let i = 0; i < offset; i++) {
+    function spacerCell() {
       const spacer = document.createElement('div');
       spacer.className = 'desk-calendar-cell desk-calendar-blank';
       spacer.setAttribute('aria-hidden', 'true');
       grid.append(spacer);
     }
+    for (let i = 0; i < offset; i++) spacerCell();
     for (let day = 1; day <= count; day++) {
       const date = input.value + '-' + String(day).padStart(2, '0');
       const cell = document.createElement('div');
@@ -186,6 +197,8 @@
       cell.append(counter);
       grid.append(cell);
     }
+    const trailing = (7 - (offset + count) % 7) % 7;
+    for (let i = 0; i < trailing; i++) spacerCell();
     showAgenda();
   }
 
@@ -193,14 +206,15 @@
     const m = input.value.match(/^(\d{4})-(\d{2})$/);
     if (!m) return;
     const value = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1 + delta, 1));
-    input.value = value.getUTCFullYear() + '-' + String(value.getUTCMonth() + 1).padStart(2, '0');
+    selectMonth(value.getUTCFullYear() + '-' + String(value.getUTCMonth() + 1).padStart(2, '0'));
     render();
   }
 
   root.querySelector('[data-calendar-prev]').addEventListener('click', () => changeMonth(-1));
   root.querySelector('[data-calendar-next]').addEventListener('click', () => changeMonth(1));
   input.addEventListener('change', render);
-  if (!input.value) input.value = today.slice(0, 7);
+  selectMonth(today.slice(0, 7));
   render();
   root.classList.add('calendar-enhanced');
-})();
+};
+window.initMacroCalendar(document.querySelector('[data-calendar-root]'));

@@ -6,6 +6,7 @@ not a claim to an independently archived historical vintage. One object serves b
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -171,6 +172,20 @@ def completed_periods(now, config):
     return sorted(periods, key=lambda p: (p['period_end'], p['edition_type']), reverse=True)
 
 
+def load_monthly_reports(directory):
+    """Each completed editorial file publishes one issue for its observation month."""
+    reports = []
+    for path in sorted(directory.glob("*.yaml"), reverse=True):
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", path.stem):
+            raise ValueError(f"Invalid monthly report period: {path.name}")
+        report = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not report.get("title") or not report.get("summary") or not report.get("sections"):
+            raise ValueError(f"Monthly report needs a title, summary and analysis: {path.name}")
+        year, month = map(int, path.stem.split("-"))
+        reports.append({**report, "label": f"{year} 年 {month} 月", "stem": "macro-monthly-" + path.stem})
+    return reports
+
+
 def build_editions(model, history, config, inputs_dir=LIVE_INPUTS):
     if model['preview']:
         return []  # synthetic layout runs must never produce research artifacts
@@ -282,7 +297,15 @@ def edition_context(edition, v):
     i = 0 if loc == 'zh' else 1
     names = {c['metric_id']: c['name'] for c in cards}
     since = edition.get('since_previous')
-    return {**edition, 'title': f"Macro {'Weekly' if edition['edition_type']=='weekly' else 'Monthly'} · {edition['key']}",
+    weekly = edition["edition_type"] == "weekly"
+    if loc == "zh":
+        start = datetime.fromisoformat(edition["period_start"])
+        end = datetime.fromisoformat(edition["period_end"])
+        title = (f"宏观周报 · {start.month}月{start.day}日—{end.month}月{end.day}日"
+                 if weekly else f"{end.year}年{end.month}月宏观月报")
+    else:
+        title = f"Macro {'Weekly' if weekly else 'Monthly'} · {edition['key']}"
+    return {**edition, 'title': title,
             'labels': {k: v[i] for k, v in LABELS.items()},
             'inputs': [{**x, 'mechanism': x['mechanism'][loc], 'kind_label': KIND_LABEL[x['evidence_kind']][i],
                         'triage_label': TRIAGE_LABEL[x['triage']][i],
@@ -290,7 +313,11 @@ def edition_context(edition, v):
             'since': None if since is None else [{**m, 'name': names.get(m['metric_id'], m['metric_id'])} for m in since],
             'takeaway': edition['takeaway'][loc], 'cards': cards,
             'change_cards': [c for c in cards if c['metric_id'] in edition['changes']],
-            'policy_events': [{**e, 'title': e['title'][loc], 'interpretation': e['interpretation'][loc]} for e in edition['policy_events']]}
+            'policy_events': [{**e, 'title': e['title'][loc],
+                               'interpretation': e['interpretation'][loc].replace(
+                                   "这增强了H3日后转强的可能性，但既不改变预先登记的检验，也不改变基线判断。",
+                                   "政策力度能否增强，还要看后续资金安排和信贷需求。"
+                               )} for e in edition['policy_events']]}
 
 
 def write_editions(editions, out):

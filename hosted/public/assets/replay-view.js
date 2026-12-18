@@ -127,11 +127,12 @@ function scenarioView(scenario, language) {
   return `<section class="replay-scenario" data-scenario="${escape(scenario.id)}"><p class="eyebrow">${tr("HISTORICAL T0 SCENARIO · NOT THE OWNER'S THESIS")}</p><h2>${tr("A filing that does answer a Watch Item")}</h2><p class="replay-banner" role="note">${tr("Separately labelled scenario. Its Standing reuses the approved Watch Item wording at an earlier date; it is not Owner-approved and never touches the live thesis.")}</p><dl class="replay-dl"><dt>${tr("Scenario Standing")}</dt><dd>${escape(run.standing.baseline_id)} · ${tr("not Owner-approved")} · <code>${escape(run.standing.baseline_content_sha256.slice(0, 12))}…</code></dd><dt>${tr("T0")}</dt><dd><span class="tabular">${escape(p.effective_at)}</span> · ${tr("reading cutoff {cutoff} · clock {asOf}", { cutoff: run.window.evidence_through, asOf: run.as_of })}</dd><dt>${tr("Why it exists")}</dt><dd>${escape(p.rationale)}</dd><dt>${tr("Hindsight")}</dt><dd>${escape(p.hindsight_note)}</dd><dt>${tr("Point-in-time rule")}</dt><dd>${escape(p.point_in_time_rule)} · ${tr("{count} later filings excluded", { count: run.window.excluded_after_as_of_count })}</dd>${runSummary(run, tr)}</dl>${funnel(run, tr)}<div class="replay-events">${run.events.map(event => eventCard(event, run, ctx, language)).join("")}</div>${rerun ? repeatView(rerun, tr) : ""}</section>`;
 }
 
-export function replayView(replay, language, button) {
+export function replayView(replay, language, button, {compact = false} = {}) {
   const { tr } = helpers(language);
   const run = replay.runs.find(r => !r.supersedes && r.events.some(e => e.stage0.result === "candidate"));
   const rerun = replay.runs.find(r => r !== run && !r.supersedes);
   const reassessment = replay.runs.find(r => r.supersedes);
+  if (compact) return publicReplay(replay, reassessment || run, button, tr);
   const ctx = context(replay);
   const correction = reassessment ? `<section class="replay-correction" role="note"><h2>${tr("Correction")}</h2><p>${tr("The first check classified the Hugging Face 8-K as relevant to W3.1 and W5.1. Checked against the exact Watch Item questions, it answers neither: an acquisition is not disclosed adoption loss, and restrictions on China-origin models are not constraints on NVIDIA's China sales. A reassessment at the same clock recorded it as driver context only. The original record is kept unchanged and annotated.")}</p><p class="field-note">${tr("No investment decision is requested for this event.")}</p></section>` : "";
   return `<div class="workspace-heading"><div><p class="eyebrow">NVIDIA · HISTORICAL REPLAY</p><h1>${tr("Check for Updates, replayed on real NVIDIA filings")}</h1><p>${tr("A recorded run of the check, with the clock set to {asOf}.", { asOf: run.as_of })}</p></div>${button("← NVIDIA Standing Thesis", "baseline", "quiet")}</div><p class="replay-banner" role="note">${tr("Real primary sources from SEC EDGAR, recorded once and replayed here. Viewing it makes no model call. This is separate from the synthetic demo.")}</p>${correction}<section class="standing-card replay-summary">${funnel(run, tr)}<h2>${tr("What was checked")}</h2><dl class="replay-dl"><dt>${tr("Standing Thesis")}</dt><dd>${escape(run.standing.baseline_id)} v${escape(run.standing.version)} · ${tr("Owner-approved baseline")} · <code>${escape(run.standing.baseline_content_sha256.slice(0, 12))}…</code></dd><dt>${tr("Window")}</dt><dd class="tabular">${tr("Filed after the reading cutoff {cutoff}, and accepted by {asOf}", { cutoff: run.window.evidence_through, asOf: run.as_of })}</dd><dt>${tr("Acceptance time")}</dt><dd>${tr("Taken from each filing header (US Eastern, converted to UTC). EDGAR's submissions index reads 4 hours later for both documents; a filing counts only when both readings are before the clock.")}</dd><dt>${tr("Sources")}</dt><dd>${tr("NVIDIA SEC / EDGAR only. NVIDIA Investor Relations blocked automated access, so SEC filings were used.")}</dd>${runSummary(run, tr)}</dl><p class="field-note">${tr("Model-written text below is recorded in English and is not translated.")}</p></section><section class="replay-original"><div class="drivers-head"><h2>${tr("Documents that reached the relevance check")}</h2><span>${tr("{count} events", { count: run.events.length })}</span></div><div class="replay-events">${run.events.map(event => eventCard(event, run, ctx, language)).join("")}</div><details class="replay-noise"><summary>${tr("{count} filings removed at Stage 0 without a fetch or model call", { count: run.structural_noise.length })}</summary>${list(run.structural_noise.map(n => `${escape(n.form)} · ${escape(n.accession)} · <span class="tabular">${escape(n.filing_date)}</span> · ${tr(STAGE0[n.reason] || n.reason)}`))}</details></section>${rerun ? repeatView(rerun, tr) : ""}${reassessment ? `<section class="replay-reassessment"><h2>${tr("Reassessment")}</h2><p>${escape(reassessment.supersedes.reason)}</p><dl class="replay-dl">${runSummary(reassessment, tr)}<dt>${tr("Supersedes")}</dt><dd><code>${escape(reassessment.supersedes.run_id)}</code> · ${tr("Record")} <code>${escape(reassessment.supersedes.record_sha256.slice(0, 12))}…</code> · ${tr("unchanged")}</dd></dl><div class="replay-events">${reassessment.events.map(event => eventCard(event, reassessment, ctx, language)).join("")}</div></section>` : ""}${(replay.scenarios || []).map(s => scenarioView(s, language)).join("")}<section class="baseline-boundaries"><h2>${tr("Limits of this replay")}</h2>${list([
@@ -142,4 +143,31 @@ export function replayView(replay, language, button) {
     tr("Customer, competitor and policy sources are not connected; those Watch Items remain monitoring gaps."),
     tr("Only the Owner can change the Standing Thesis. The live workspace has no automatic monitoring."),
   ])}</section>`;
+}
+
+function publicReplay(replay, reviewed, button, tr) {
+  const changes = {
+    "0001045810-25-000082": [
+      "美国对出口至中国内地、香港、澳门及 D:5 组国家和地区的 H20 级芯片新增许可要求，未设终止日期。",
+      "英伟达预计，2026 财年第一季度与 H20 库存、采购承诺和相关准备有关的费用最高约为 55 亿美元。",
+      "美方给出的理由是防范产品被转用于超级计算机。限制针对特定性能的产品，不能据此推断全部对华销售受限。",
+      "市场准入假设需要连续两个季度的证据。这是首次观察，尚不足以推翻该假设。"
+    ]
+  };
+  const filings = reviewed.events.filter(event => event.sources.length);
+  const scenarios = (replay.scenarios || []).flatMap(scenario =>
+    scenario.runs.flatMap(run => run.events.filter(event => event.stage0.result === "candidate" && event.sources.length)));
+  const card = event => `<article class="driver-card"><div class="card-top">
+    <h3>${escape(event.form)} · ${escape(event.filing_date)}</h3>
+    <span class="pill">${tr(RESULT[event.stage1?.result] || "Not assessed")}</span></div>
+    <p>${event.sources.map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">披露原文 ↗</a>`).join(" · ")}</p>
+    ${changes[event.accession] ? `<details><summary>查看研究记录</summary>${list(changes[event.accession].map(escape))}</details>` : ""}
+  </article>`;
+  return `<div class="workspace-heading"><div><p class="eyebrow">投资逻辑工作流示例</p><h1>回放英伟达披露的证据审阅</h1>
+    <p>沿着原始披露查看新信息支持了哪些判断，哪些问题仍缺少直接证据。</p></div>
+    ${button("← NVIDIA Standing Thesis", "baseline", "quiet")}</div>
+    <section class="replay-original"><h2>披露提供了什么证据</h2>
+    <p>收购计划提供了平台战略的背景。英伟达在中国市场的销售影响仍缺少直接证据。</p>
+    <div class="replay-events">${filings.map(card).join("")}</div></section>
+    ${scenarios.length ? `<section class="replay-scenario"><h2>在历史情景中检验一条假设</h2><div class="replay-events">${scenarios.map(card).join("")}</div></section>` : ""}`;
 }

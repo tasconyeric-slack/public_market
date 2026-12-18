@@ -1,18 +1,18 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
 {% block head %}<link rel="stylesheet" href="{{ asset }}overview.css">{% endblock %}
 {% block body %}
-<div class="overview-meta-bar" id="front-title">
+{% if not embedded %}<div class="overview-meta-bar" id="front-title">
   <div><strong>{{ t('portal.research_portal') }}</strong> · {{ t('portal.public_sources') }}</div>
   <div class="overview-meta-items">
     <span>{{ t('home.fig.evidence_as_of')|colon }}{{ evidence_as_of|when }}</span>
     <span>{{ t('home.fig.refresh')|colon }}{{ refresh_at|when }}</span>
   </div>
-</div>
+</div>{% endif %}
 <section class="overview-lead-grid" aria-labelledby="q">
   <div class="overview-thesis">
-    <p class="eyebrow">{{ t('home.eyebrow') }} · {{ '已签署判断' if loc == 'zh' else 'Signed view' }} · {{ desk.judgment_as_of|date }}</p>
+    <p class="eyebrow">中国宏观总览{% if not embedded %} · {{ '已签署判断' if loc == 'zh' else 'Signed view' }} · {{ desk.judgment_as_of|date }}{% endif %}</p>
     <h1 id="q">{{ case.question }}</h1>
-    {% if view_current is false %}<p class="stale small">{{ t('home.view_stale') }}</p>{% endif %}
+    {% if view_current is false and not embedded %}<p class="stale small">{{ t('home.view_stale') }}</p>{% endif %}
     <p class="overview-verdict">{{ current_view.headline or case.statement }}</p>
     {% if current_view.headline and current_view.body %}
     {% set first, stop, rest = current_view.body.partition('。' if loc == 'zh' else '. ') %}
@@ -20,35 +20,35 @@
     {% if rest or current_view.policy %}
     <details class="overview-reasoning">
       <summary>{{ '判断依据与政策背景' if loc == 'zh' else 'Evidence and policy context' }}</summary>
-      {% if rest %}<p class="overview-synthesis">{{ rest }}</p>{% endif %}
+      {% if rest %}<p class="overview-synthesis">{% if embedded %}{{ prices_now.SUMMARY }}制造业新订单指数为 {{ series.cn_pmi_new_orders.points[-1].value }}。判断需求能否接力，需要结合核心通胀、居民信贷和房地产销售。{% else %}{{ rest }}{% endif %}</p>{% endif %}
       {% if current_view.policy %}<p class="policyline"><span class="tag">{{ t('home.policy_tag') }}</span> {{ current_view.policy }} <a href="evidence.html#policy-context">{{ t('home.policy_link') }} ›</a></p>{% endif %}
     </details>
     {% endif %}
     {% endif %}
     <div class="overview-actions">
-      <a class="mr-btn mr-btn--primary" href="memo.html">{{ t('nav.memo') }}</a>
-      <a class="mr-btn" href="data.html">{{ t('nav.data') }}</a>
+      <a class="mr-btn mr-btn--primary" href="memo.html">深度研究</a>
+      <a class="mr-btn" href="data.html">数据库</a>
       <a class="mr-btn mr-btn--tertiary" href="evidence.html">{{ t('nav.evidence') }} ›</a>
     </div>
   </div>
   <aside class="judgment-card" aria-labelledby="judgment-title">
     <div class="judgment-card-bar">
       <p class="eyebrow" id="judgment-title">{{ t('home.current_view') }}</p>
-      <span class="status-dot">{{ t('desk.judgment_date')|colon }}{{ desk.judgment_as_of|date }}</span>
+      <span class="status-dot">判断日期 {{ desk.judgment_as_of|date }}</span>
     </div>
     <div class="judgment-card-body">
       <div class="judgment-prob"><div class="label">{{ t('home.fig.probability') }}</div><div class="value">{{ prob }}</div></div>
-      <p class="fignote">{{ t('home.prob_note') }}</p>
+      <p class="fignote">研究判断 · 以 5 个百分点为一档</p>
       <dl class="judgment-meta" aria-label="{{ t('home.figures_label') }}">
         <dt>{{ t('home.fig.confidence') }}</dt><dd>{{ confidence_label }}</dd>
         <dt>{{ t('home.fig.status') }}</dt><dd>{{ status_label }}</dd>
       </dl>
-      {% if latest_review %}<div class="judgment-review-line">{% set r = latest_review %}<p class="small"><span class="tag">{{ t('review.status.' ~ r.status) }}</span> {% if r.status in ('approved', 'edited') %}{{ t('review.home_signed', who=r.decision.signed_by, when=r.decision.at|when) }}{% elif r.status == 'rejected' %}{{ t('review.home_rejected', who=r.decision.signed_by) }}{% else %}{{ t('review.home_awaiting') }}{% endif %}</p><a class="change-source" href="updates.html#review-{{ r.id }}">{{ t('review.title') }} ›</a></div>{% endif %}
+      {% if latest_review and not embedded %}<div class="judgment-review-line">{% set r = latest_review %}<p class="small"><span class="tag">{{ t('review.status.' ~ r.status) }}</span> {% if r.status in ('approved', 'edited') %}{{ t('review.home_signed', who=r.decision.signed_by, when=r.decision.at|when) }}{% elif r.status == 'rejected' %}{{ t('review.home_rejected', who=r.decision.signed_by) }}{% else %}{{ t('review.home_awaiting') }}{% endif %}</p><a class="change-source" href="updates.html#review-{{ r.id }}">{{ t('review.title') }} ›</a></div>{% endif %}
     </div>
   </aside>
 </section>
 <div class="overview-strip-section">
-  <div class="reader-snapshot" role="group" aria-label="{{ t('reader.snapshot') }}">{% for k in macro_snapshot %}<a class="reader-indicator" href="data-{{ metrics[k.metric_id].category }}.html#metric-{{ k.metric_id }}"><span>{{ k.name }}</span><strong>{{ '%.1f'|format(k.value) }}<small>{{ k.unit_label }}</small></strong><p>{{ k.period|period }}{% if k.delta is not none %} · {{ '%+.1f'|format(k.delta) }} {{ k.delta_unit }}{% endif %}</p>{{ k.spark or '' }}<small>{{ k.publisher_name }} · {{ k.release_date|date if k.release_date else k.retrieved_at|date }}</small></a>{% endfor %}</div>
+  <div class="reader-snapshot" role="group" aria-label="{{ t('reader.snapshot') }}">{% for k in macro_snapshot %}<a class="reader-indicator" href="data-{{ metrics[k.metric_id].category }}.html#metric-{{ k.metric_id }}"><span>{{ k.name }}</span><strong>{{ '%.1f'|format(k.value) }}<small>{{ k.unit_label }}</small></strong><p>{{ k.period|period }}{% if k.delta is not none %} · {{ '%+.1f'|format(k.delta) }} {{ k.delta_unit }}{% endif %}</p>{{ k.spark or '' }}<small>{{ k.publisher_name }} · {% if k.release_date %}{{ k.release_date|date }}{% endif %}</small></a>{% endfor %}</div>
 </div>
 
 <div class="decision-grid">
@@ -58,7 +58,7 @@
       <div class="title">{{ t('home.target_chart_title') }}</div>
       <div class="sub">{{ t('home.target_chart_sub') }}</div>
       {% if target_chart %}{{ target_chart }}{% else %}<p class="muted small">{{ t('home.awaiting_gdp') }}</p>{% endif %}
-      <div class="meta">{{ t('home.target_meta_html', asof=evidence_as_of|when) }}</div>
+      <div class="meta">{% if not embedded %}{{ t('home.target_meta_html', asof=evidence_as_of|when) }}{% endif %}</div>
     </div>
   </section>
   <section>
@@ -67,11 +67,11 @@
     <div class="rel">
       <div><strong>{{ r.label }}</strong></div>
       <div class="small muted">{{ r.release|when }}</div>
-      {% if r.tests %}<ul class="small">{% for x in r.tests %}<li><a class="mono" href="evidence.html#{{ x.hypothesis }}">{{ x.id }}</a> {{ x.description }} <span class="muted">· {{ t('home.now') }} {{ mx.effect(x.result) }}</span></li>{% endfor %}</ul>
+      {% if r.tests %}<ul class="small">{% for x in r.tests %}<li><a href="evidence.html#{{ x.hypothesis }}">{{ x.description }}</a> <span class="muted">· {{ t('home.now') }} {{ mx.effect(x.result) }}</span></li>{% endfor %}</ul>
       {% else %}<p class="small muted">{{ t('home.context_only') }}</p>{% endif %}
     </div>
     {% else %}<div class="empty">{{ t('home.no_releases') }}</div>{% endfor %}
-    <p class="small muted">{{ t('home.no_single_release_html') }}</p>
+
   </section>
 </div>
 
@@ -88,36 +88,44 @@
     </a>
   {% endfor %}
   </div>
-  <p class="small muted">{{ t('home.states_note') }}</p>
+
 </section>
 
 {# ---- 3. the evidence the analyst chose to show ---- #}
 <section aria-labelledby="ke">
   <div class="section-heading"><span class="section-number">02</span><div><h2 id="ke">{{ t('home.key_evidence') }}</h2></div></div>
-  <p class="small muted">{{ t('home.key_evidence_note') }}</p>
+
+  {% macro indicator(key, label, suffix, digits=1) %}
+    {% set item = series[key] %}{% set last = item.points[-1] %}
+    <a href="data-{{ item.category }}.html#metric-{{ key }}">{{ last.period|period }}{{ label }} {{ ('%.' ~ digits ~ 'f')|format(last.value) }}{{ suffix }}</a>
+  {% endmacro %}
   <div class="grid2 evidence-panels">
     <div class="panel">
       <h3>{{ t('home.evidence_for') }}</h3>
-      {% for it in top_for %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}
+      {% if embedded %}<p class="claim"><a href="data-prices.html#metric-cn_ppi_yoy">{{ prices_now.SUMMARY }}</a></p>
+      <p class="claim">{{ indicator('deflator','隐含 GDP 平减指数同比','%') }}。平减指数覆盖国内生产的最终产品和服务，可用来判断价格回升是否超出工业品范围。</p>
+      <p class="claim">{{ indicator('cn_ppi_producer_yoy','生产资料价格同比','%') }}，{{ indicator('cn_ppi_consumer_yoy','生活资料价格同比','%') }}。两者的差距反映上游涨价向终端传导的程度。</p>{% else %}{% for it in top_for %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}{% endif %}
     </div>
     <div class="panel">
       <h3>{{ t('home.evidence_against') }}</h3>
-      {% for it in top_against %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}
+      {% if embedded %}<p class="claim">{{ indicator('cn_core_cpi_yoy','核心 CPI 同比','%') }}。剔除食品和能源后，消费端提价能力仍然有限。</p>
+      <p class="claim">{{ indicator('cn_pmi_new_orders','制造业新订单指数','') }}，{{ indicator('cn_pmi_output_price','出厂价格指数','') }}。两项指数均以 50 为扩张与收缩的分界。</p>
+      <p class="claim">{{ indicator('cn_loans_hh_mlt_ytd','住户中长期贷款年内累计新增',' 亿元',2) }}，{{ indicator('cn_property_sales_area_ytd_yoy','商品房销售面积累计同比','%') }}。居民加杠杆与住房需求仍是内需修复的关键。</p>{% else %}{% for it in top_against %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}{% endif %}
     </div>
   </div>
 </section>
 
 {# ---- 4. policy: what is announced versus what has shown up in data ---- #}
 <section aria-labelledby="recent-changes">
-  <div class="section-heading"><span class="section-number">03</span><div><h2 id="recent-changes">{{ t('portal.changed') }}</h2><p>{{ t('portal.changed_note') }}</p></div><a class="mr-btn mr-btn--tertiary" href="updates.html">{{ t('portal.view_history') }} ›</a></div>
+  <div class="section-heading"><span class="section-number">03</span><div><h2 id="recent-changes">{{ t('portal.changed') }}</h2></div></div>
   <div class="overview-developments">
     <div>
-      <header class="news-heading"><h2>{{ t('desk.releases_title') }}</h2><a class="mr-btn mr-btn--tertiary" href="daily.html#released">{{ t('portal.daily_title') }} ›</a></header>
+      <header class="news-heading"><h2>{{ t('desk.releases_title') }}</h2><a class="mr-btn mr-btn--tertiary" href="/today/#calendar">宏观日历 ›</a></header>
       <div class="release-ledger">
       {% for release in desk.releases[:4] %}
         <article class="release-ledger-row">
-          <div class="release-ledger-meta"><span>{{ release.published_at|when if release.published_at else release.retrieved_at|when }}</span><a href="{{ release.canonical_url }}">{{ release.publisher_name }}</a></div>
-          <h3><a href="daily.html#{{ release.item_id }}">{{ release.title }}</a></h3>
+          <div class="release-ledger-meta"><span>{{ release.published_at|date if release.published_at else '' }}</span><a href="{{ release.canonical_url }}">{{ release.publisher_name }}</a></div>
+          <h3><a href="{{ release.canonical_url }}">{{ release.title }}</a></h3>
           {% if release['values'] %}<dl class="change-values">
           {% for value in release['values'][:2] %}
             <div><dt><a href="data-{{ metrics[value.metric_id].category }}.html#metric-{{ value.metric_id }}">{{ value.name }}</a></dt><dd>{{ '%.1f'|format(value.value) }}<small>{{ value.unit_label }}</small></dd></div>
@@ -135,7 +143,7 @@
   <div class="section-heading"><span class="section-number">04</span><div><h2 id="pc">{{ t('home.policy_title') }}</h2></div></div>
   <div class="policy-ledger-grid">
     <div class="policy-ledger-col"><h3>{{ t('policy.layer.realized') }}</h3>
-      {% for c in policy.realized %}<p class="small">{{ c.text }}</p>{% endfor %}
+      {% if embedded %}<p class="small">{{ indicator('cn_tsf_stock_yoy','社会融资规模存量同比','%') }}</p><p class="small">{{ indicator('cn_budget_exp_ytd_yoy','一般公共预算支出累计同比','%') }}</p>{% else %}{% for c in policy.realized %}<p class="small">{{ c.text }}</p>{% endfor %}{% endif %}
       <p class="small muted">{{ t('policy.realized_note') }}</p></div>
     <div class="policy-ledger-col"><h3>{{ t('policy.layer.forward') }}</h3>
       {% for e in policy.events[:2] %}<p class="small"><span class="tag">{{ e.stage_label }}</span> <strong>{{ e.date }}</strong> · {{ e.institution }}{{ colon_s }}<a href="evidence.html#{{ e.id }}">{{ e.title }}</a></p>{% endfor %}
@@ -152,8 +160,7 @@
   </div>
   {{ mx.section_header(t('portal.policy_group'), t('portal.policy_note')) }}
   <div class="column-grid column-grid-five">
-    {{ mx.column_card('daily.html', t('portal.daily_title'), t('portal.daily_description'), t('portal.daily_kicker')) }}
-    {{ mx.column_card('daily.html#calendar', t('portal.calendar_title'), t('portal.calendar_description'), t('portal.calendar_kicker')) }}
+    {{ mx.column_card('/today/#calendar', t('portal.calendar_title'), t('portal.calendar_description'), t('portal.calendar_kicker')) }}
     {{ mx.column_card('policy.html', t('portal.policy_title'), t('portal.policy_description'), t('portal.policy_kicker')) }}
     {{ mx.column_card('memo.html', t('portal.research_title'), t('portal.research_description'), t('portal.research_kicker')) }}
     {{ mx.column_card('evidence.html', t('portal.evidence_title'), t('portal.evidence_description'), t('portal.evidence_kicker')) }}
@@ -161,6 +168,7 @@
 </section>
 </details>
 
+{% if not embedded %}
 {# ---- 6. the system behind the view: preregistration, audit trail, eval, data sources ---- #}
 <details class="system reader-method"><summary>{{ t('home.system_title') }}</summary><section aria-labelledby="sys">
   <h2 id="sys">{{ t('home.system_title') }}</h2>
@@ -197,7 +205,7 @@
   {% endfor %}
     <li class="next"><span class="tag">{{ t('kind.next') }}</span> {% if next_releases %}{{ next_releases[0].label }}, {{ next_releases[0].release|when }}{% else %}{{ t('home.next_official') }}{% endif %}</li>
   </ol>
-  <p class="small"><a href="updates.html">{{ t('home.full_history') }} →</a></p>
+  <p class="small"></p>
   {% else %}<div class="empty">{{ t('home.not_preregistered') }}</div>{% endif %}
 
   <p class="evalline">
@@ -208,4 +216,5 @@
   <ul class="sources">{% for s in sources_status %}<li class="src {{ s.status }}"><span class="dot" aria-hidden="true"></span><strong>{{ s.id }}</strong> <span class="muted">{{ s.label }}</span></li>{% endfor %}</ul>
   <p class="small muted">{{ t('home.sources_note') }} <a href="method.html#sources">{{ t('home.sources_link') }} ›</a></p>
 </section></details>
+{% endif %}
 {% endblock %}

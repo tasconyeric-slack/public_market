@@ -279,11 +279,11 @@ test("public view shows every condition, Watch Item, gap and the recorded approv
     assert.equal((html.match(/class="gap-note"/g) || []).length, 16);
     // Each labelled signal shows as a chip once in its driver card and once in the map.
     const chip = label => (html.match(new RegExp(`pill amber">${label}<`, "g")) || []).length;
-    assert.equal(chip(lang === "en" ? "Mid-weak signal" : "mid-weak 信号"), 2);
-    assert.equal(chip(lang === "en" ? "Weak signal" : "weak 信号"), 2);
-    assert.match(html, lang === "en" ? /Owner-approved baseline/ : /Owner 已批准的基线/);
-    assert.match(html, lang === "en" ? /The Owner approved this exact content/ : /Owner 已批准这份内容/);
-    assert.doesNotMatch(html, /Pending Owner approval|待 Owner 批准|Owner-confirmed|Owner 已确认/);
+    assert.equal(chip(lang === "en" ? "Mid-weak signal" : "中等偏弱信号"), 2);
+    assert.equal(chip(lang === "en" ? "Weak signal" : "较弱信号"), 2);
+    assert.match(html, lang === "en" ? /Owner-approved baseline/ : /研究作者已批准的观点/);
+    assert.match(html, lang === "en" ? /The Owner approved this exact content/ : /研究作者已批准这份内容/);
+    assert.doesNotMatch(html, /Pending Owner approval|待研究作者批准|Owner-confirmed|Owner 已确认/);
     assert.match(html, /2026-10-07/);
     assert.match(html, /2026-10-14/);
     assert.match(html, /2026-08-26/);
@@ -293,7 +293,7 @@ test("public view shows every condition, Watch Item, gap and the recorded approv
     assert.ok(html.includes(baseline.provenance.approvedArtifact.contentSha256));
     assert.match(html, lang === "en" ? /no source is automatically monitored/ : /没有任何来源正在被自动监控/);
     assert.match(html, lang === "en" ? /Cannot independently verify/ : /不能独立验证的事实/);
-    assert.match(html, lang === "en" ? /Not specified in the approved text · Owner to confirm/ : /批准文本中未指定 · 待 Owner 确认/);
+    assert.match(html, lang === "en" ? /Not specified in the approved text · Owner to confirm/ : /批准文本中未指定 · 待研究作者确认/);
     assert.match(html, lang === "en" ? /Next 4 quarterly disclosures/ : /未来 4 次季度披露/);
   }
 });
@@ -305,10 +305,10 @@ test("approval status is rendered from the recorded status only", () => {
   assert.match(pending, /pending Owner approval/);
   assert.doesNotMatch(pending, /The Owner approved this exact content/);
   assert.match(baselineTile("en"), /7 of 8 falsifiers have monitoring gaps/);
-  assert.match(baselineTile("zh"), /8 条 falsifier 中有 7 条存在监控盲区/);
+  assert.match(baselineTile("zh"), /8 条证伪条件中有 7 条存在监控盲区/);
   assert.match(baselineTile("en"), /Owner baseline · read-only/);
-  assert.match(baselineTile("zh"), /公开研究基线 · 只读/);
-  assert.doesNotMatch(baselineTile("en") + baselineTile("zh"), /Pending Owner approval|待 Owner 批准/);
+  assert.match(baselineTile("zh"), /公开研究示例 · 只读/);
+  assert.doesNotMatch(baselineTile("en") + baselineTile("zh"), /Pending Owner approval|待研究作者批准/);
 });
 
 // Pinned here, independent of baseline.js: the notice wording the Owner asked for, and the primary-source sentence.
@@ -378,8 +378,8 @@ test("the context note renders once, inside D5, as read-only context with a date
     assert.ok(note.includes("2026-08-26") && note.includes('href="#NVDA_Q2FY2027_RELEASE"'));
     assert.equal((note.match(/<dt>/g) || []).length, 4);
     assert.doesNotMatch(note, /<button|data-action/, "read-only: nothing to press");
-    assert.match(note, lang === "en" ? /Owner-approved baseline/ : /Owner 已批准的基线/);
-    assert.doesNotMatch(note, /Pending Owner approval|待 Owner 批准/);
+    assert.match(note, lang === "en" ? /Owner-approved baseline/ : /研究作者已批准的观点/);
+    assert.doesNotMatch(note, /Pending Owner approval|待研究作者批准/);
     for (const heading of ["Reported disclosure", "Forward-looking assumption", "Relevance · for human review", "Falsifier status"])
       assert.ok(note.includes(`<dt>${messages[lang][heading]}`), `${lang} heading ${heading}`);
     // The tile on the home list does not carry the note; it only points into the baseline.

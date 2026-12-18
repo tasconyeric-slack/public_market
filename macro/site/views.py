@@ -142,6 +142,8 @@ class View:
 
     def metric_role(self, mid: str) -> str:
         m = self.m["metrics"][mid]
+        if self.m.get("public_site") and mid == "cn_pmi_mfg":
+            return "制造业景气的综合扩散指数，用于对照订单和生产变化。"
         return (m.role_zh or self.need(f"metric {mid} role", m.role)) if self.loc == "zh" else m.role
 
     def unit(self, unit: str) -> str:
@@ -210,6 +212,8 @@ class View:
             main = f"{name} ({span})" if self.loc == "en" else f"{name}（{span}）"
         if it.get("released"):
             tail = self.t("prov.released", date=self.date(it["released"]))
+        elif self.m.get("public_site"):
+            return " · ".join([inst, main])
         else:
             tail = self.t("prov.retrieved", date=self.date(it["retrieved"]))
         return " · ".join([inst, main, tail])

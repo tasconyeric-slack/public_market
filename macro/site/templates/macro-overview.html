@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}overview.css">{% endblock %}
+{% block body %}
+<header class="macro-overview-lead">
+  <h1>中国宏观</h1>
+  <h2>{{ case.question }}</h2>
+  <p class="overview-verdict">{{ current_view.headline or case.statement }}</p>
+  {% if current_view.headline and current_view.body %}
+    <p>{{ current_view.body.split('。', 1)[0] }}。</p>
+  {% endif %}
+  <a class="mr-btn mr-btn--primary" href="memo.html">阅读专题研究</a>
+</header>
+
+<div class="macro-overview-body">
+  <section aria-labelledby="ke">
+    <h2 id="ke">关键证据</h2>
+    <div class="macro-evidence-group">
+      <h3>支持价格修复</h3>
+      <ul>{% for it in top_for %}<li><a href="evidence.html#{{ it.claim.id }}">{{ it.claim.text }}</a></li>{% endfor %}</ul>
+    </div>
+    <div class="macro-evidence-group">
+      <h3>内需仍待确认</h3>
+      <ul>{% for it in top_against %}<li><a href="evidence.html#{{ it.claim.id }}">{{ it.claim.text }}</a></li>{% endfor %}</ul>
+    </div>
+  </section>
+  {% if monthly_reports %}
+  {% set report = monthly_reports[0] %}
+  <aside class="macro-overview-reading">
+    <p class="small muted">{{ report.label }}宏观月报</p>
+    <h2><a href="{{ report.stem }}.html">{{ report.title }}</a></h2>
+    <p>{{ report.summary }}</p>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

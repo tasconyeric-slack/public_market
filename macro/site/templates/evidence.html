@@ -1,28 +1,30 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
-<div class="eyebrow">{{ t('nav.evidence') }}</div>
-<h1>{{ t('evidence.h1') }}</h1>
+{% if not embedded %}<div class="eyebrow">{{ t('nav.evidence') }}</div>{% endif %}
+<h1>{{ t('nav.evidence') if embedded else t('evidence.h1') }}</h1>
+{% if embedded %}<p class="small"><a href="data-prices.html#metric-cn_ppi_yoy">{{ prices_now.SUMMARY }}</a> <a href="index.html">查看最新宏观判断 →</a></p>
+<p class="small muted">下文保留 {{ judgment_doc.as_of|date }} 形成判断时的证据与推理。</p>{% endif %}
 <p class="lede">{{ case.statement }}</p>
-<p class="small muted">{{ t('evidence.intro') }}
-{% if baseline %}{{ t('evidence.asof_html', asof=evidence_as_of|when, base=baseline.as_of|when) }}{% endif %}</p>
-<p class="note"><strong>{{ t('evidence.counts_note') }}</strong> {{ t('evidence.counts_why') }}</p>
+<p class="small muted">{{ '对照不同解释下的证据，判断上游价格改善能否传导至内需。' if embedded else t('evidence.intro') }}
+{% if baseline and not embedded %}{{ t('evidence.asof_html', asof=evidence_as_of|when, base=baseline.as_of|when) }}{% endif %}</p>
+{% if not embedded %}<p class="note"><strong>{{ t('evidence.counts_note') }}</strong> {{ t('evidence.counts_why') }}</p>{% endif %}
 
 <nav class="hypothesis-nav" aria-label="{{ t('evidence.h1') }}">
   {% for h in hypotheses %}<a href="#{{ h.id }}" title="{{ h.name }}">{{ h.id }}</a>{% endfor %}
   <a href="#policy-context">{{ t('policy.title') }}</a>
-  <a href="#rules">{{ t('rules.title') }}</a>
+  <a href="#rules">{{ '什么会改变判断' if embedded else t('rules.title') }}</a>
 </nav>
 {% for h in hypotheses %}
 <h2 id="{{ h.id }}">{{ h.id }} · {{ h.name }}{% if h.id == 'H0' %} <span class="tag">{{ t('evidence.competing') }}</span>{% endif %}</h2>
 <p>{{ h.claim }}</p>
-<p class="small hstateline">{{ mx.pill(h.state) }} <span>{{ h.state.note }}</span></p>
-{% if h.assessment %}<p class="small">{{ t('evidence.baseline_assessment')|labelb }}{{ h.assessment }}</p>{% endif %}
+{% if not embedded %}<p class="small hstateline">{{ mx.pill(h.state) }} <span>{{ h.state.note }}</span></p>{% endif %}
+{% if h.assessment and not embedded %}<p class="small">{{ t('evidence.baseline_assessment')|labelb }}{{ h.assessment }}</p>{% endif %}
 {% if h.id == 'H3' and policy.events %}
 <p class="callout small">{{ policy.summary }} <a href="#policy-context">{{ t('evidence.see_policy') }} ›</a></p>
 {% endif %}
 <div class="tablewrap" tabindex="0" role="region" aria-labelledby="{{ h.id }}"><table>
-  <thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('evidence.col.condition') }}</th><th>{{ t('evidence.col.window') }}</th><th class="num">{{ t('evidence.col.observed') }}</th><th>{{ t('evidence.col.latest') }}</th><th>{{ t('evidence.col.result') }}</th>{% if baseline %}<th>{{ t('evidence.col.baseline') }}</th>{% endif %}</tr></thead>
+  <thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('evidence.col.condition') }}</th><th>{{ t('evidence.col.window') }}</th><th class="num">{{ t('evidence.col.observed') }}</th><th>{{ t('evidence.col.latest') }}</th><th>{{ t('evidence.col.result') }}</th>{% if baseline and not embedded %}<th>{{ t('evidence.col.baseline') }}</th>{% endif %}</tr></thead>
   <tbody>
   {% for x in h.tests %}
   <tr>
@@ -32,12 +34,12 @@
     <td class="num">{{ x.result.observed|num }}</td>
     <td class="small">{{ x.result.latest_period|period if x.result.latest_period else "–" }}</td>
     <td>{{ mx.effect(x.result) }}</td>
-    {% if baseline %}<td>{{ mx.effect(x.at_baseline) }}</td>{% endif %}
+    {% if baseline and not embedded %}<td>{{ mx.effect(x.at_baseline) }}</td>{% endif %}
   </tr>
   {% endfor %}
   </tbody>
 </table></div>
-<p class="small muted tally">{{ t('evidence.tally', sup=h.supports, cha=h.challenges, pen=h.pending) }}</p>
+{% if not embedded %}<p class="small muted tally">{{ t('evidence.tally', sup=h.supports, cha=h.challenges, pen=h.pending) }}</p>{% endif %}
 <div class="grid2 evidence-panels">
   <div class="panel"><h3>{{ t('evidence.for') }}</h3>{% for c in h.claims_for %}{{ mx.claim(c, anchor=(h.id == c.hypotheses[0])) }}{% else %}<p class="muted small">{{ t('evidence.none') }}</p>{% endfor %}</div>
   <div class="panel"><h3>{{ t('evidence.against') }}</h3>{% for c in h.claims_against %}{{ mx.claim(c, anchor=(h.id == c.hypotheses[0])) }}{% else %}<p class="muted small">{{ t('evidence.none') }}</p>{% endfor %}</div>
@@ -46,6 +48,10 @@
 
 {# ---------------- policy context ---------------- #}
 <h2 id="policy-context">{{ t('policy.title') }}</h2>
+{% if embedded %}
+<p>{{ policy.summary }}</p>
+<p><a href="policy.html">查看央行两次声明的措辞差异</a></p>
+{% else %}
 <p>{{ t('policy.intro') }}</p>
 <div class="tablewrap" tabindex="0" role="region" aria-labelledby="policy-context"><table class="layers">
   <thead><tr><th>{{ t('policy.layer.col_layer') }}</th><th>{{ t('policy.layer.col_what') }}</th><th>{{ t('policy.layer.col_read') }}</th></tr></thead>
@@ -58,29 +64,35 @@
 </table></div>
 <p class="small muted">{{ t('policy.realized_note') }}</p>
 
+{% endif %}
 {% for e in policy.events %}
 <article class="event" id="{{ e.id }}">
   <div class="eyebrow">{{ e.date }} · {{ e.institution }} · {{ e.category }}</div>
   <h3><a href="{{ e.url }}" rel="noopener">{{ e.title }}</a></h3>
-  <p class="scope scope-{{ e.scope }}"><span class="tag">{{ e.scope_label }}</span></p>
+  {% if not embedded %}<p class="scope scope-{{ e.scope }}"><span class="tag">{{ e.scope_label }}</span></p>{% endif %}
   <ol class="stages" aria-label="{{ t('policy.stage_label') }}">{% for s in e.stages %}<li class="{{ 'done' if s.done else '' }}{{ ' current' if s.current else '' }}"{% if s.current %} aria-current="step"{% endif %}>{{ s.label }}</li>{% endfor %}</ol>
   <dl class="eventdl">
     <dt>{{ t('policy.f.measure') }}</dt><dd>{{ e.measure }}</dd>
     <dt>{{ t('policy.f.channel') }}</dt><dd>{{ e.channel }}</dd>
     <dt>{{ t('policy.f.hypothesis') }}</dt><dd><a href="#{{ e.hypothesis }}">{{ e.hypothesis }}</a>{% for a in e.also %}, <a href="#{{ a }}">{{ a }}</a>{% endfor %}</dd>
-    <dt>{{ t('policy.f.interpretation') }}</dt><dd>{{ e.interpretation }}</dd>
+    <dt>{{ t('policy.f.interpretation') }}</dt><dd>{{ e.interpretation.split('，但既不改变')[0].rstrip('。') ~ '。' if embedded else e.interpretation }}</dd>
     <dt>{{ t('policy.f.next') }}</dt><dd>{{ e.next }}</dd>
   </dl>
   <p class="small muted">{{ t('policy.f.source')|colon }}<a href="{{ e.url }}" rel="noopener">{{ e.publisher }}</a>
     {% if e.source_kind == 'primary' %}· {{ t('policy.source.primary') }}{% else %}· {{ t('policy.source.official_media') }} <a href="{{ e.primary_listing }}" rel="noopener">{{ t('policy.source.listing') }}</a>{% endif %}
-    {% if e.reviewed %}· {{ t('policy.f.reviewed', date=e.reviewed) }}{% endif %}</p>
-  <details class="lineage"><summary>{{ t('claim.lineage') }}</summary><dl>
+    {% if e.reviewed and not embedded %}· {{ t('policy.f.reviewed', date=e.reviewed) }}{% endif %}</p>
+  {% if not embedded %}<details class="lineage"><summary>{{ t('claim.lineage') }}</summary><dl>
     <dt>{{ t('claim.id') }}</dt><dd class="mono">{{ e.id }} · {{ e.stage }}</dd>
     <dt>{{ t('policy.f.headline') }}</dt><dd lang="zh-Hans">{{ e.headline_zh }}</dd>
-    <dt>URL</dt><dd class="mono">{{ e.url }}</dd></dl></details>
+    <dt>URL</dt><dd class="mono">{{ e.url }}</dd></dl></details>{% endif %}
 </article>
 {% endfor %}
 
+{% if embedded %}
+<h2 id="rules">什么会改变判断</h2>
+<p>到 2027 年一季度 GDP 发布时，若 2026 年四季度和 2027 年一季度的隐含 GDP 平减指数同比连续非负，且六项内需检验至少三项通过，才确认名义增长拐点。上表列出各项检验的最新结果。</p>
+<p><a href="memo.html#sec-09">查看专题研究中的判断条件</a></p>
+{% else %}
 {# ---------------- terminal rules ---------------- #}
 <h2 id="rules">{{ t('rules.title') }}</h2>
 <p><strong>{{ t('rules.sustainable') }}</strong> {{ case.sustainable }}</p>
@@ -95,6 +107,7 @@
 </div>
 {% endfor %}
 
+{% endif %}
 <h2>{{ t('evidence.other') }}</h2>
 {% for c in other_claims %}{{ mx.claim(c) }}{% else %}<p class="muted small">{{ t('evidence.none') }}</p>{% endfor %}
 {% endblock %}

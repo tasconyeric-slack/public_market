@@ -6,10 +6,10 @@
   <div>
     <p class="eyebrow">{{ t('portal.public_sources') }}</p>
     <h1>{{ t('portal.data_group') }}</h1>
-    <p class="lede">{{ t('portal.data_note') }}</p>
+    <p class="lede">按增长、价格、信用等维度比较最新读数和历史走势。</p>
   </div>
   <div class="data-total">
-    <strong>{{ data_explorer.available }}</strong>
+    <strong>{{ portal.metric_count }}</strong>
     <span>{{ t('data_explorer.series') }}</span>
   </div>
 </div>
@@ -29,7 +29,7 @@
         <td><a href="{{ c.url }}" title="{{ c.description }}">{{ c.title }} ›</a>{% if loop.first %}<small>{{ t('portal.metrics',n=c.metric_count) }}</small>{% endif %}</td>
         <th scope="row"><a href="{{ c.url }}#metric-{{ k.id }}">{{ k.name }}</a><small>{{ k.latest.period|period }}</small></th>
         <td><strong>{{ k.value }}</strong> <small>{{ k.unit }}</small></td>
-        <td data-label="{{ '较上期' if loc=='zh' else 'Prior' }}">{{ k.previous_change }}</td>
+        <td data-label="{{ '较上期' if loc=='zh' else 'Prior' }}">{% if k.unadjusted_total %}<small>{{ '未季调' if loc=='zh' else 'Unadjusted' }}</small>{% else %}{{ k.previous_change }}{% endif %}</td>
         <td data-label="{{ '较上年同期' if loc=='zh' else 'Year' }}">{{ k.year_change }}</td>
         <td class="mini">{{ k.thumbnail or '—' }}</td>
         <td><a href="{{ c.url }}#metric-{{ k.id }}" aria-label="{{ k.name }}">{{ '详情' if loc=='zh' else 'View' }} →</a></td>
@@ -38,12 +38,12 @@
     {% endfor %}
     </tbody>
   </table>
-  <p class="small muted">{{ '各行采用独立刻度，展示最近最多24期。变化为数值之差，未经季调的总量受季节性影响。' if loc=='zh' else 'Independent scales, up to 24 observations. Changes are differences in level. Unadjusted totals reflect seasonality.' }}</p>
+  <p class="small muted">{{ '各行使用独立刻度，最多展示最近 24 期。变化为数值之差。未季调总量仅展示同季或同月的上年差值。' if loc=='zh' else 'Independent scales, up to 24 observations. Changes are differences in level. Unadjusted totals show only the year-over-year difference.' }}</p>
 </section>
 <aside class="data-boundary">
-  <h2>{{ t('data_explorer.coverage_title') }}</h2>
-  <p>{{ t('data_explorer.coverage') }}</p>
-  <p>{{ t('data_explorer.calendar_note') }}</p>
-  <p><a class="mr-btn--tertiary" href="daily.html#calendar">{{ t('portal.calendar_title') }} ›</a></p>
+  <h2>数据说明</h2>
+  <p>各指标按数据所属期排列。点击指标名称可查看历史走势、统计口径和原始来源。</p>
+
+  <p><a class="mr-btn--tertiary" href="{{ '/today/#calendar' if embedded else 'daily.html#calendar' }}">{{ t('portal.calendar_title') }} ›</a></p>
 </aside>
 {% endblock %}

@@ -18,7 +18,9 @@ def refresh():
                 r'data/news/(?:latest|ai_cache|archive/[0-9-]+|editions/[0-9-]+)\.json'
                 r'|data/demo/observations/[\w-]+\.csv'
                 r'|data/events/(?:inbox/|texts/)?[\w.-]+\.(?:jsonl?|txt)'
-                r'|data/dictionary/release_calendar\.yaml'
+                r'|data/dictionary/(?:release_calendar|international_calendar)\.yaml'
+                r'|data/demo/cn-japanification/(?:charts/02-housing|v3/v3_bundle)\.json'
+                r'|research/monthly/[0-9-]+\.yaml|research/editions\.yaml'
                 r'|research/cases/cn-nominal/(?:inputs|refreshes|eval|reviews|updates)/(?:[\w-]+/)*[\w.-]+\.json',
                 name): continue
             data=package.read(info)
@@ -27,6 +29,9 @@ def refresh():
         for required in ('data/news/latest.json','data/events/events.jsonl','data/demo/observations/','research/cases/cn-nominal/inputs/','research/cases/cn-nominal/refreshes/'):
             if not any(k.startswith(required) for k in entries):
                 raise ValueError('Missing upstream inputs: '+required)
+        for chart in ('charts/02-housing.json', 'v3/v3_bundle.json'):
+            if 'data/demo/cn-japanification/' + chart not in entries:
+                raise ValueError('Missing published Japanification artifact: ' + chart)
         for name,data in entries.items():
             dest=root/name
             dest.parent.mkdir(parents=True,exist_ok=True)

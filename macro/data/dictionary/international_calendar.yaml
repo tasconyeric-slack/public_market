@@ -1,0 +1,20 @@
+sources:
+  BLS-2026: https://www.bls.gov/schedule/2026/
+  BLS-2027: https://www.bls.gov/schedule/2027/
+  BEA-2026: https://www.bea.gov/news/schedule/full
+  BEA-2027: https://www.bea.gov/news/schedule/next-year
+  BOJ: https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
+  FED: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+releases:
+  - {source: BLS-2026, at: "2026-12-04T08:30:00-05:00", period: "2026-11", title: 美国非农就业, title_en: US employment, document: https://www.bls.gov/news.release/archives/empsit_12042026.htm}
+  - {source: BLS-2026, at: "2026-12-10T08:30:00-05:00", period: "2026-11", title: 美国 CPI, title_en: US CPI, document: https://www.bls.gov/news.release/archives/cpi_12102026.htm}
+  - {source: BLS-2026, at: "2026-12-15T08:30:00-05:00", period: "2026-11", title: 美国 PPI, title_en: US PPI, document: https://www.bls.gov/news.release/archives/ppi_12152026.htm}
+  - {source: BOJ, at: "2026-12-18", title: 日本央行利率决议, title_en: Bank of Japan policy decision, document: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf}
+  - {source: BEA-2026, at: "2026-12-23T08:30:00-05:00", period: "2026Q3", title: 美国 GDP（三次估计）, title_en: US GDP (third estimate)}
+  - {source: BEA-2026, at: "2026-12-23T08:30:00-05:00", period: "2026-11", title: 美国 PCE 物价指数, title_en: US PCE prices}
+  - {source: BLS-2027, at: "2027-01-08T08:30:00-05:00", period: "2026-12", title: 美国非农就业, title_en: US employment}
+  - {source: BLS-2027, at: "2027-01-13T08:30:00-05:00", period: "2026-12", title: 美国 CPI, title_en: US CPI}
+  - {source: BOJ, at: "2027-01-22", title: 日本央行经济与物价展望, title_en: Bank of Japan outlook}
+  - {source: FED, at: "2027-01-27", title: 美联储议息会议末日（美国当地日期）, title_en: Last day of FOMC meeting (US date)}
+  - {source: BEA-2027, at: "2027-01-28T08:30:00-05:00", period: "2026Q4", title: 美国 GDP（初值）, title_en: US GDP (advance estimate)}
+  - {source: BEA-2027, at: "2027-01-28T08:30:00-05:00", period: "2026-12", title: 美国 PCE 物价指数, title_en: US PCE prices}
