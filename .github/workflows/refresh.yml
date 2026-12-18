@@ -21,9 +21,10 @@ jobs:
           TZ: Asia/Shanghai
         run: |
           set -eu
-          sha=$(curl -fsSL --retry 3 https://api.github.com/repos/tasconyeric-slack/CC-Macro-Analysis-OS-public/commits/main | jq -er '.sha | select(test("^[0-9a-f]{40}$"))')
+          sha=$(git -C "$RUNNER_TEMP" ls-remote --exit-code https://github.com/tasconyeric-slack/CC-Macro-Analysis-OS-public.git refs/heads/main | cut -f1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
           period=$(date +%F)
-          printf '{"commit":"%s","period":"%s"}\n' "$sha" "$period" > upstream.json
+          printf '{"commit":"%s","period":"%s","timezone":"Asia/Shanghai"}\n' "$sha" "$period" > upstream.json
           if git diff --quiet -- upstream.json; then
             echo "Already current: $sha $period"
             exit 0
