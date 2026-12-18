@@ -11,8 +11,6 @@ def render(file,tab):
     doc=file.read_text('utf8')
     doc=doc.replace('</head>','<link rel="stylesheet" href="/shell.css"><script defer src="/shell.js"></script></head>')
     doc=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+f'<div id="pm-header" data-nav="{tab}"></div>',doc,count=1)
-    if tab=='theses':
-        doc=doc.replace('<head>',"""<head><script>if(!localStorage.getItem('living-thesis-ui-language'))localStorage.setItem('living-thesis-ui-language','zh')</script>""")
     return doc.replace('id="news-search"', 'id="pm-news-search"')
 
 def put(name,data):

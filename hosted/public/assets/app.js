@@ -26,7 +26,7 @@ let buildRevision = "";
 let language = chooseLanguage(null, navigator.language);
 try {
   language = chooseLanguage(
-    localStorage.getItem(LANGUAGE_STORAGE),
+    localStorage.getItem(LANGUAGE_STORAGE) || "zh",
     navigator.language,
   );
 } catch {}
