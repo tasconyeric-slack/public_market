@@ -285,7 +285,7 @@ def test_api_imports_without_cdn_static_assets(tmp_path):
     import sys
     from pathlib import Path
     root = Path(__file__).resolve().parents[2]
-    for name in ["api/index.py", "hosted/__init__.py", "hosted/models.py", "hosted/service.py",
+    for name in ["api/index.py", "hosted/market_news.py", "hosted/__init__.py", "hosted/models.py", "hosted/service.py",
                  "hosted/durable_api.py", "hosted/durable_models.py", "hosted/durable_service.py", "hosted/durable_repository.py",
                  "hosted/baseline_lineage.py", "hosted/nvda_baseline_standings.json", "hosted/check_service.py",
                  "backend/src/living_thesis/__init__.py", "backend/src/living_thesis/mvp_models.py",

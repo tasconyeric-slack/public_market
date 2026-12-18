@@ -24,3 +24,5 @@
 /hosted/public/assets/supabase.js
 /app/news-index.json
 /app/today-data.js
+
+!/.vercelignore
