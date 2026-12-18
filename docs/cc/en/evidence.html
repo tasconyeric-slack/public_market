@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f4ef">
+<title>Thesis &amp; Evidence · China Nominal Growth Monitor</title>
+<meta name="description" content="Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis.">
+<link rel="canonical" href="https://ccmacro.byliyz.com/en/evidence.html">
+<link rel="alternate" hreflang="en" href="https://ccmacro.byliyz.com/en/evidence.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://ccmacro.byliyz.com/zh/evidence.html">
+<link rel="alternate" hreflang="x-default" href="https://ccmacro.byliyz.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CC Macro Analysis OS">
+<meta property="og:title" content="Thesis &amp; Evidence · China Nominal Growth Monitor">
+<meta property="og:description" content="Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis.">
+<meta property="og:url" content="https://ccmacro.byliyz.com/en/evidence.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://ccmacro.byliyz.com/static/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="China Nominal Growth Monitor: a preregistered, falsifiable view of whether China&#39;s nominal growth is turning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thesis &amp; Evidence · China Nominal Growth Monitor">
+<meta name="twitter:description" content="Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis.">
+<meta name="twitter:image" content="https://ccmacro.byliyz.com/static/og-en.png">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../static/style.css">
+
+<link rel="stylesheet" href="../static/research.css">
+<link rel="stylesheet" href="../static/research-desk.css">
+<link rel="stylesheet" href="/public_market/shell.css"><script defer src="/public_market/shell.js"></script></head>
+<body class="loc-en page-evidence"><div id="pm-header" data-nav="macro"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">CC Macro<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-sub">China nominal growth</span></a>
+  <nav id="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="news.html">News</a><a href="data.html">Data</a><a href="research.html">Research</a><a href="japanification.html">Japanification</a></nav>
+  <div class="header-tools">
+    <div class="lang" role="group" aria-label="Language"><a href="../zh/evidence.html" data-lang="zh" data-base="../zh/evidence.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><span class="lang-sep" aria-hidden="true">/</span><span class="cur" lang="en" aria-current="true">EN</span></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="visually-hidden">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  </div>
+</div><span class="scroll-progress" aria-hidden="true"></span></header>
+<main id="main"><div class="wrap">
+
+<div class="eyebrow">Thesis &amp; Evidence</div>
+<h1>Hypotheses, tests and claims</h1>
+<p class="lede">China&#39;s GDP deflator turns non-negative and stays there for two consecutive quarters by the 2027Q1 GDP release, supported by a broadening of domestic demand rather than by supply-side or imported price pressure alone.</p>
+<p class="small muted">Evidence tests move one hypothesis each. Only the preregistered terminal rules below can confirm or falsify the thesis.
+Results are the automatic evidence state as of <strong>15 Dec 2026, 07:47 UTC</strong>; the last column shows each test at the baseline (4 Oct 2026, 06:00 UTC).</p>
+<p class="note"><strong>Test counts are diagnostics, not a weighted score.</strong> A tally of passing and failing tests says nothing about how much each one matters, and several tests share the same underlying data. The qualitative state of each hypothesis is the analyst&#39;s judgment.</p>
+
+<nav class="hypothesis-nav" aria-label="Hypotheses, tests and claims">
+  <a href="#H1" title="Price turn">H1</a><a href="#H2" title="Domestic demand">H2</a><a href="#H3" title="Policy impulse">H3</a><a href="#H4" title="External demand">H4</a><a href="#H0" title="Supply-led bounce (competing)">H0</a>
+  <a href="#policy-context">Policy context</a>
+  <a href="#rules">Terminal decision rules (preregistered)</a>
+</nav>
+
+<h2 id="H1">H1 · Price turn</h2>
+<p>Industrial and consumer prices are bottoming, and the GDP deflator is moving toward zero or above.</p>
+<p class="small hstateline"><span class="pill tone-warn"><span aria-hidden="true">~</span> Partly confirmed</span> <span>Turned in level terms; momentum has been uneven.</span></p>
+<p class="small"><strong>Baseline assessment:</strong> Price turn has happened in level terms; momentum faded after the oil peak, and the September PMI suggests a pickup.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="H1"><table>
+  <thead><tr><th>Test</th><th>Condition</th><th>Window</th><th class="num">Observed</th><th>Latest</th><th>Result</th><th>At baseline</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-01</td>
+    <td>PPI month-on-month momentum is positive on a 3-month average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">ma(cn_ppi_mom,3) · latest &gt; 0</div></details></td>
+    <td class="small">latest 3 months<div class="muted">NBS CPI/PPI release</div></td>
+    <td class="num">0.53</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-02</td>
+    <td>PPI YoY is higher than six months earlier.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_ppi_yoy · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">NBS CPI/PPI release</div></td>
+    <td class="num">1.40</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-03</td>
+    <td>PMI output prices signal rising factory-gate prices on average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">ma(cn_pmi_output_price,3) · latest &gt;= 50</div></details></td>
+    <td class="small">latest 3 months<div class="muted">NBS PMI release</div></td>
+    <td class="num">50.67</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-04</td>
+    <td>The implied GDP deflator is non-negative in the latest quarter.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">deflator_yoy(cn_ngdp_q,cn_rgdp_yoy) · latest &gt;= 0</div></details></td>
+    <td class="small">latest quarter<div class="muted">NBS quarterly GDP release</div></td>
+    <td class="num">1.44</td>
+    <td class="small">2026 Q3</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-05</td>
+    <td>The implied GDP deflator is non-negative for two consecutive quarters.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">deflator_yoy(cn_ngdp_q,cn_rgdp_yoy) · streak(2) &gt;= 0</div></details></td>
+    <td class="small">latest 2 quarters<div class="muted">NBS quarterly GDP release</div></td>
+    <td class="num">1.44</td>
+    <td class="small">2026 Q3</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H1-06</td>
+    <td>Industrial profits are growing year-to-date (reflation reaching margins).<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_ind_profit_ytd_yoy · latest &gt; 0</div></details></td>
+    <td class="small">latest month<div class="muted">NBS industrial profits release</div></td>
+    <td class="num">16.00</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+<p class="small muted tally">Tally: ▲ 6 support · ▼ 0 challenge · ○ 0 awaiting data. Test counts are diagnostics, not a weighted score.</p>
+<div class="grid2 evidence-panels">
+  <div class="panel"><h3>Evidence for</h3><div class="claim" id="C-T-01">
+  
+  <p class="claim-text">The implied GDP deflator turned positive at +1.5% year on year in 2026Q2, from -0.1% in 2026Q1, after negative readings in every quarter from 2023Q2 to 2026Q1.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Derived</span> <span class="prov-line">National Bureau of Statistics · Implied GDP deflator, year on year (2023 Q2 – 2026 Q2) · released 15 Jul 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-T-01 · DERIVED · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2026Q2</span> = <span class="mono">1.5266</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2026Q2, obs:cn_ngdp_q@2025Q2, obs:cn_rgdp_yoy@2026Q2</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2026Q1</span> = <span class="mono">-0.0589</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2026Q1, obs:cn_ngdp_q@2025Q1, obs:cn_rgdp_yoy@2026Q1</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2023Q2</span> = <span class="mono">-0.7271</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2023Q2, obs:cn_ngdp_q@2022Q2, obs:cn_rgdp_yoy@2023Q2</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2023Q3</span> = <span class="mono">-0.824</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2023Q3, obs:cn_ngdp_q@2022Q3, obs:cn_rgdp_yoy@2023Q3</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2023Q4</span> = <span class="mono">-0.9048</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2023Q4, obs:cn_ngdp_q@2022Q4, obs:cn_rgdp_yoy@2023Q4</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2024Q1</span> = <span class="mono">-1.0846</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2024Q1, obs:cn_ngdp_q@2023Q1, obs:cn_rgdp_yoy@2024Q1</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2024Q2</span> = <span class="mono">-0.7597</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2024Q2, obs:cn_ngdp_q@2023Q2, obs:cn_rgdp_yoy@2024Q2</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2024Q3</span> = <span class="mono">-0.6129</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2024Q3, obs:cn_ngdp_q@2023Q3, obs:cn_rgdp_yoy@2024Q3</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2024Q4</span> = <span class="mono">-0.7975</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2024Q4, obs:cn_ngdp_q@2023Q4, obs:cn_rgdp_yoy@2024Q4</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2025Q1</span> = <span class="mono">-0.7799</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2025Q1, obs:cn_ngdp_q@2024Q1, obs:cn_rgdp_yoy@2025Q1</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2025Q2</span> = <span class="mono">-1.2372</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2025Q2, obs:cn_ngdp_q@2024Q2, obs:cn_rgdp_yoy@2025Q2</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2025Q3</span> = <span class="mono">-1.0413</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2025Q3, obs:cn_ngdp_q@2024Q3, obs:cn_rgdp_yoy@2025Q3</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2025Q4</span> = <span class="mono">-0.6172</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2025Q4, obs:cn_ngdp_q@2024Q4, obs:cn_rgdp_yoy@2025Q4</span></div></div><div class="ref"><span class="mono">drv:deflator_yoy(cn_ngdp_q,cn_rgdp_yoy)@2026Q1</span> = <span class="mono">-0.0589</span><div class="inputs muted">inputs: <span class="mono">obs:cn_ngdp_q@2026Q1, obs:cn_ngdp_q@2025Q1, obs:cn_rgdp_yoy@2026Q1</span></div></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H1-01">
+  
+  <p class="claim-text">PPI was +3.8% year on year in 2026-08, against -1.9% in 2025-12: factory-gate prices have moved from deflation to inflation within the year.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · PPI YoY (Aug 2026, Dec 2025) · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-01 · FACT · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ppi_yoy@2026-08</span> = <span class="mono">3.8</span> <span class="muted">· source code <span class="mono">nbs:60e8b361f11c4a878c652a6487a25561/150633e52b9a470a9a9fd1b296dd6c5b@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_yoy@2025-12</span> = <span class="mono">-1.9</span> <span class="muted">· source code <span class="mono">nbs:60e8b361f11c4a878c652a6487a25561/150633e52b9a470a9a9fd1b296dd6c5b@idx100</span></span> <span class="muted">· released 9 Jan 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H1-03">
+  
+  <p class="claim-text">Industrial profits were +15.7% year on year, year to date, in 2026-08, after +0.6% for 2025 as a whole.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Industrial enterprise profits, YTD YoY (Aug 2026, Dec 2025) · released 28 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-03 · FACT · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2026-08</span> = <span class="mono">15.7</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 28 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2025-12</span> = <span class="mono">0.6</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 27 Jan 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H1-05">
+  
+  <p class="claim-text">The PMI output price index rose to 54.0 in 2026-09 from 47.8 in 2026-07, a sign that factory-gate momentum picked up again going into the September PPI release.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Manufacturing PMI, output prices (Sep 2026, Jul 2026) · released 30 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-05 · FACT · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_pmi_output_price@2026-09</span> = <span class="mono">54.0</span> <span class="muted">· source code <a class="mono" href="https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html</a></span> <span class="muted">· released 30 Sep 2026 (source_field)</span> <span class="muted">· retrieved 4 Oct 2026, 05:32 UTC</span></div><div class="ref"><span class="mono">obs:cn_pmi_output_price@2026-07</span> = <span class="mono">47.8</span> <span class="muted">· source code <span class="mono">nbs:93ffbb1aa85740d3aa2618371508b606/105a73cd48cc47d4a914ebccdedf24ec</span></span> <span class="muted">· released 31 Jul 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim">
+  
+  <p class="claim-text">The largest PPI gains coincided with the oil spike: PPI moved +1.0% and +1.7% month on month in 2026-03 and 2026-04, when Brent averaged 99 USD and 103 USD.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · PPI MoM (Apr 2026, Mar 2026) · released 11 May 2026</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · Brent crude, monthly average (Apr 2026, Mar 2026) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H0-04 · FACT · H0, H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-03</span> = <span class="mono">1.0</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 10 Apr 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-04</span> = <span class="mono">1.7</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 11 May 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2026-03</span> = <span class="mono">99.405</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2026-04</span> = <span class="mono">102.8136</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-05">
+  
+  <p class="claim-text">The price leg of the thesis is more likely than not to hold through 2027Q1. The factory-gate price level is well above a year earlier, so the deflator would turn negative again only if commodity prices fell back sharply.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-05 · INFERENCE · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-T-01">C-T-01</a>, <a href="evidence.html#C-H1-01">C-H1-01</a>, <a href="evidence.html#C-H0-01">C-H0-01</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+  <div class="panel"><h3>Evidence against</h3><div class="claim" id="C-H1-02">
+  
+  <p class="claim-text">Month-on-month PPI momentum has faded: +1.7% in 2026-04, then -0.3% in 2026-06, -0.7% in 2026-07 and +0.4% in 2026-08.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · PPI MoM (Aug 2026, Jul 2026, Jun 2026, Apr 2026) · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-02 · FACT · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-04</span> = <span class="mono">1.7</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 11 May 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-06</span> = <span class="mono">-0.3</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 9 Jul 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-07</span> = <span class="mono">-0.7</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 9 Aug 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-08</span> = <span class="mono">0.4</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim">
+  
+  <p class="claim-text">So far the price turn looks supply-led. It is concentrated in producer goods, it coincides with the oil and metals shock, and it lost momentum when oil eased. That fits H0 better than a demand-led recovery.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-01 · INFERENCE · H0, H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H0-01">C-H0-01</a>, <a href="evidence.html#C-H0-02">C-H0-02</a>, <a href="evidence.html#C-H0-04">C-H0-04</a>, <a href="evidence.html#C-H1-02">C-H1-02</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H1-06">
+  
+  <p class="claim-text">Year-to-date industrial profit growth has slowed in every month since May: 18.8% in 2026-05, 18.7% in 2026-06, 17.6% in 2026-07 and 15.7% in 2026-08.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Industrial enterprise profits, YTD YoY (Aug 2026, Jul 2026, Jun 2026, May 2026) · released 28 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-06 · FACT · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 13:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2026-05</span> = <span class="mono">18.8</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 27 Jun 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2026-06</span> = <span class="mono">18.7</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 27 Jul 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2026-07</span> = <span class="mono">17.6</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 27 Aug 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div><div class="ref"><span class="mono">obs:cn_ind_profit_ytd_yoy@2026-08</span> = <span class="mono">15.7</span> <span class="muted">· source code <span class="mono">nbs:643feccdedb64e38a64c65a00c390646/9d63a27d727d4beeb32529078442cdd4</span></span> <span class="muted">· released 28 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:26 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-06">
+  
+  <p class="claim-text">Because year-to-date profit growth has been falling since May, growth in the latest single month is running below the cumulative rate. The headline year-to-date figure therefore overstates current profit momentum.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-06 · INFERENCE · H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 13:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H1-06">C-H1-06</a>, <a href="evidence.html#C-H1-03">C-H1-03</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+</div>
+
+<h2 id="H2">H2 · Domestic demand</h2>
+<p>Private domestic demand (credit, consumption, property, orders) is stabilising or improving.</p>
+<p class="small hstateline"><span class="pill tone-bad"><span aria-hidden="true">✕</span> Not yet confirmed</span> <span>Broad confirmation is absent. Levels are weak, and the tests that pass rest on marginal changes from weak levels.</span></p>
+<p class="small"><strong>Baseline assessment:</strong> Not supported on levels; the change-based tests that pass do so on marginal readings, and new orders are hovering at the expansion line.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="H2"><table>
+  <thead><tr><th>Test</th><th>Condition</th><th>Window</th><th class="num">Observed</th><th>Latest</th><th>Result</th><th>At baseline</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-01</td>
+    <td>Core CPI inflation is higher than six months earlier.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_core_cpi_yoy · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">NBS CPI/PPI release</div></td>
+    <td class="num">-0.30</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-02</td>
+    <td>M1 growth is higher than six months earlier.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_m1_yoy · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">PBOC monetary statistics</div></td>
+    <td class="num">-0.60</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-03</td>
+    <td>Property sales are contracting less (or growing more) than six months earlier.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_property_sales_area_ytd_yoy · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">NBS property release</div></td>
+    <td class="num">-3.80</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-04</td>
+    <td>Manufacturing new orders are expanding on a 3-month average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">ma(cn_pmi_new_orders,3) · latest &gt;= 50</div></details></td>
+    <td class="small">latest 3 months<div class="muted">NBS PMI release</div></td>
+    <td class="num">49.77</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-05</td>
+    <td>Retail sales growth is higher than three months earlier.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_retail_sales_yoy · change(3) &gt; 0</div></details></td>
+    <td class="small">change over 3 months<div class="muted">NBS monthly activity release</div></td>
+    <td class="num">0.10</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H2-06</td>
+    <td>Net new medium and long-term household loans (mortgages) are positive on a 3-month average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">single(cn_loans_hh_mlt_ytd) · avg(3) &gt; 0</div></details></td>
+    <td class="small">latest 3 months<div class="muted">PBOC monetary statistics</div></td>
+    <td class="num">-615.29</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+<p class="small muted tally">Tally: ▲ 1 support · ▼ 5 challenge · ○ 0 awaiting data. Test counts are diagnostics, not a weighted score.</p>
+<div class="grid2 evidence-panels">
+  <div class="panel"><h3>Evidence for</h3><p class="muted small">None recorded.</p></div>
+  <div class="panel"><h3>Evidence against</h3><div class="claim" id="C-H2-01">
+  
+  <p class="claim-text">Property sales area was -12.1% year on year, year to date, in 2026-08: a steeper decline than the -8.7% recorded for 2025 as a whole.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Commodity building sales area, YTD YoY (Aug 2026, Dec 2025) · released 15 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-01 · FACT · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-08</span> = <span class="mono">-12.1</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 15 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2025-12</span> = <span class="mono">-8.7</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 19 Jan 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-02">
+  
+  <p class="claim-text">Net new medium and long-term household loans were 1,584 in 2026-06, -1,202 in 2026-07 and -822 in 2026-08 (CNY 100m, derived from PBOC balances): mortgage books are still shrinking on balance.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Derived</span> <span class="prov-line">People&#39;s Bank of China · New RMB loans to households, medium and long term, year-to-date, single month (Aug 2026, Jul 2026, Jun 2026) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-02 · DERIVED · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">drv:single(cn_loans_hh_mlt_ytd)@2026-06</span> = <span class="mono">1584.36</span><div class="inputs muted">inputs: <span class="mono">obs:cn_loans_hh_mlt_ytd@2026-06, obs:cn_loans_hh_mlt_ytd@2026-05</span></div></div><div class="ref"><span class="mono">drv:single(cn_loans_hh_mlt_ytd)@2026-07</span> = <span class="mono">-1202.15</span><div class="inputs muted">inputs: <span class="mono">obs:cn_loans_hh_mlt_ytd@2026-07, obs:cn_loans_hh_mlt_ytd@2026-06</span></div></div><div class="ref"><span class="mono">drv:single(cn_loans_hh_mlt_ytd)@2026-08</span> = <span class="mono">-822.24</span><div class="inputs muted">inputs: <span class="mono">obs:cn_loans_hh_mlt_ytd@2026-08, obs:cn_loans_hh_mlt_ytd@2026-07</span></div></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-03">
+  
+  <p class="claim-text">Retail sales grew 0.4% year on year in 2026-08, against 3.4% a year earlier.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Retail sales of consumer goods YoY (Aug 2026, Aug 2025) · released 15 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-03 · FACT · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_retail_sales_yoy@2026-08</span> = <span class="mono">0.4</span> <span class="muted">· source code <span class="mono">nbs:d0cb882c7f27443ab6b3ef9421901961/aaac57d54d2e465d91bc9f3ea1a8618e</span></span> <span class="muted">· released 15 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_retail_sales_yoy@2025-08</span> = <span class="mono">3.4</span> <span class="muted">· source code <span class="mono">nbs:d0cb882c7f27443ab6b3ef9421901961/aaac57d54d2e465d91bc9f3ea1a8618e</span></span> <span class="muted">· released 15 Sep 2025 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-04">
+  
+  <p class="claim-text">M1 growth was 4.1% in 2026-08, down from 5.9% in 2026-02.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">People&#39;s Bank of China · M1 YoY (Aug 2026, Feb 2026) · released 14 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-04 · FACT · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_m1_yoy@2026-08</span> = <span class="mono">4.1</span> <span class="muted">· source code <a class="mono" href="https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026091414593871200/index.html" rel="noopener">https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026091414593871200/index.html</a></span> <span class="muted">· released 14 Sep 2026 (source_field)</span> <span class="muted">· retrieved 4 Oct 2026, 05:32 UTC</span></div><div class="ref"><span class="mono">obs:cn_m1_yoy@2026-02</span> = <span class="mono">5.9</span> <span class="muted">· source code <span class="mono">nbs:82130c6621a745cda3d64b090e733383/640401d3351b4b868dea28f89f410a54</span></span> <span class="muted">· retrieved 4 Oct 2026, 05:03 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-05">
+  
+  <p class="claim-text">Core CPI was +1.0% in 2026-08, no higher than the +1.2% of 2025-12: no sign yet of demand-pull inflation.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Core CPI YoY (ex food and energy) (Aug 2026, Dec 2025) · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-05 · FACT · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_core_cpi_yoy@2026-08</span> = <span class="mono">1.0</span> <span class="muted">· source code <span class="mono">nbs:5c7452825c7c4dcba391db5ca7f335c5/71be3d43d2fb44188199840272463ae0@idx100|nbs:809d2522b0fe4be89142650341b19083/c2050e97c49a4763a6d0f0f38bf0b4ed@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_core_cpi_yoy@2025-12</span> = <span class="mono">1.2</span> <span class="muted">· source code <span class="mono">nbs:5c7452825c7c4dcba391db5ca7f335c5/71be3d43d2fb44188199840272463ae0@idx100|nbs:809d2522b0fe4be89142650341b19083/c2050e97c49a4763a6d0f0f38bf0b4ed@idx100</span></span> <span class="muted">· released 9 Jan 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-06">
+  
+  <p class="claim-text">The manufacturing PMI new orders index was 50.5 in 2026-09, but its three-month average was 49.9: orders are hovering at the expansion line rather than expanding.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Derived</span> <span class="prov-line">National Bureau of Statistics · September 2026 Manufacturing PMI, new orders · released 30 Sep 2026</span> <span class="prov-line">National Bureau of Statistics · September 2026 Manufacturing PMI, new orders, 3-month average · released 30 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-06 · DERIVED · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_pmi_new_orders@2026-09</span> = <span class="mono">50.5</span> <span class="muted">· source code <a class="mono" href="https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html</a></span> <span class="muted">· released 30 Sep 2026 (source_field)</span> <span class="muted">· retrieved 4 Oct 2026, 05:32 UTC</span></div><div class="ref"><span class="mono">drv:ma(cn_pmi_new_orders,3)@2026-09</span> = <span class="mono">49.8667</span><div class="inputs muted">inputs: <span class="mono">obs:cn_pmi_new_orders@2026-09, obs:cn_pmi_new_orders@2026-08, obs:cn_pmi_new_orders@2026-07</span></div></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-02">
+  
+  <p class="claim-text">Private domestic demand has not turned. Property sales, mortgage flow, M1 and core CPI are all weak. The demand tests that pass do so on marginal second-derivative readings, not on strength.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-02 · INFERENCE · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H2-01">C-H2-01</a>, <a href="evidence.html#C-H2-02">C-H2-02</a>, <a href="evidence.html#C-H2-03">C-H2-03</a>, <a href="evidence.html#C-H2-04">C-H2-04</a>, <a href="evidence.html#C-H2-05">C-H2-05</a>, <a href="evidence.html#C-H2-06">C-H2-06</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H2-07">
+  
+  <p class="claim-text">The year-to-date decline in property sales area has widened in every month since April: -10.2% in 2026-04, -10.8% in 2026-05, -11.6% in 2026-06, -11.8% in 2026-07 and -12.1% in 2026-08.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Commodity building sales area, YTD YoY (Apr 2026 – Aug 2026) · released 15 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H2-07 · FACT · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 13:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-04</span> = <span class="mono">-10.2</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 18 May 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-05</span> = <span class="mono">-10.8</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 16 Jun 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-06</span> = <span class="mono">-11.6</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 15 Jul 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-07</span> = <span class="mono">-11.8</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 17 Aug 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div><div class="ref"><span class="mono">obs:cn_property_sales_area_ytd_yoy@2026-08</span> = <span class="mono">-12.1</span> <span class="muted">· source code <span class="mono">nbs:0ae633cdb85f4a8397650831b2b27e50/50a37fbef1d04be68f15d82b711783bf</span></span> <span class="muted">· released 15 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-07">
+  
+  <p class="claim-text">Because the cumulative decline has widened every month since April, sales in the latest single months are weaker than the year-to-date rate. The change-based property test that passes compares August with the weak January-February starting point, so that pass reflects the weak early-year starting point more than a recent improvement.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-07 · INFERENCE · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 13:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H2-07">C-H2-07</a>, <a href="evidence.html#C-H2-01">C-H2-01</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-08">
+  
+  <p class="claim-text">Broad domestic-demand confirmation is still absent. By level, property sales, household mortgage flow, M1 and core CPI remain weak. The demand tests that do pass do so on marginal changes from weak levels, and the one forward-looking improvement, September manufacturing new orders above the expansion line, is not yet confirmed by its three-month average.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-08 · INFERENCE · H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 13:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H2-01">C-H2-01</a>, <a href="evidence.html#C-H2-02">C-H2-02</a>, <a href="evidence.html#C-H2-03">C-H2-03</a>, <a href="evidence.html#C-H2-04">C-H2-04</a>, <a href="evidence.html#C-H2-05">C-H2-05</a>, <a href="evidence.html#C-H2-06">C-H2-06</a>, <a href="evidence.html#C-H2-07">C-H2-07</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+</div>
+
+<h2 id="H3">H3 · Policy impulse</h2>
+<p>Fiscal and credit impulse is large and persistent enough to support nominal demand.</p>
+<p class="small hstateline"><span class="pill tone-warn"><span aria-hidden="true">~</span> Mixed</span> <span>Realized impulse is weak; the forward stance is more supportive.</span></p>
+<p class="small"><strong>Baseline assessment:</strong> Fading; credit growth slowing and on-budget spending weak.</p>
+
+<p class="callout small">Realized policy impulse remains weak in current quantitative data, while the forward policy stance has become more supportive. <a href="#policy-context">Policy context ›</a></p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="H3"><table>
+  <thead><tr><th>Test</th><th>Condition</th><th>Window</th><th class="num">Observed</th><th>Latest</th><th>Result</th><th>At baseline</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td class="mono nowrap">T-H3-01</td>
+    <td>Aggregate credit growth is not decelerating over the last quarter.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_tsf_stock_yoy · change(3) &gt;= 0</div></details></td>
+    <td class="small">change over 3 months<div class="muted">PBOC monetary statistics</div></td>
+    <td class="num">-0.20</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H3-02</td>
+    <td>Budget expenditure is growing year-to-date.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_budget_exp_ytd_yoy · latest &gt; 0</div></details></td>
+    <td class="small">latest month<div class="muted">MOF budget release</div></td>
+    <td class="num">1.00</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+<p class="small muted tally">Tally: ▲ 1 support · ▼ 1 challenge · ○ 0 awaiting data. Test counts are diagnostics, not a weighted score.</p>
+<div class="grid2 evidence-panels">
+  <div class="panel"><h3>Evidence for</h3><p class="muted small">None recorded.</p></div>
+  <div class="panel"><h3>Evidence against</h3><div class="claim" id="C-H3-01">
+  
+  <p class="claim-text">Total social financing stock growth slowed to 7.2% in 2026-08 from 8.3% in 2025-12.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">People&#39;s Bank of China · Total social financing stock YoY (Aug 2026, Dec 2025) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H3-01 · FACT · H3</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_tsf_stock_yoy@2026-08</span> = <span class="mono">7.2</span> <span class="muted">· source code <span class="mono">pboc:社会融资规模存量统计表:社会融资规模存量增速</span></span> <span class="muted">· retrieved 4 Oct 2026, 05:10 UTC</span></div><div class="ref"><span class="mono">obs:cn_tsf_stock_yoy@2025-12</span> = <span class="mono">8.3</span> <span class="muted">· source code <span class="mono">pboc:社会融资规模存量统计表:社会融资规模存量增速</span></span> <span class="muted">· retrieved 4 Oct 2026, 05:10 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H3-02">
+  
+  <p class="claim-text">General budget expenditure grew only 1.3% year to date in 2026-07.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">Ministry of Finance (via the NBS portal) · July 2026 General public budget expenditure, YTD YoY · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H3-02 · FACT · H3</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_budget_exp_ytd_yoy@2026-07</span> = <span class="mono">1.3</span> <span class="muted">· source code <span class="mono">nbs:37564a0046c14c059382e3ad26a0d94f/8dc84fd764df46a294e54a7662b1a38a</span></span> <span class="muted">· retrieved 4 Oct 2026, 05:03 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-03">
+  
+  <p class="claim-text">Policy impulse is fading rather than building: credit growth is decelerating and on-budget spending is barely growing, so policy is not yet bridging the gap left by private demand.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-03 · INFERENCE · H3</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H3-01">C-H3-01</a>, <a href="evidence.html#C-H3-02">C-H3-02</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+</div>
+
+<h2 id="H4">H4 · External demand</h2>
+<p>Exports are a support for, not a drag on, nominal growth.</p>
+<p class="small hstateline"><span class="pill tone-good"><span aria-hidden="true">✓</span> Supportive</span> <span>Exports are strong, but new export orders are only at the expansion line.</span></p>
+<p class="small"><strong>Baseline assessment:</strong> Supportive; exports strong, new export orders only at the expansion line.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="H4"><table>
+  <thead><tr><th>Test</th><th>Condition</th><th>Window</th><th class="num">Observed</th><th>Latest</th><th>Result</th><th>At baseline</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td class="mono nowrap">T-H4-01</td>
+    <td>Exports are growing on a 3-month average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">ma(cn_exports_usd_yoy,3) · latest &gt; 0</div></details></td>
+    <td class="small">latest 3 months<div class="muted">GACC trade release</div></td>
+    <td class="num">32.17</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H4-02</td>
+    <td>New export orders are expanding on a 3-month average.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">ma(cn_pmi_new_export_orders,3) · latest &gt;= 50</div></details></td>
+    <td class="small">latest 3 months<div class="muted">NBS PMI release</div></td>
+    <td class="num">49.20</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st cha">▼ challenges</span></td>
+    <td><span class="st cha">▼ challenges</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+<p class="small muted tally">Tally: ▲ 1 support · ▼ 1 challenge · ○ 0 awaiting data. Test counts are diagnostics, not a weighted score.</p>
+<div class="grid2 evidence-panels">
+  <div class="panel"><h3>Evidence for</h3><div class="claim" id="C-H4-01">
+  
+  <p class="claim-text">Exports grew 25.0% year on year in dollar terms in 2026-08, after 23.9% in 2026-07.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">General Administration of Customs · Exports in USD, YoY (Aug 2026, Jul 2026) · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H4-01 · FACT · H4</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_exports_usd_yoy@2026-08</span> = <span class="mono">25.0</span> <span class="muted">· source code <a class="mono" href="http://english.customs.gov.cn/Statics/f8da41eb-f559-4b41-988e-16a0a1869f0e.html" rel="noopener">http://english.customs.gov.cn/Statics/f8da41eb-f559-4b41-988e-16a0a1869f0e.html</a></span> <span class="muted">· released 9 Sep 2026 (source_field)</span> <span class="muted">· retrieved 4 Oct 2026, 05:32 UTC</span></div><div class="ref"><span class="mono">obs:cn_exports_usd_yoy@2026-07</span> = <span class="mono">23.9</span> <span class="muted">· source code <span class="mono">nbs:7e11b47c828d4e4e925f1c5a98305558/788f44b0f310403fbd308b77d6f83890</span></span> <span class="muted">· retrieved 4 Oct 2026, 05:03 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="I-04">
+  
+  <p class="claim-text">Exports are a genuine support for nominal growth. But external demand cannot by itself make the turn sustainable under this thesis, which requires domestic demand confirmation.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-04 · INFERENCE · H4</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H4-01">C-H4-01</a>, <a href="evidence.html#C-H4-02">C-H4-02</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+  <div class="panel"><h3>Evidence against</h3><p class="muted small">None recorded.</p></div>
+</div>
+
+<h2 id="H0">H0 · Supply-led bounce (competing) <span class="tag">competing</span></h2>
+<p>Any price improvement is driven by supply discipline or imported commodity costs without demand confirmation, so it is not sustainable.</p>
+<p class="small hstateline"><span class="pill tone-alt"><span aria-hidden="true">◇</span> Best-fitting alternative</span> <span>It fits the upstream-led pattern better than a demand-led recovery; the data are consistent with it but do not prove the mechanism.</span></p>
+<p class="small"><strong>Baseline assessment:</strong> Best-supported explanation so far.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="H0"><table>
+  <thead><tr><th>Test</th><th>Condition</th><th>Window</th><th class="num">Observed</th><th>Latest</th><th>Result</th><th>At baseline</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td class="mono nowrap">T-H0-01</td>
+    <td>Oil is higher than six months earlier (imported cost push).<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">gl_brent_usd · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">monthly</div></td>
+    <td class="num">5.60</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H0-02</td>
+    <td>Copper is higher than six months earlier (global metals cost push).<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">gl_copper_usd · change(6) &gt; 0</div></details></td>
+    <td class="small">change over 6 months<div class="muted">monthly</div></td>
+    <td class="num">1617.29</td>
+    <td class="small">Oct 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  <tr>
+    <td class="mono nowrap">T-H0-03</td>
+    <td>Consumer-goods factory prices are still falling, so the PPI rise has not passed downstream.<details class="inline"><summary class="small muted">Technical lineage</summary><div class="small muted mono">cn_ppi_consumer_yoy · latest &lt; 0</div></details></td>
+    <td class="small">latest month<div class="muted">NBS CPI/PPI release (diagnostic, triggered by T-H1-02)</div></td>
+    <td class="num">-0.40</td>
+    <td class="small">Nov 2026</td>
+    <td><span class="st sup">▲ supports</span></td>
+    <td><span class="st sup">▲ supports</span></td>
+  </tr>
+  
+  </tbody>
+</table></div>
+<p class="small muted tally">Tally: ▲ 3 support · ▼ 0 challenge · ○ 0 awaiting data. Test counts are diagnostics, not a weighted score.</p>
+<div class="grid2 evidence-panels">
+  <div class="panel"><h3>Evidence for</h3><div class="claim" id="C-H0-01">
+  
+  <p class="claim-text">Brent averaged 104 USD a barrel in 2026-05 and 84 USD in 2026-07, against 62 USD in 2025-12.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · Brent crude, monthly average (Jul 2026, May 2026, Dec 2025) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H0-01 · FACT · H0</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:gl_brent_usd@2026-05</span> = <span class="mono">103.8424</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2026-07</span> = <span class="mono">83.7341</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2025-12</span> = <span class="mono">61.8109</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H0-02">
+  
+  <p class="claim-text">The PPI rise is upstream: producer-goods PPI was +5.0% year on year in 2026-08 while consumer-goods PPI was still -0.5%.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · August 2026 PPI, producer goods YoY · released 9 Sep 2026</span> <span class="prov-line">National Bureau of Statistics · August 2026 PPI, consumer goods YoY · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H0-02 · FACT · H0</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ppi_producer_yoy@2026-08</span> = <span class="mono">5.0</span> <span class="muted">· source code <span class="mono">nbs:60e8b361f11c4a878c652a6487a25561/47f8464961184392bc4f6a4b8e5b1cb5@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:24 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_consumer_yoy@2026-08</span> = <span class="mono">-0.5</span> <span class="muted">· source code <span class="mono">nbs:60e8b361f11c4a878c652a6487a25561/649b27dbffb14466a3f204e16f3c74ed@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:24 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H0-03">
+  
+  <p class="claim-text">Copper averaged 13,543 USD a tonne in 2026-07, against 9,771 USD a year earlier.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · Copper, monthly average (Jul 2026, Jul 2025) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H0-03 · FACT · H0</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:gl_copper_usd@2026-07</span> = <span class="mono">13542.8209</span> <span class="muted">· source code <span class="mono">PCOPPUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_copper_usd@2025-07</span> = <span class="mono">9770.5804</span> <span class="muted">· source code <span class="mono">PCOPPUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H0-04">
+  
+  <p class="claim-text">The largest PPI gains coincided with the oil spike: PPI moved +1.0% and +1.7% month on month in 2026-03 and 2026-04, when Brent averaged 99 USD and 103 USD.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · PPI MoM (Apr 2026, Mar 2026) · released 11 May 2026</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · Brent crude, monthly average (Apr 2026, Mar 2026) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H0-04 · FACT · H0, H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-03</span> = <span class="mono">1.0</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 10 Apr 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_ppi_mom@2026-04</span> = <span class="mono">1.7</span> <span class="muted">· source code <span class="mono">nbs:677cfbb4f06941af8c1761c4804e58cf/e64079bae9064aebad1c4c5fe0c8a6ef@idx100</span></span> <span class="muted">· released 11 May 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2026-03</span> = <span class="mono">99.405</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_brent_usd@2026-04</span> = <span class="mono">102.8136</span> <span class="muted">· source code <span class="mono">POILBREUSDM</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div></dd>
+    </dl>
+  </details>
+</div></div>
+  <div class="panel"><h3>Evidence against</h3><div class="claim" id="I-01">
+  
+  <p class="claim-text">So far the price turn looks supply-led. It is concentrated in producer goods, it coincides with the oil and metals shock, and it lost momentum when oil eased. That fits H0 better than a demand-led recovery.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Inference</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">I-01 · INFERENCE · H0, H1</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      <dt>Rests on</dt><dd class="mono"><a href="evidence.html#C-H0-01">C-H0-01</a>, <a href="evidence.html#C-H0-02">C-H0-02</a>, <a href="evidence.html#C-H0-04">C-H0-04</a>, <a href="evidence.html#C-H1-02">C-H1-02</a></dd>
+      
+      <dt>References</dt>
+      <dd></dd>
+    </dl>
+  </details>
+</div></div>
+</div>
+
+
+
+<h2 id="policy-context">Policy context</h2>
+<p>Official policy events, curated by hand from official sources. They give context for H3 (policy impulse) and are not evidence tests: they never feed a terminal rule and they do not change the preregistered baseline or any earlier judgment.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="policy-context"><table class="layers">
+  <thead><tr><th>Layer</th><th>What it holds</th><th>Current read</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Frozen baseline judgment</th><td class="small">The information the preregistered baseline used for H3: the credit and budget tests and the claims behind them. No policy announcement is part of it.</td><td class="small">Unchanged. It is never rewritten.</td></tr>
+    <tr><th scope="row">Forward policy stance</th><td class="small">Official events listed below, with their stage.</td><td class="small">Realized policy impulse remains weak in current quantitative data, while the forward policy stance has become more supportive.</td></tr>
+    <tr><th scope="row">Realized quantitative impulse</th><td class="small">What the latest credit and budget-expenditure data show, on the H3 tests.</td>
+      <td class="small"><div>Total social financing stock growth slowed to 7.2% in 2026-08 from 8.3% in 2025-12.</div><div>General budget expenditure grew only 1.3% year to date in 2026-07.</div></td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Realized impulse is what the credit and budget data show. An announcement or an allocation is not yet realized impulse.</p>
+
+
+<article class="event" id="POL-2026-09-30-NDRC">
+  <div class="eyebrow">30 Sep 2026 · National Development and Reform Commission · Consumption</div>
+  <h3><a href="https://www.ndrc.gov.cn/fggz/202609/t20260930_1407948.html" rel="noopener">Full-year funding for consumer-goods trade-ins from ultra-long special treasury bonds fully allocated</a></h3>
+  <p class="scope scope-before_baseline"><span class="tag">Public before the baseline date, but not used in the frozen baseline judgment</span></p>
+  <ol class="stages" aria-label="Stage of the measure"><li class="done">Signal</li><li class="done">Announced</li><li class="done current" aria-current="step">Funded</li><li class="">Implementation</li><li class="">Observed impact</li></ol>
+  <dl class="eventdl">
+    <dt>Policy measure</dt><dd>The NDRC, with the Ministry of Finance, allocated to localities the fourth batch (RMB 62.5bn) of this year&#39;s ultra-long special treasury bond funds for consumer-goods trade-ins, so the full-year amount of RMB 250bn is now fully allocated.</dd>
+    <dt>Transmission channel</dt><dd>Fiscal transfer to localities, then household subsidies on autos, appliances and digital products, then retail sales</dd>
+    <dt>Linked hypothesis</dt><dd><a href="#H3">H3</a>, <a href="#H2">H2</a></dd>
+    <dt>Analyst interpretation</dt><dd>Funding is no longer a constraint on the trade-in programme this year, which makes the forward fiscal stance on consumption more supportive. Allocation is not disbursement and not demand. The effect has to appear in retail sales and its trade-in categories, and the H3 credit and budget tests do not isolate this funding.</dd>
+    <dt>Next observable confirmation</dt><dd>Retail sales growth, and its autos and appliances components, in the September activity release; the pace of subsidy payments; whether consumer-goods PPI and core CPI respond.</dd>
+  </dl>
+  <p class="small muted">Source: <a href="https://www.ndrc.gov.cn/fggz/202609/t20260930_1407948.html" rel="noopener">National Development and Reform Commission</a>
+    · official source
+    · checked against the source on 4 Oct 2026</p>
+  <details class="lineage"><summary>Technical lineage</summary><dl>
+    <dt>Claim</dt><dd class="mono">POL-2026-09-30-NDRC · funded</dd>
+    <dt>Headline on the source page</dt><dd lang="zh-Hans">2026年2500亿元超长期特别国债支持消费品以旧换新资金已全部下达</dd>
+    <dt>URL</dt><dd class="mono">https://www.ndrc.gov.cn/fggz/202609/t20260930_1407948.html</dd></dl></details>
+</article>
+
+<article class="event" id="POL-2026-09-28-SC">
+  <div class="eyebrow">28 Sep 2026 · State Council (executive meeting) · Macro-policy mix</div>
+  <h3><a href="https://www.gov.cn/yaowen/liebiao/202609/content_7082280.htm" rel="noopener">Executive meeting on making macro policy more effective and promoting effective investment</a></h3>
+  <p class="scope scope-before_baseline"><span class="tag">Public before the baseline date, but not used in the frozen baseline judgment</span></p>
+  <ol class="stages" aria-label="Stage of the measure"><li class="done">Signal</li><li class="done current" aria-current="step">Announced</li><li class="">Funded</li><li class="">Implementation</li><li class="">Observed impact</li></ol>
+  <dl class="eventdl">
+    <dt>Policy measure</dt><dd>Calls for stronger counter-cyclical adjustment of macro policy. Stock policies are to be implemented more effectively and bond issuance and use sped up; major projects are to start earlier; interest-subsidy support for investment and consumption is to be stepped up. A batch of incremental policies is to be introduced, including better use of fiscal spending and of the local-government debt quota carried over, adjustment of monetary tools with more relending quota for technology, equipment upgrading, agriculture and small firms, and measures to stabilise the property market and support employment and incomes.</dd>
+    <dt>Transmission channel</dt><dd>Fiscal (bond issuance and use), investment (project starts), monetary (relending quotas); property and employment measures still to be framed</dd>
+    <dt>Linked hypothesis</dt><dd><a href="#H3">H3</a>, <a href="#H2">H2</a></dd>
+    <dt>Analyst interpretation</dt><dd>A clear shift towards a more supportive forward policy stance. It sets direction; it is not yet realized impulse. Credit and budget-spending data through August still show a weak impulse, and the incremental measures are not yet quantified or funded. It strengthens the case that H3 could firm later, but it changes neither the preregistered tests nor the baseline judgment.</dd>
+    <dt>Next observable confirmation</dt><dd>Publication, sizing and funding of the incremental measures; faster government-bond financing in total social financing and in budget expenditure in the September and October releases; relending quota announcements; early project starts.</dd>
+  </dl>
+  <p class="small muted">Source: <a href="https://www.gov.cn/yaowen/liebiao/202609/content_7082280.htm" rel="noopener">Central People&#39;s Government of the PRC (gov.cn)</a>
+    · official source
+    · checked against the source on 4 Oct 2026</p>
+  <details class="lineage"><summary>Technical lineage</summary><dl>
+    <dt>Claim</dt><dd class="mono">POL-2026-09-28-SC · announced</dd>
+    <dt>Headline on the source page</dt><dd lang="zh-Hans">李强主持召开国务院常务会议 研究宏观政策发力提效、促进有效投资有关工作等</dd>
+    <dt>URL</dt><dd class="mono">https://www.gov.cn/yaowen/liebiao/202609/content_7082280.htm</dd></dl></details>
+</article>
+
+
+
+<h2 id="rules">Terminal decision rules (preregistered)</h2>
+<p><strong>Sustainable means:</strong> Deflator YoY &gt;= 0 in 2026Q4 and 2027Q1, and at least 3 of 6 domestic-demand tests passing at the terminal release.</p>
+<p class="small muted">ACTIVE before the window. At the window, RETIRED (inconclusive) only when required terminal data are insufficient to decide CONFIRMED or FALSIFIED. Terminal check now: <strong>ACTIVE</strong>.
+ As amended by <a href="updates.html#A-01">A-01</a> (Terminal rules made consistent with the preregistered definition of &#34;sustainable&#34;), committed before any tested release.</p>
+
+<div class="rule">
+  <h3>Confirmed</h3>
+  <p class="small muted">Fires when</p>
+  <ul class="rtree"><li><span>All of the following hold:</span><ul><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test passes: The implied GDP deflator is non-negative for two consecutive quarters. <a class="mono" href="#H1">T-H1-05</a>
+    <span class="muted small">· currently satisfied</span></span></li><li><span>At least 3 of these 6 hold: <span class="muted small">· 1 satisfied so far</span></span>
+    <ul><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test passes: Core CPI inflation is higher than six months earlier. <a class="mono" href="#H2">T-H2-01</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test passes: M1 growth is higher than six months earlier. <a class="mono" href="#H2">T-H2-02</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test passes: Property sales are contracting less (or growing more) than six months earlier. <a class="mono" href="#H2">T-H2-03</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test passes: Manufacturing new orders are expanding on a 3-month average. <a class="mono" href="#H2">T-H2-04</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test passes: Retail sales growth is higher than three months earlier. <a class="mono" href="#H2">T-H2-05</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test passes: Net new medium and long-term household loans (mortgages) are positive on a 3-month average. <a class="mono" href="#H2">T-H2-06</a>
+    <span class="muted small">· currently not satisfied</span></span></li></ul></li></ul></li></ul>
+  <details class="lineage"><summary>Technical details: the rule as stored</summary><pre class="mono small">{
+  &#34;when&#34;: {
+    &#34;all&#34;: [
+      {
+        &#34;test&#34;: &#34;T-H1-05&#34;
+      },
+      {
+        &#34;at_least&#34;: 3,
+        &#34;of&#34;: [
+          {
+            &#34;test&#34;: &#34;T-H2-01&#34;
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-02&#34;
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-03&#34;
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-04&#34;
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-05&#34;
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-06&#34;
+          }
+        ]
+      }
+    ]
+  }
+}</pre></details>
+</div>
+
+<div class="rule">
+  <h3>Falsified</h3>
+  <p class="small muted">Fires when</p>
+  <ul class="rtree"><li><span>At least one of the following holds:</span><ul><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test fails: The implied GDP deflator is non-negative for two consecutive quarters. <a class="mono" href="#H1">T-H1-05</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li><span>At least 4 of these 6 hold: <span class="muted small">· 5 satisfied so far</span></span>
+    <ul><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Core CPI inflation is higher than six months earlier. <a class="mono" href="#H2">T-H2-01</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: M1 growth is higher than six months earlier. <a class="mono" href="#H2">T-H2-02</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Property sales are contracting less (or growing more) than six months earlier. <a class="mono" href="#H2">T-H2-03</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Manufacturing new orders are expanding on a 3-month average. <a class="mono" href="#H2">T-H2-04</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test fails: Retail sales growth is higher than three months earlier. <a class="mono" href="#H2">T-H2-05</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Net new medium and long-term household loans (mortgages) are positive on a 3-month average. <a class="mono" href="#H2">T-H2-06</a>
+    <span class="muted small">· currently satisfied</span></span></li></ul></li></ul></li></ul>
+  <details class="lineage"><summary>Technical details: the rule as stored</summary><pre class="mono small">{
+  &#34;when&#34;: {
+    &#34;any&#34;: [
+      {
+        &#34;test&#34;: &#34;T-H1-05&#34;,
+        &#34;is&#34;: false
+      },
+      {
+        &#34;at_least&#34;: 4,
+        &#34;of&#34;: [
+          {
+            &#34;test&#34;: &#34;T-H2-01&#34;,
+            &#34;is&#34;: false
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-02&#34;,
+            &#34;is&#34;: false
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-03&#34;,
+            &#34;is&#34;: false
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-04&#34;,
+            &#34;is&#34;: false
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-05&#34;,
+            &#34;is&#34;: false
+          },
+          {
+            &#34;test&#34;: &#34;T-H2-06&#34;,
+            &#34;is&#34;: false
+          }
+        ]
+      }
+    ]
+  }
+}</pre></details>
+</div>
+
+<div class="rule">
+  <h3>Falsified early <span class="tag">before the window</span></h3>
+  <p class="small muted">Fires when</p>
+  <ul class="rtree"><li><span>All of the following hold:</span><ul><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test fails: PPI month-on-month momentum is positive on a 3-month average. <a class="mono" href="#H1">T-H1-01</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark no" aria-hidden="true">✕</span>
+    <span>Test fails: PPI YoY is higher than six months earlier. <a class="mono" href="#H1">T-H1-02</a>
+    <span class="muted small">· currently not satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Core CPI inflation is higher than six months earlier. <a class="mono" href="#H2">T-H2-01</a>
+    <span class="muted small">· currently satisfied</span></span></li><li class="rt"><span class="mark ok" aria-hidden="true">✓</span>
+    <span>Test fails: Manufacturing new orders are expanding on a 3-month average. <a class="mono" href="#H2">T-H2-04</a>
+    <span class="muted small">· currently satisfied</span></span></li></ul></li></ul>
+  <details class="lineage"><summary>Technical details: the rule as stored</summary><pre class="mono small">{
+  &#34;early&#34;: true,
+  &#34;status&#34;: &#34;FALSIFIED&#34;,
+  &#34;when&#34;: {
+    &#34;all&#34;: [
+      {
+        &#34;test&#34;: &#34;T-H1-01&#34;,
+        &#34;is&#34;: false
+      },
+      {
+        &#34;test&#34;: &#34;T-H1-02&#34;,
+        &#34;is&#34;: false
+      },
+      {
+        &#34;test&#34;: &#34;T-H2-01&#34;,
+        &#34;is&#34;: false
+      },
+      {
+        &#34;test&#34;: &#34;T-H2-04&#34;,
+        &#34;is&#34;: false
+      }
+    ]
+  }
+}</pre></details>
+</div>
+
+
+<h2>Other claims</h2>
+<div class="claim" id="C-T-02">
+  
+  <p class="claim-text">Real GDP grew 4.3% year on year in 2026Q2, down from 5.0% in 2026Q1.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · Real GDP YoY, single quarter (2026 Q2, 2026 Q1) · released 15 Jul 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-T-02 · FACT · H1, H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_rgdp_yoy@2026Q2</span> = <span class="mono">4.3</span> <span class="muted">· source code <span class="mono">nbs:f9b694c9b79e4ce5958bc88c6410fa67/170e7f00f8c24ede863c0526b42ae81f@idx100</span></span> <span class="muted">· released 15 Jul 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_rgdp_yoy@2026Q1</span> = <span class="mono">5.0</span> <span class="muted">· source code <span class="mono">nbs:f9b694c9b79e4ce5958bc88c6410fa67/170e7f00f8c24ede863c0526b42ae81f@idx100</span></span> <span class="muted">· released 16 Apr 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H1-04">
+  
+  <p class="claim-text">Consumer prices remain subdued: CPI was +0.8% and core CPI +1.0% year on year in 2026-08.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · August 2026 CPI YoY · released 9 Sep 2026</span> <span class="prov-line">National Bureau of Statistics · August 2026 Core CPI YoY (ex food and energy) · released 9 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H1-04 · FACT · H1, H2</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_cpi_yoy@2026-08</span> = <span class="mono">0.8</span> <span class="muted">· source code <span class="mono">nbs:5c7452825c7c4dcba391db5ca7f335c5/53180dfb9c14411ba4b762307c85920c@idx100|nbs:809d2522b0fe4be89142650341b19083/4ae9047687934a6390984c21d6ddab96@idx100|nbs:9d4eec43537742a7ab5d63db97fa2f51/e5c318ffdbbc4d38898e52b52267eb25@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:22 UTC</span></div><div class="ref"><span class="mono">obs:cn_core_cpi_yoy@2026-08</span> = <span class="mono">1.0</span> <span class="muted">· source code <span class="mono">nbs:5c7452825c7c4dcba391db5ca7f335c5/71be3d43d2fb44188199840272463ae0@idx100|nbs:809d2522b0fe4be89142650341b19083/c2050e97c49a4763a6d0f0f38bf0b4ed@idx100</span></span> <span class="muted">· released 9 Sep 2026 (official_calendar)</span> <span class="muted">· retrieved 4 Oct 2026, 05:23 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H3-03">
+  
+  <p class="claim-text">The US 10-year Treasury yield averaged 4.99% in 2026-09, up from 4.14% in 2025-12, while the renminbi strengthened to 6.71 per dollar from 7.04.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · US 10-year Treasury yield, monthly average (Sep 2026, Dec 2025) · retrieved 4 Oct 2026</span> <span class="prov-line">Federal Reserve Bank of St. Louis (FRED) · CNY per USD, monthly average (Sep 2026, Dec 2025) · retrieved 4 Oct 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H3-03 · FACT · H3</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:gl_ust10y@2026-09</span> = <span class="mono">4.99</span> <span class="muted">· source code <span class="mono">GS10</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_ust10y@2025-12</span> = <span class="mono">4.14</span> <span class="muted">· source code <span class="mono">GS10</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_usdcny@2026-09</span> = <span class="mono">6.7084</span> <span class="muted">· source code <span class="mono">EXCHUS</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div><div class="ref"><span class="mono">obs:gl_usdcny@2025-12</span> = <span class="mono">7.0432</span> <span class="muted">· source code <span class="mono">EXCHUS</span></span> <span class="muted">· retrieved 4 Oct 2026, 04:49 UTC</span></div></dd>
+    </dl>
+  </details>
+</div><div class="claim" id="C-H4-02">
+  
+  <p class="claim-text">The PMI new export orders index was 50.0 in 2026-09, at the expansion line, so the export strength is not yet showing up as broad new orders.</p>
+  <div class="prov"><span class="tag" title="Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims.">Fact</span> <span class="prov-line">National Bureau of Statistics · September 2026 Manufacturing PMI, new export orders · released 30 Sep 2026</span></div>
+  <details class="lineage"><summary>Technical lineage</summary>
+    <dl>
+      <dt>Claim</dt><dd class="mono">C-H4-02 · FACT · H4</dd>
+      <dt>As of</dt><dd>4 Oct 2026, 06:00 UTC</dd>
+      
+      
+      <dt>References</dt>
+      <dd><div class="ref"><span class="mono">obs:cn_pmi_new_export_orders@2026-09</span> = <span class="mono">50.0</span> <span class="muted">· source code <a class="mono" href="https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202609/t20260930_1965449.html</a></span> <span class="muted">· released 30 Sep 2026 (source_field)</span> <span class="muted">· retrieved 4 Oct 2026, 05:32 UTC</span></div></dd>
+    </dl>
+  </details>
+</div>
+
+</div></main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">CC Macro<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-sub">China nominal growth</span></a>
+      <p>Research system, not investment advice.</p>
+      <p class="footer-owner">A project by <a href="https://www.byliyz.com/" rel="noopener">liyz</a>.</p>
+    </div>
+    <nav class="footer-col" aria-label="Site"><h2>Site</h2><ul><li><a href="index.html">Overview</a></li><li><a href="news.html">News</a></li><li><a href="data.html">Data</a></li><li><a href="research.html">Research</a></li><li><a href="japanification.html">Japanification</a></li></ul></nav>
+    <nav class="footer-col footer-links" aria-label="Research &amp; method"><h2>Research &amp; method</h2><ul><li><a href="memo.html">Research</a></li><li><a href="japanification.html">Japanification</a></li><li><a href="library.html">Research Library</a></li><li><a href="daily.html">Daily</a></li><li><a href="policy.html">Policy</a></li><li><a href="evidence.html">Thesis &amp; Evidence</a></li><li><a href="updates.html">Release Updates</a></li><li><a href="data.html">Evidence Explorer</a></li><li><a href="method.html">Method &amp; Eval</a></li></ul></nav>
+    <div class="footer-col"><h2>Sources</h2><p>Public build: official / open sources only (NBS, PBOC, MOF, GACC, FRED). Licensed data is never published; claims that rely on it are marked as withheld.</p></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-base">Built 17 Dec 2026, 14:02 UTC from commit <span class="mono">36ef27b</span>.</p>
+  </div>
+</div></footer>
+<script src="../static/charts.js"></script>
+<script src="../static/site.js"></script>
+
+
+</body>
+</html>

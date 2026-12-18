@@ -1,0 +1,2150 @@
+/* ==========================================================================
+   CC Macro Track 02 — China Japanification Monitor & Structural Alpha
+   Design Authority:
+     1. docs/design/README.md (Intellectual Minimalism — Editorial Research)
+     2. docs/design/RESEARCH_APP_DESIGN_GUIDE.md
+     3. docs/design/PORTFOLIO_DESIGN_GUIDE.md
+     4. docs/design/intellectual-minimalism/tokens.json
+   Light-first warm paper canvas, Hairline Ledger grids, OWID/AQR chart frames,
+   4px/10px/16px precision radii, strict semantic color discipline.
+   ========================================================================== */
+
+.jp-page {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.is-hidden,
+.jp-backdrop[hidden],
+.jp-drawer[hidden],
+.jp-modal[hidden],
+.jp-tooltip[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Sticky Section Sub-Bar (.jp-toc)
+   ========================================================================== */
+
+/* Account for the chapter rail in addition to the global masthead. */
+.jp-toc ~ *[id],
+.jp-toc ~ * [id] {
+  scroll-margin-top: var(--space-12);
+}
+
+.jp-toc {
+  position: sticky;
+  top: var(--header-h, 58px);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 0 var(--space-6);
+  padding: 6px 0;
+  border-radius: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-strong);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jp-toc::-webkit-scrollbar {
+  display: none;
+}
+
+.jp-toc-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.jp-toc-link:hover {
+  background: var(--accent-wash);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jp-toc-link.is-active,
+.jp-toc-link[aria-current="location"] {
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-weight: 680;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ==========================================================================
+   2. 4-Layer Institutional Editorial Tab Bar (.jp-subnav)
+   ========================================================================== */
+
+.jp-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.jp-subnav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 580;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.jp-subnav-link:hover {
+  background: var(--accent-wash);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jp-subnav-link.is-active,
+.jp-subnav-link[aria-current="page"] {
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-weight: 680;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.jp-subnav-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-subnav-link.is-active .jp-subnav-num,
+.jp-subnav-link[aria-current="page"] .jp-subnav-num {
+  color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   3. Editorial Frontpiece (.jp-hero) & Quantitative Scorecard Ledger
+   ========================================================================== */
+
+.jp-hero {
+  padding: var(--space-2) 0 var(--space-6);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+}
+
+.jp-hero--compact {
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.jp-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.jp-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jp-signoff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--signal-pos) 32%, var(--line));
+  background: var(--signal-pos-wash);
+  color: var(--signal-pos);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+.jp-signoff-inline {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--signal-pos) 30%, var(--line));
+  background: var(--signal-pos-wash);
+  color: var(--signal-pos);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.jp-hero h1 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 660;
+  line-height: 1.14;
+  letter-spacing: -0.026em;
+  color: var(--ink);
+  max-width: 32ch;
+}
+
+.jp-verdict,
+.jp-prose {
+  max-width: 66ch;
+  margin: 0;
+  font-size: clamp(15.5px, 1.1vw, 17px);
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+/* Hairline Quantitative Scorecard Ledger (replaces 7 nested rounded cards)
+   NOTE (RESEARCH_APP_DESIGN_GUIDE.md §5): Quantitative metric readings always
+   render in authoritative --ink tabular numerals; never auto-paint +/- numbers
+   green or red. */
+.jp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(164px, 1fr));
+  gap: 0;
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: inset -1px -1px 0 var(--line);
+  background: var(--surface);
+}
+
+.jp-kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.jp-kpi-card:hover {
+  background: var(--accent-wash);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.jp-kpi-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.jp-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-kpi-delta {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. Sections & Editorial Chapter Headings
+   ========================================================================== */
+
+.jp-section {
+  margin-top: var(--space-12);
+}
+
+.jp-subsection {
+  margin-top: var(--space-8);
+}
+
+.jp-subsection h3 {
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 640;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1.5px solid var(--ink);
+}
+
+.jp-sec-head > div {
+  min-width: 0;
+}
+
+.jp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.jp-sec-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.jp-sec-head p {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.64;
+  color: var(--muted);
+}
+
+.jp-sec-link {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 640;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.24em;
+  white-space: nowrap;
+}
+
+.jp-sec-link:hover {
+  color: var(--accent-strong);
+}
+
+.jp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ==========================================================================
+   5. OWID / AQR Publication Chart Frames (.jp-chart-card & svg.jp-svg)
+   ========================================================================== */
+
+.jp-explorer-nav {
+  margin-bottom: var(--space-4);
+}
+
+.jp-chart-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.jp-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.jp-chart-titles {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.jp-chart-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.jp-code-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-chart-q {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 560;
+}
+
+.jp-chart-titles h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.5vw, 20.5px);
+  font-weight: 650;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.jp-chart-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.jp-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.jp-tool-btn:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jp-chart-takeaway {
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 10px 14px;
+  border-left: 2.5px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.62;
+  max-width: 78ch;
+}
+
+.jp-chart-controls {
+  margin-bottom: var(--space-3);
+}
+
+.jp-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  overflow-x: visible;
+  padding: 0;
+}
+
+.jp-view-tabs .jp-view-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.jp-view-tabs .mr-chip[aria-selected="false"],
+.jp-view-tabs .mr-chip[aria-pressed="false"],
+.jp-explorer-nav .mr-chip[aria-selected="false"],
+.jp-explorer-nav .mr-chip[aria-pressed="false"] {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.jp-view-tabs .mr-chip[aria-selected="false"]:hover,
+.jp-view-tabs .mr-chip[aria-pressed="false"]:hover,
+.jp-explorer-nav .mr-chip[aria-selected="false"]:hover,
+.jp-explorer-nav .mr-chip[aria-pressed="false"]:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.jp-view-tabs .mr-chip[aria-selected="true"]:not([aria-pressed="false"]),
+.jp-view-tabs .mr-chip[aria-pressed="true"],
+.jp-explorer-nav .mr-chip[aria-selected="true"]:not([aria-pressed="false"]),
+.jp-explorer-nav .mr-chip[aria-pressed="true"] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--ink);
+  font-weight: 680;
+}
+
+/* Interactive Series Toggles & Institutional CN vs JP Data Palette */
+.jp-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.jp-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.jp-legend-pill:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.jp-legend-pill[aria-pressed="false"] {
+  background: var(--surface-soft);
+  border-color: var(--line);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.jp-legend-pill[aria-pressed="false"]::before {
+  background: var(--line-strong) !important;
+}
+
+/* 5-Hue Institutional Series Palette (100% canonical tokens.json):
+   CN1: --accent (#295d78, solid)
+   CN2: --dusty (#5b8bb2, short dash)
+   JP1: --ink (#1c2328, long dash)
+   JP2: --control-line (#7b858a, dash-dot)
+   WARN: --signal-warn (#8a6116, solid) */
+.jp-s-cn1 {
+  --jp-series-color: var(--accent);
+}
+
+.jp-s-cn2 {
+  --jp-series-color: var(--dusty);
+  --jp-series-dash: 3 3;
+}
+
+.jp-s-jp1 {
+  --jp-series-color: var(--ink);
+  --jp-series-dash: 7 4;
+}
+
+.jp-s-jp2 {
+  --jp-series-color: var(--control-line);
+  --jp-series-dash: 7 4 2 4;
+}
+
+.jp-s-warn {
+  --jp-series-color: var(--signal-warn);
+}
+
+.jp-legend-pill::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2.5px;
+  background: var(--jp-series-color, var(--accent));
+}
+
+.jp-legend-pill.jp-s-cn2::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--jp-series-color) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.jp-legend-pill.jp-s-jp1::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--jp-series-color) 0 7px,
+    transparent 7px 11px
+  );
+}
+
+.jp-legend-pill.jp-s-jp2::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--jp-series-color) 0 7px,
+    transparent 7px 11px,
+    var(--jp-series-color) 11px 13px,
+    transparent 13px 17px
+  );
+}
+
+/* SVG Plotting Stage */
+.jp-svg-stage {
+  position: relative;
+  max-width: 100%;
+  padding: var(--space-3) var(--space-1) var(--space-2);
+  border-radius: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.jp-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.jp-axis-line {
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.jp-ref-line {
+  stroke: var(--control-line);
+  stroke-width: 1.15;
+  stroke-dasharray: 4 3;
+}
+
+.jp-v-line {
+  stroke: var(--control-line);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.jp-gap-band {
+  fill: var(--surface-soft);
+}
+
+.jp-cross {
+  stroke: var(--control-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+}
+
+.jp-axis-txt {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-axis-r {
+  fill: var(--muted);
+}
+
+.jp-unit-txt {
+  fill: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.jp-anno-txt {
+  fill: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.jp-val-txt {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-end-lbl {
+  fill: var(--jp-series-color, var(--ink));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-sub-title {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jp-quad-tag {
+  fill: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jp-scatter-lbl {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.jp-line {
+  fill: none;
+  stroke: var(--jp-series-color, var(--accent));
+  stroke-width: 2.2;
+  stroke-dasharray: var(--jp-series-dash, none);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jp-line-ytd {
+  stroke-dasharray: 4 3;
+}
+
+.jp-dot,
+.jp-bar {
+  fill: var(--jp-series-color, var(--accent));
+}
+
+.jp-dot-ytd {
+  fill: var(--surface);
+  stroke: var(--jp-series-color, var(--accent));
+  stroke-width: 2;
+}
+
+.jp-bar.jp-s-cn2,
+.jp-bar.jp-s-jp2 {
+  fill: var(--surface);
+  stroke: var(--jp-series-color);
+  stroke-width: 1.5;
+}
+
+.jp-axis-caption {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark Slate Floating Tooltip (--panel) */
+.jp-tooltip {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  max-width: 296px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--panel-line);
+  background: var(--panel);
+  color: var(--panel-ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 24px -8px rgba(28, 35, 40, 0.28);
+}
+
+.jp-tip-head {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--panel-accent);
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--panel-line);
+}
+
+.jp-tip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.jp-tip-cal {
+  color: var(--panel-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Two-Column Hairline Note Strip: Evidence (Fact) | Mechanism (Signed View) */
+.jp-note-strip {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  background: transparent;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.jp-note-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-note-col + .jp-note-col {
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--line);
+}
+
+.jp-note-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.jp-note-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jp-chart-foot {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.jp-sources-inline {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.jp-source-trigger,
+.jp-subtle-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 640;
+  line-height: 1.3;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+}
+
+.jp-source-trigger:hover,
+.jp-subtle-btn:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+/* ==========================================================================
+   6. 5-Phase Anatomy Ledger & 5-Stage Causal Transmission Pipeline
+   ========================================================================== */
+
+.jp-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: inset -1px -1px 0 var(--line);
+  background: var(--surface);
+}
+
+.jp-phase-step {
+  padding: var(--space-4) 18px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.jp-phase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-phase-period {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-phase-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-sm);
+  background: var(--control-line);
+  flex: none;
+}
+
+.jp-phase--stress .jp-phase-dot {
+  background: var(--signal-neg);
+}
+
+.jp-phase--warn .jp-phase-dot {
+  background: var(--signal-warn);
+}
+
+.jp-phase--good .jp-phase-dot {
+  background: var(--signal-pos);
+}
+
+.jp-phase-step h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-phase-metric {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-phase-step p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Connected 5-Stage Causal Transmission Pipeline (zero card lift, zero curved arch) */
+.jp-flow-wrap {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.jp-flow-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+}
+
+.jp-flow-node {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px 15px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.jp-flow--stress {
+  border-left-color: var(--signal-neg);
+}
+
+.jp-flow--warn {
+  border-left-color: var(--signal-warn);
+}
+
+.jp-flow--good {
+  border-left-color: var(--signal-pos);
+}
+
+.jp-flow-node:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+
+.jp-flow-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quantitative reading stays authoritative --ink (RESEARCH_APP_DESIGN_GUIDE.md §5) */
+.jp-flow-metric {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-flow-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-flow-sub {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.jp-flow-arrow {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--control-line);
+  text-align: center;
+  user-select: none;
+}
+
+/* ==========================================================================
+   7. Institutional Research Tables & Rectangular Status Badges (.jp-pill)
+   ========================================================================== */
+
+.jp-table-card,
+.jp-table-card--tight,
+.jp-scorecard-card {
+  padding: 0;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#sec-anchors.jp-table-card {
+  margin-top: var(--space-8);
+}
+
+.jp-table-card h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 640;
+}
+
+.jp-table-head-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.jp-table-head-bar h3 {
+  margin: 0;
+}
+
+/* Preserve readable comparison columns inside the local table scroller. */
+.jp-table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  border-top: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-table td.muted {
+  color: var(--muted);
+}
+
+.jp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jp-row-base td {
+  background: var(--accent-wash);
+}
+
+.jp-row-base td:first-child {
+  box-shadow: inset 2.5px 0 0 var(--accent);
+}
+
+.jp-txt-ink {
+  color: var(--ink);
+}
+
+.jp-txt-good {
+  color: var(--signal-pos);
+}
+
+.jp-txt-warn {
+  color: var(--signal-warn);
+}
+
+/* Status Badges: text primary, color supplementary, 4px rectangular radius */
+.jp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 680;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.jp-pill--stress {
+  color: var(--signal-neg);
+  background: var(--signal-neg-wash);
+  border-color: color-mix(in srgb, var(--signal-neg) 32%, var(--line));
+}
+
+.jp-pill--warn {
+  color: var(--signal-warn);
+  background: var(--signal-warn-wash);
+  border-color: color-mix(in srgb, var(--signal-warn) 32%, var(--line));
+}
+
+.jp-pill--good {
+  color: var(--signal-pos);
+  background: var(--signal-pos-wash);
+  border-color: color-mix(in srgb, var(--signal-pos) 32%, var(--line));
+}
+
+/* ==========================================================================
+   8. Hairline Ledger Grids: Extensions, Stat Strips, Pillars, Alpha & Debates
+   ========================================================================== */
+
+/* 2-Column Extension Directory (Monitor bottom) */
+.jp-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: inset -1px -1px 0 var(--line);
+  background: var(--surface);
+}
+
+.jp-ext-card {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.jp-ext-card:hover {
+  background: var(--accent-wash);
+  box-shadow: inset 2px 0 0 var(--accent);
+  text-decoration: none;
+}
+
+.jp-ext-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jp-ext-card h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-ext-card p {
+  margin: 0;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.jp-ext-go {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 680;
+  line-height: 1.3;
+  color: var(--accent-strong);
+}
+
+/* Quantitative Stat Strips, Alpha Pillars, Winner/Loser Cases, Red-Flag Traps & Library Pillars */
+.jp-stat-strip,
+.jp-alpha-pillars,
+.jp-case-grid,
+.jp-rf-grid,
+.jp-pillar-grid {
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: inset -1px -1px 0 var(--line);
+  background: var(--surface);
+}
+
+.jp-stat-strip {
+  margin-bottom: var(--space-6);
+}
+
+.jp-alpha-pillars {
+  margin-top: var(--space-6);
+}
+
+.jp-demo-strip {
+  margin-top: var(--space-6);
+}
+
+.jp-mini-card,
+.jp-case-card,
+.jp-rf-card,
+.jp-pillar-card {
+  padding: 20px 22px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.jp-mini-card h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-mini-card > strong {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-mini-card p,
+.jp-case-card p,
+.jp-rf-card p {
+  margin: 0;
+  line-height: 1.58;
+}
+
+.jp-case-vs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.jp-case-win {
+  color: var(--ink);
+  font-weight: 660;
+}
+
+.jp-rf-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-rf-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+/* Library Four Analytical Pillars (flat hairline rule, zero curved top arch) */
+.jp-pillar-card {
+  padding: var(--space-6);
+  gap: 10px;
+}
+
+.jp-pillar--macro {
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+
+.jp-pillar--secondary {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.jp-pillar-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.jp-pillar-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.64;
+  color: var(--ink);
+  max-width: 66ch;
+}
+
+.jp-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.jp-anchor-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-report-foot {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jp-ref-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.jp-ref-chip:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   9. Thesis Bridge, Steelman Counter-Cases, Methodology & Citation Colophon
+   ========================================================================== */
+
+.jp-bridge-card {
+  padding: var(--space-6);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--surface);
+}
+
+.jp-bridge-card h2 {
+  margin: 0;
+  font-size: 21px;
+  border: 0;
+  padding: 0;
+}
+
+.jp-bridge-card h3 {
+  margin: var(--space-2) 0 6px;
+  font-family: var(--font-display);
+  font-size: 19.5px;
+  font-weight: 650;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.jp-bridge-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.64;
+  max-width: 72ch;
+}
+
+.jp-hyp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  box-shadow: inset -1px -1px 0 var(--line);
+  background: var(--paper);
+}
+
+.jp-hyp-card {
+  padding: var(--space-4);
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jp-hyp-card--h0 {
+  background: color-mix(in srgb, var(--surface-soft) 60%, transparent);
+}
+
+.jp-falsify-box {
+  padding: 12px 16px;
+  border: 0;
+  border-left: 2.5px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-soft);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink);
+  max-width: 78ch;
+}
+
+.jp-falsify-box strong {
+  color: var(--ink);
+}
+
+.jp-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Steelman Counter-Argument Callout */
+.jp-counter-box {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--signal-warn);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.jp-counter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.jp-counter-head strong {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.jp-counter-box p {
+  margin: 0;
+  max-width: 72ch;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+/* Methodology Appendix & Official Sources */
+.jp-data-grid {
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.jp-dl-card {
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.jp-dl-card h3 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.jp-method-note {
+  margin: var(--space-4) 0 0;
+  max-width: 68ch;
+  line-height: 1.62;
+}
+
+.jp-dl-list,
+.jp-src-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.jp-dl-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.jp-src-list li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-src-list li:last-child,
+.jp-dl-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.jp-src-list p {
+  margin: 3px 0 0;
+}
+
+/* Editorial Citation Colophon */
+.jp-cite-bar {
+  margin-top: var(--space-12);
+  padding: var(--space-6) 0 0;
+  border: 0;
+  border-top: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.jp-cite-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.jp-cite-meta p {
+  margin: 0;
+}
+
+.jp-cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Auxiliary Tracker / Cohort Controls (preserved hooks) */
+.jp-tracker-card {
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.jp-tracker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.jp-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jp-ctrl-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-select {
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   10. Evidence Drawer & Expanded Chart Modal
+   ========================================================================== */
+
+.jp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 35, 40, 0.48);
+  z-index: 120;
+}
+
+.jp-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  box-shadow: -16px 0 40px -16px rgba(28, 35, 40, 0.22);
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+.jp-drawer-head,
+.jp-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-drawer-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.jp-drawer-head h2,
+.jp-modal-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 19.5px;
+  font-weight: 650;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.jp-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.jp-close-btn:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.jp-drawer-body {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.jp-drawer-stat {
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--accent);
+  background: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-drawer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.jp-modal-card {
+  width: min(1080px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: 0 20px 48px -16px rgba(28, 35, 40, 0.28);
+}
+
+.jp-modal-controls {
+  margin: var(--space-3) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jp-modal-stage {
+  position: relative;
+  padding: var(--space-3) var(--space-1);
+  border-radius: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   11. Chinese Bilingual Typography Discipline (html[lang="zh-Hans"])
+   ========================================================================== */
+
+html[lang="zh-Hans"] :is(
+  .jp-hero h1,
+  .jp-sec-head h2,
+  .jp-subsection h3,
+  .jp-chart-titles h3,
+  .jp-eyebrow,
+  .jp-eyebrow-pill,
+  .jp-signoff-pill,
+  .jp-signoff-inline,
+  .jp-note-k,
+  .jp-drawer-eyebrow,
+  .jp-table th
+) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="zh-Hans"] :is(.jp-signoff-pill, .jp-signoff-inline, .jp-note-k, .jp-drawer-eyebrow) {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="zh-Hans"] .jp-hero h1 {
+  line-height: 1.24;
+  max-width: 26em;
+}
+
+html[lang="zh-Hans"] :is(.jp-verdict, .jp-prose) {
+  line-height: 1.78;
+  max-width: 44em;
+}
+
+html[lang="zh-Hans"] :is(.jp-sec-head p, .jp-counter-box p, .jp-pillar-summary, .jp-method-note) {
+  line-height: 1.76;
+  max-width: 45em;
+}
+
+/* ==========================================================================
+   12. Responsive Breakpoints, Reduced Motion & Print
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .jp-hyp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .jp-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .jp-flow-rail {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .jp-flow-arrow {
+    transform: rotate(90deg);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  .jp-toc {
+    top: 54px;
+  }
+}
+
+@media (max-width: 720px) {
+  .jp-table :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    width: 8rem;
+    max-width: 8rem;
+    overflow-wrap: anywhere;
+    box-shadow: inset -1px 0 var(--line);
+  }
+  .jp-table td:first-child {
+    background: var(--surface);
+  }
+  .jp-kpi-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .jp-kpi-card {
+    padding: var(--space-3);
+  }
+  .jp-kpi-val {
+    font-size: clamp(18px, 5vw, 23px);
+  }
+  .jp-tool-btn,
+  .jp-legend-pill,
+  .jp-toc-link,
+  .jp-view-tabs .jp-view-btn {
+    min-height: 40px;
+  }
+  .jp-svg-stage {
+    margin-inline: calc(-1 * var(--space-2));
+    max-width: none;
+  }
+  .jp-sec-link {
+    white-space: normal;
+  }
+  .jp-section {
+    margin-top: var(--space-8);
+  }
+  .jp-subnav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line);
+    border-bottom: 0;
+    box-shadow: inset -1px -1px 0 var(--line);
+    background: var(--surface);
+  }
+  .jp-subnav-link {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .jp-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jp-bridge-grid,
+  .jp-note-strip,
+  .jp-hyp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jp-note-col + .jp-note-col {
+    padding-left: 0;
+    padding-top: var(--space-3);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .jp-chart-card,
+  .jp-bridge-card,
+  .jp-counter-box,
+  .jp-dl-card,
+  .jp-pillar-card {
+    padding: var(--space-4);
+  }
+  .jp-modal {
+    padding: var(--space-2);
+  }
+  .jp-modal-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-toc-link,
+  .jp-subnav-link,
+  .jp-kpi-card,
+  .jp-tool-btn,
+  .jp-legend-pill,
+  .jp-flow-node,
+  .jp-ext-card,
+  .jp-ref-chip,
+  .jp-close-btn {
+    transition: none;
+  }
+}
+
+@media print {
+  .jp-subnav,
+  .jp-toc,
+  .jp-chart-tools,
+  .jp-chart-controls,
+  .jp-source-trigger,
+  .jp-backdrop,
+  .jp-drawer,
+  .jp-modal,
+  .jp-tooltip,
+  .jp-cite-actions,
+  .jp-bridge-actions {
+    display: none !important;
+  }
+  .jp-hero,
+  .jp-chart-card,
+  .jp-scorecard-card,
+  .jp-bridge-card,
+  .jp-counter-box,
+  .jp-mini-card,
+  .jp-table-card,
+  .jp-cite-bar {
+    background: var(--media-paper) !important;
+    break-inside: avoid;
+  }
+  .jp-svg-stage {
+    background: var(--media-paper) !important;
+    border-color: var(--line);
+  }
+}

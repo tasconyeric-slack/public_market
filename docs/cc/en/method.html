@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f4ef">
+<title>Method &amp; Eval · China Nominal Growth Monitor</title>
+<meta name="description" content="How the system keeps itself honest: deterministic eval checks, data sources and their status, known limitations.">
+<link rel="canonical" href="https://ccmacro.byliyz.com/en/method.html">
+<link rel="alternate" hreflang="en" href="https://ccmacro.byliyz.com/en/method.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://ccmacro.byliyz.com/zh/method.html">
+<link rel="alternate" hreflang="x-default" href="https://ccmacro.byliyz.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CC Macro Analysis OS">
+<meta property="og:title" content="Method &amp; Eval · China Nominal Growth Monitor">
+<meta property="og:description" content="How the system keeps itself honest: deterministic eval checks, data sources and their status, known limitations.">
+<meta property="og:url" content="https://ccmacro.byliyz.com/en/method.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://ccmacro.byliyz.com/static/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="China Nominal Growth Monitor: a preregistered, falsifiable view of whether China&#39;s nominal growth is turning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Method &amp; Eval · China Nominal Growth Monitor">
+<meta name="twitter:description" content="How the system keeps itself honest: deterministic eval checks, data sources and their status, known limitations.">
+<meta name="twitter:image" content="https://ccmacro.byliyz.com/static/og-en.png">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../static/style.css">
+
+<link rel="stylesheet" href="../static/research.css">
+<link rel="stylesheet" href="../static/research-desk.css">
+<link rel="stylesheet" href="/public_market/shell.css"><script defer src="/public_market/shell.js"></script></head>
+<body class="loc-en page-method has-reading-progress"><div id="pm-header" data-nav="macro"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">CC Macro<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-sub">China nominal growth</span></a>
+  <nav id="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="news.html">News</a><a href="data.html">Data</a><a href="research.html">Research</a><a href="japanification.html">Japanification</a></nav>
+  <div class="header-tools">
+    <div class="lang" role="group" aria-label="Language"><a href="../zh/method.html" data-lang="zh" data-base="../zh/method.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><span class="lang-sep" aria-hidden="true">/</span><span class="cur" lang="en" aria-current="true">EN</span></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="visually-hidden">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  </div>
+</div><span class="scroll-progress" aria-hidden="true"></span></header>
+<main id="main"><div class="wrap">
+
+<div class="eyebrow">Method &amp; Eval</div>
+<h1>How the system keeps itself honest</h1>
+
+<h2>Research chain</h2>
+<p>Observation → surprise → marginal change → decomposition → mechanism → cross-check → research view → asset implication → evidence test. Every interpretation answers ten questions, from &#34;compared with what?&#34; to &#34;what print would prove this wrong?&#34;</p>
+<p>Four lenses keep the wording honest. Level: where an indicator stands. Marginal change: which way it is moving now, which cumulative series can hide. Breadth: whether the move is shared. Mechanism: what drives it. A claim that mixes them is rewritten before it is published.</p>
+
+<h2>From data to thesis</h2>
+<div class="grid3">
+  <div class="method-step"><h3>1 · Observations</h3><p class="small">Append-only rows with release date, retrieval time and source class. Unknown release dates are recorded as unknown, never guessed.</p></div>
+  <div class="method-step"><h3>2 · Claims</h3><p class="small">Numbers enter prose only as bound references to observations or derived values. Each claim is typed Fact, Derived, External view or Inference, and exists in both languages with the same bindings.</p></div>
+  <div class="method-step"><h3>3 · Thesis</h3><p class="small">19 evidence tests move hypotheses; preregistered terminal rules move the thesis. Probability changes in 5-point steps, always with reasons.</p></div>
+</div>
+
+<h2 id="automation">Automatic refresh vs analyst judgment</h2>
+<p>A scheduled job checks the official release calendar twice a day. When a release is due it fetches the new data from the official source, appends only genuinely new observations (a revised value is kept as a new vintage), re-runs every evidence test against the preregistered case, records which tests flipped, runs the eval below and rebuilds this site. Running it again with nothing new does nothing.</p>
+<div class="grid2">
+  <div class="method-step"><h3>Updated automatically</h3><p class="small">Observations, derived values, evidence-test outcomes, the terminal-rule check, charts and a factual record of what changed. A preregistered terminal rule is the only automatic way the thesis status can change.</p></div>
+  <div class="method-step"><h3>Changed only by the analyst</h3><p class="small">Probability and confidence. After a release the analyst appends an update saying whether it changes the thesis; any probability change must cite evidence and reasoning or the eval fails. The refresh only offers a mechanical tally of the direction of test flips.</p></div>
+</div>
+
+<p class="small muted">Latest refresh 15 Dec 2026, 07:47 UTC: 
+  gacc_us reachable · nbs reachable.</p>
+
+
+<h2 id="ai">Where AI is used, and where it is forbidden</h2>
+<p>Three jobs are kept apart. Deterministic software establishes what happened. An AI Research Copilot interprets what it means. The analyst decides what to believe. The Copilot is in shadow mode: every run is recorded for audit and evaluation, and nothing it writes is shown on this site as the research view unless the analyst accepts it.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="ai"><table>
+<thead><tr><th>Task</th><th>Done by</th><th>Checked by</th></tr></thead><tbody>
+
+<tr><td class="small">Fetching and calculating data, vintages and as-of dates, evidence-test outcomes, terminal rules, and finding which observations and tests changed</td><td class="small">Software</td><td class="small">Eval gate E0 to E5, unit tests, historical replay</td></tr>
+
+<tr><td class="small">Writing numbers into text</td><td class="small">Software. The AI writes only references to evidence; code fills in the values</td><td class="small">A closed list of evidence ids for each run; any figure typed by the model fails validation</td></tr>
+
+<tr><td class="small">Judging whether a change is material, mapping it to the hypotheses, naming the strongest competing explanation, what the evidence does not prove, and the next research questions</td><td class="small">AI Research Copilot: two bounded calls, a draft and then a challenge</td><td class="small">Hard validation of every output, then analyst review</td></tr>
+
+<tr><td class="small">Probability, conviction and every change to the thesis</td><td class="small">Analyst</td><td class="small">Thesis discipline check E5; append-only, time-stamped updates</td></tr>
+
+</tbody></table></div>
+<h3>What the AI never does</h3>
+<ul class="small"><li>Type a data figure, or recompute an indicator in prose</li><li>Decide whether a terminal rule has fired, or change a preregistered rule or the mechanical direction of an evidence test</li><li>Output or change a probability or a conviction</li><li>Cite evidence outside the list the software supplies, or anything dated after the information set</li><li>Publish. An answer that fails validation is discarded, and a run without a complete record is not used</li></ul>
+<p class="small muted">Copilot v0 is in shadow mode. A historical replay tests interpretation under a given framework, not the framework&#39;s predictive power, and is never presented as live evidence.</p>
+
+<h2 id="eval">Deterministic eval</h2>
+
+<p class="small muted">Generated 15 Dec 2026, 07:49 UTC · commit <span class="mono">3297e8b</span> · public mode</p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="eval"><table>
+<thead><tr><th>Check</th><th>What it proves</th><th>Status</th></tr></thead><tbody>
+
+<tr><td class="mono">E0 Data quality</td><td class="small">Schema, duplicates, period formats, provenance or a stated limitation for every row<div class="muted">cn_cgb10y: not in public build (private_only); private mode only; cn_gov_fund_rev_ytd_yoy: no observations …</div></td>
+<td><span class="st pen">! warn</span></td></tr>
+
+<tr><td class="mono">E1 Citation integrity</td><td class="small">Every number in every claim equals the data as of the claim&#39;s date; both language versions of a claim bind the same numbers and name the same periods</td>
+<td><span class="st sup">✓ pass</span></td></tr>
+
+<tr><td class="mono">E2 Derived calculation lineage</td><td class="small">Every derived value recomputes from observations that exist</td>
+<td><span class="st sup">✓ pass</span></td></tr>
+
+<tr><td class="mono">E3 As-of leakage</td><td class="small">Nothing is cited before it was released</td>
+<td><span class="st sup">✓ pass</span></td></tr>
+
+<tr><td class="mono">E4 Preregistration immutability</td><td class="small">Baseline, amendments, updates and refresh records were committed once and never edited; amendments precede the first tested release<div class="muted">2026-12-15T0747Z.json: not committed yet</div></td>
+<td><span class="st pen">! warn</span></td></tr>
+
+<tr><td class="mono">E5 Thesis update discipline</td><td class="small">Probability on a 5-point grid; every change explained; terminal status only via rules</td>
+<td><span class="st sup">✓ pass</span></td></tr>
+
+</tbody></table></div>
+
+<p class="small muted">These checks are deterministic code. A model grading its own research is not treated as evidence of correctness.</p>
+
+<h2 id="limitations">Known data limitations</h2>
+<ul class="small"><li>GDP history is the current revised vintage, not first prints; first prints are captured going forward.</li><li>Release dates are official (NBS release agenda) for NBS series. PBOC, FRED and agency series republished on the NBS portal carry no first-release date, so their availability is the time they were retrieved.</li><li>The China 10-year government bond yield has no redistributable public source and is not part of the public build. Its licensed source (Wind) is used only in the researcher&#39;s local Private Research Mode; nothing derived from it is published, and this public site runs on official and open sources alone.</li><li>Government fund revenue has no reachable public route (the Ministry of Finance release host refuses automated access), so that diagnostic is absent.</li><li>Exports to the US are missing for 2024-09 and 2024-10, which the customs English bulletin never posted.</li><li>The NBS data portal can trail the NBS press release by several days; the refresh picks a release up once the portal carries it.</li><li>Year-to-date indicators smooth recent changes. Where it matters, the site reads the direction of the cumulative rate to infer the latest single month, and says so.</li><li>Policy events are curated by hand from official sources and are context only. They are not evidence tests, and they do not alter the preregistered baseline.</li></ul>
+
+<h2 id="sources">Data sources and boundary</h2>
+<p>Private Research Mode consumes Wind and licensed research through a local-only V1.2 Phase 1 integration and runs private diagnostics on top of it (Phase 2, also local-only); it is not required for the public V1. This public site is built only from official and open sources and tracked research artifacts. A claim that depends on licensed data shows as withheld rather than disappearing.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="sources"><table class="sources-table">
+  <thead><tr><th>Source</th><th>Status</th></tr></thead>
+  <tbody>
+  
+  <tr><td><strong>NBS</strong> <span class="muted small">National Bureau of Statistics</span></td>
+    <td><span class="src active"><span class="dot" aria-hidden="true"></span>active</span></td></tr>
+  
+  <tr><td><strong>PBOC</strong> <span class="muted small">People&#39;s Bank of China</span></td>
+    <td><span class="src active"><span class="dot" aria-hidden="true"></span>active</span></td></tr>
+  
+  <tr><td><strong>GACC</strong> <span class="muted small">General Administration of Customs</span></td>
+    <td><span class="src active"><span class="dot" aria-hidden="true"></span>active</span></td></tr>
+  
+  <tr><td><strong>FRED</strong> <span class="muted small">Federal Reserve Bank of St. Louis (FRED)</span></td>
+    <td><span class="src active"><span class="dot" aria-hidden="true"></span>active</span></td></tr>
+  
+  <tr><td><strong>Wind</strong> <span class="muted small">Wind</span></td>
+    <td><span class="src private_pending"><span class="dot" aria-hidden="true"></span>private / local only</span><div class="small muted">Private Research Mode consumes Wind and licensed research through a local-only integration (private snapshots and private diagnostics on the researcher&#39;s machine). Wind data is never published, and the public V1 does not depend on it.</div></td></tr>
+  
+  </tbody></table></div>
+
+<h2 id="budget">Metric budget</h2>
+<p>23 core metrics, evaluated in every run, and 37 diagnostics, pulled only when a core signal needs decomposition.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="budget"><table>
+<thead><tr><th>Metric</th><th>Tier</th><th>Serves</th><th>Why it is here</th><th>Source</th></tr></thead><tbody>
+
+<tr><td>Nominal GDP, single quarter, current prices<div class="small muted" lang="zh-Hans">国内生产总值（当季，现价）</div></td><td class="small">core</td><td class="mono small">H1, H2</td><td class="small">Target variable. With real GDP it gives nominal growth and the implied deflator.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Real GDP YoY, single quarter<div class="small muted" lang="zh-Hans">国内生产总值不变价当季同比</div></td><td class="small">core</td><td class="mono small">H1, H2</td><td class="small">Denominator of the implied deflator; real side of nominal growth.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI YoY<div class="small muted" lang="zh-Hans">工业生产者出厂价格指数同比</div></td><td class="small">core</td><td class="mono small">H1, H0</td><td class="small">Monthly proxy for the industrial deflator; the main high-frequency price signal.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI MoM<div class="small muted" lang="zh-Hans">工业生产者出厂价格指数环比</div></td><td class="small">core</td><td class="mono small">H1, H0</td><td class="small">Momentum free of base effects; distinguishes a real turn from a base-effect turn.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI YoY<div class="small muted" lang="zh-Hans">居民消费价格指数同比</div></td><td class="small">core</td><td class="mono small">H1</td><td class="small">Consumer-side price level; part of the GDP deflator.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Core CPI YoY (ex food and energy)<div class="small muted" lang="zh-Hans">扣除食品和能源价格后的核心CPI同比</div></td><td class="small">core</td><td class="mono small">H2, H0</td><td class="small">Demand-driven price pressure; key discriminator between H2 (demand recovery) and H0 (supply-only).</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Manufacturing PMI, output prices<div class="small muted" lang="zh-Hans">制造业PMI出厂价格指数</div></td><td class="small">core</td><td class="mono small">H1</td><td class="small">Leads PPI MoM by roughly one release; earliest price read each month.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>M1 YoY<div class="small muted" lang="zh-Hans">M1同比</div></td><td class="small">core</td><td class="mono small">H2</td><td class="small">Corporate and household transaction balances; a leading read on private activity.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+<tr><td>New RMB loans to households, medium and long term, year-to-date<div class="small muted" lang="zh-Hans">住户中长期贷款新增（年初至今）</div></td><td class="small">core</td><td class="mono small">H2</td><td class="small">Mortgage demand; the cleanest private-credit read on households. Use single() for monthly flow.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+<tr><td>Retail sales of consumer goods YoY<div class="small muted" lang="zh-Hans">社会消费品零售总额当月同比</div></td><td class="small">core</td><td class="mono small">H2</td><td class="small">Nominal household consumption.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Commodity building sales area, YTD YoY<div class="small muted" lang="zh-Hans">商品房销售面积累计同比</div></td><td class="small">core</td><td class="mono small">H2</td><td class="small">Property demand; the largest single drag on private demand since 2021.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Industrial enterprise profits, YTD YoY<div class="small muted" lang="zh-Hans">规模以上工业企业利润总额累计同比</div></td><td class="small">core</td><td class="mono small">H1, H2</td><td class="small">Where price and volume meet margins; tests whether reflation reaches corporate income.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Manufacturing PMI, new orders<div class="small muted" lang="zh-Hans">制造业PMI新订单指数</div></td><td class="small">core</td><td class="mono small">H2</td><td class="small">Earliest monthly demand read.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Manufacturing PMI, headline<div class="small muted" lang="zh-Hans">制造业采购经理指数</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Headline composite diffusion index for manufacturing business conditions; diagnostic context, not a preregistered evidence test.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Total social financing stock YoY<div class="small muted" lang="zh-Hans">社会融资规模存量同比</div></td><td class="small">core</td><td class="mono small">H3, H2</td><td class="small">Aggregate credit growth across loans, bonds and government debt.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+<tr><td>TSF, government bond net financing (monthly flow)<div class="small muted" lang="zh-Hans">社融口径政府债券净融资（当月）</div></td><td class="small">core</td><td class="mono small">H3</td><td class="small">Fiscal credit impulse; separates government-led from private credit growth.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+<tr><td>General public budget expenditure, YTD YoY<div class="small muted" lang="zh-Hans">一般公共预算支出累计同比</div></td><td class="small">core</td><td class="mono small">H3</td><td class="small">Spending side of fiscal impulse.</td><td class="small">Ministry of Finance (via the NBS portal)</td></tr>
+
+<tr><td>Exports in USD, YoY<div class="small muted" lang="zh-Hans">出口金额（美元计）当月同比</div></td><td class="small">core</td><td class="mono small">H4</td><td class="small">External demand contribution to nominal growth.</td><td class="small">General Administration of Customs</td></tr>
+
+<tr><td>Manufacturing PMI, new export orders<div class="small muted" lang="zh-Hans">制造业PMI新出口订单指数</div></td><td class="small">core</td><td class="mono small">H4</td><td class="small">Leading read on export momentum.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Brent crude, monthly average<div class="small muted" lang="zh-Hans">布伦特原油价格（月均，美元/桶）</div></td><td class="small">core</td><td class="mono small">H0, H1</td><td class="small">Imported cost-push into PPI; a supply-side price driver (H0).</td><td class="small">Federal Reserve Bank of St. Louis (FRED)</td></tr>
+
+<tr><td>Copper, monthly average<div class="small muted" lang="zh-Hans">铜价（月均，美元/吨）</div></td><td class="small">core</td><td class="mono small">H0, H1</td><td class="small">Global industrial-metals price driver of upstream PPI.</td><td class="small">Federal Reserve Bank of St. Louis (FRED)</td></tr>
+
+<tr><td>CNY per USD, monthly average<div class="small muted" lang="zh-Hans">美元兑人民币汇率（月均）</div></td><td class="small">core</td><td class="mono small">H3</td><td class="small">Fed/USD -&gt; CNY channel; constraint on PBOC easing room.</td><td class="small">Federal Reserve Bank of St. Louis (FRED)</td></tr>
+
+<tr><td>US 10-year Treasury yield, monthly average<div class="small muted" lang="zh-Hans">美国10年期国债收益率（月均）</div></td><td class="small">core</td><td class="mono small">H3</td><td class="small">US rate level; with CGB 10Y gives the China-US spread that binds PBOC policy.</td><td class="small">Federal Reserve Bank of St. Louis (FRED)</td></tr>
+
+<tr><td>China 10-year government bond yield, month-end<div class="small muted" lang="zh-Hans">10年期国债到期收益率</div></td><td class="small">core</td><td class="mono small">H1, H2, H3</td><td class="small">Market-implied view of nominal growth; benchmark our thesis against the bond market.</td><td class="small">Wind</td></tr>
+
+<tr><td>PPI, producer goods YoY<div class="small muted" lang="zh-Hans">PPI生产资料同比</div></td><td class="small">diagnostic</td><td class="mono small">H0, H1</td><td class="small">Pull when PPI moves; upstream-led moves point to supply or commodity drivers (H0).</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI, consumer goods YoY<div class="small muted" lang="zh-Hans">PPI生活资料同比</div></td><td class="small">diagnostic</td><td class="mono small">H0, H2</td><td class="small">Pull when PPI moves; downstream pass-through suggests demand (H2) rather than supply.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Industrial value added, real YoY<div class="small muted" lang="zh-Hans">规模以上工业增加值当月同比</div></td><td class="small">diagnostic</td><td class="mono small">H0, H2</td><td class="small">Pull when prices rise; rising prices with falling output fits supply discipline (H0).</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>New RMB loans to non-financial corporates, medium and long term, YTD<div class="small muted" lang="zh-Hans">企（事）业单位中长期贷款新增（年初至今）</div></td><td class="small">diagnostic</td><td class="mono small">H2, H3</td><td class="small">Pull when TSF moves; separates capex credit demand from government bond issuance.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+<tr><td>Government fund budget revenue, YTD YoY<div class="small muted" lang="zh-Hans">政府性基金预算收入累计同比</div></td><td class="small">diagnostic</td><td class="mono small">H2, H3</td><td class="small">Pull when fiscal or property signals conflict; land sales link property weakness to local fiscal capacity.</td><td class="small">Ministry of Finance (via the NBS portal)</td></tr>
+
+<tr><td>Exports to the United States in USD, YTD YoY<div class="small muted" lang="zh-Hans">对美出口（美元计）累计同比</div></td><td class="small">diagnostic</td><td class="mono small">H4</td><td class="small">Pull when exports move; isolates tariff-exposed demand from rerouting to other markets.</td><td class="small">General Administration of Customs</td></tr>
+
+<tr><td>Non-manufacturing business activity PMI<div class="small muted" lang="zh-Hans">非制造业商务活动指数</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Services business activity PMI<div class="small muted" lang="zh-Hans">服务业商务活动指数</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Construction business activity PMI<div class="small muted" lang="zh-Hans">建筑业商务活动指数</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Composite PMI output index<div class="small muted" lang="zh-Hans">综合PMI产出指数</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Urban surveyed unemployment rate<div class="small muted" lang="zh-Hans">全国城镇调查失业率</div></td><td class="small">diagnostic</td><td class="mono small">H2</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI MoM<div class="small muted" lang="zh-Hans">CPI 居民消费价格环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Core CPI, excluding food and energy MoM<div class="small muted" lang="zh-Hans">CPI 不包括食品和能源环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI food YoY<div class="small muted" lang="zh-Hans">CPI 食品同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI food MoM<div class="small muted" lang="zh-Hans">CPI 食品环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI pork YoY<div class="small muted" lang="zh-Hans">CPI 猪肉同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI pork MoM<div class="small muted" lang="zh-Hans">CPI 猪肉环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI transport fuel / energy (classification break 2026) YoY<div class="small muted" lang="zh-Hans">CPI 交通工具用燃料／能源（2026年口径变化）同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI transport fuel / energy (classification break 2026) MoM<div class="small muted" lang="zh-Hans">CPI 交通工具用燃料／能源（2026年口径变化）环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI services YoY<div class="small muted" lang="zh-Hans">CPI 服务同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI services MoM<div class="small muted" lang="zh-Hans">CPI 服务环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI consumer goods YoY<div class="small muted" lang="zh-Hans">CPI 消费品同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>CPI consumer goods MoM<div class="small muted" lang="zh-Hans">CPI 消费品环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI producer goods MoM<div class="small muted" lang="zh-Hans">PPI 生产资料环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI consumer goods MoM<div class="small muted" lang="zh-Hans">PPI 生活资料环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI mining YoY<div class="small muted" lang="zh-Hans">PPI 采掘同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI mining MoM<div class="small muted" lang="zh-Hans">PPI 采掘环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI raw materials YoY<div class="small muted" lang="zh-Hans">PPI 原材料同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI raw materials MoM<div class="small muted" lang="zh-Hans">PPI 原材料环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI processing YoY<div class="small muted" lang="zh-Hans">PPI 加工同比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>PPI processing MoM<div class="small muted" lang="zh-Hans">PPI 加工环比</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published monthly component for tracing price transmission; no inferred contribution or automatic judgment.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Manufacturing PMI main raw-material purchase prices<div class="small muted" lang="zh-Hans">制造业PMI主要原材料购进价格</div></td><td class="small">diagnostic</td><td class="mono small">H1</td><td class="small">Published manufacturing purchase-price diffusion index; 50 means unchanged prices, not zero inflation.</td><td class="small">National Bureau of Statistics</td></tr>
+
+<tr><td>Goods imports USD YoY<div class="small muted" lang="zh-Hans">美元计价进口同比</div></td><td class="small">diagnostic</td><td class="mono small">H4</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">General Administration of Customs</td></tr>
+
+<tr><td>Goods trade balance, USD thousand<div class="small muted" lang="zh-Hans">货物贸易差额（千美元）</div></td><td class="small">diagnostic</td><td class="mono small">H4</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">General Administration of Customs</td></tr>
+
+<tr><td>General public budget revenue YTD YoY<div class="small muted" lang="zh-Hans">一般公共预算收入累计同比</div></td><td class="small">diagnostic</td><td class="mono small">H3</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">Ministry of Finance (via the NBS portal)</td></tr>
+
+<tr><td>Broad money M2 YoY<div class="small muted" lang="zh-Hans">广义货币M2同比</div></td><td class="small">diagnostic</td><td class="mono small">H3</td><td class="small">Public macro context for activity, demand and policy transmission; no automatic thesis judgment.</td><td class="small">People&#39;s Bank of China</td></tr>
+
+</tbody></table></div>
+
+</div></main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">CC Macro<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-sub">China nominal growth</span></a>
+      <p>Research system, not investment advice.</p>
+      <p class="footer-owner">A project by <a href="https://www.byliyz.com/" rel="noopener">liyz</a>.</p>
+    </div>
+    <nav class="footer-col" aria-label="Site"><h2>Site</h2><ul><li><a href="index.html">Overview</a></li><li><a href="news.html">News</a></li><li><a href="data.html">Data</a></li><li><a href="research.html">Research</a></li><li><a href="japanification.html">Japanification</a></li></ul></nav>
+    <nav class="footer-col footer-links" aria-label="Research &amp; method"><h2>Research &amp; method</h2><ul><li><a href="memo.html">Research</a></li><li><a href="japanification.html">Japanification</a></li><li><a href="library.html">Research Library</a></li><li><a href="daily.html">Daily</a></li><li><a href="policy.html">Policy</a></li><li><a href="evidence.html">Thesis &amp; Evidence</a></li><li><a href="updates.html">Release Updates</a></li><li><a href="data.html">Evidence Explorer</a></li><li><a href="method.html">Method &amp; Eval</a></li></ul></nav>
+    <div class="footer-col"><h2>Sources</h2><p>Public build: official / open sources only (NBS, PBOC, MOF, GACC, FRED). Licensed data is never published; claims that rely on it are marked as withheld.</p></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-base">Built 17 Dec 2026, 14:02 UTC from commit <span class="mono">36ef27b</span>.</p>
+  </div>
+</div></footer>
+<script src="../static/charts.js"></script>
+<script src="../static/site.js"></script>
+
+
+</body>
+</html>
