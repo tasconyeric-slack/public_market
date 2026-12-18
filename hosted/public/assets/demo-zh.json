@@ -1,5 +1,5 @@
 {
-  "statement": "NVIDIA 的 AI 基础设施增长依赖持续需求与 Rubin 按期量产。",
+  "statement": "英伟达的 AI 基础设施增长依赖持续需求与 Rubin 按期量产。",
   "falsifiers": ["Rubin 时间表被修订"],
   "drivers": [
     {
@@ -30,11 +30,11 @@
   "events": {
     "irrelevant": {
       "information": "合成示例：办公家具时间表更新",
-      "source": "合成场景 · 并非真实 NVIDIA 公告"
+      "source": "合成场景 · 并非真实英伟达公告"
     },
     "rubin": {
       "information": "合成示例：Rubin 时间表推迟",
-      "source": "合成场景 · 并非真实 NVIDIA 公告"
+      "source": "合成场景 · 并非真实英伟达公告"
     }
   },
   "reasoning": "所提供的合成观察与此前的执行时间表矛盾。",

@@ -1,4 +1,4 @@
-"""Expose recent headline metadata only, never republish article bodies."""
+"""Present dated headlines and short Chinese summaries from the macro feed."""
 from datetime import datetime, timedelta, timezone
 import re
 from urllib.parse import urlsplit
@@ -22,7 +22,15 @@ def headlines(snapshot):
             continue
         group = "公司" if re.search(r"\(\d{5,6}\)|财报",title) else "行业" if re.search("设备|能源|算力|医疗|半导体|售电",title) else "市场" if re.search("利率|降准|降息|证监|加息|QDII|证券|汇率",title) else "宏观"
         stamp = local_time(item["last_at"])
-        rows[url] = (stamp, [stamp.strftime("%m-%d %H:%M"),group,title,item["publisher"],"",url,group])
+        publisher = (item.get("publisher") or "").strip()
+        summary = re.sub(r"\s+", " ", item.get("summary_zh") or "").strip()
+        summary = summary.removeprefix(f"【{title}】").strip()
+        if summary == title:
+            summary = ""
+        if len(summary) > 140:
+            summary = summary[:140] + "…"
+        rows[url] = (stamp, [stamp.strftime("%m-%d"), group, title,
+                             "" if publisher == "热" else publisher, summary, url, group])
     ordered = sorted(rows.values(),key=lambda x:x[0],reverse=True)
     return {"date":local_time(snapshot["as_of"]).strftime("%Y-%m-%d %H:%M"), "news":[x[1] for x in ordered[:50]]}
 

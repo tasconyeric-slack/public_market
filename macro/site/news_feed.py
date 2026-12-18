@@ -142,7 +142,8 @@ def news_context(model, loc):
         events.append({'id': e['event_id'], **_headline(e['title_zh'], e.get('ai'), loc, show), 'summary': e.get('summary_zh', '') if e.get('summary_zh') != e['title_zh'] else '',
                        'url': e['url'], 'publisher': e['publisher'], 'n_sources': len(e['publishers']), 'official': e['official'],
                        'hot': e['heat'] >= 1.5, 'topic': e['topic'], 'topic_name': _topic(e['topic'], loc), 'time': _when(e['last_at'], loc),
-                       'last_at': e['last_at'], 'importance': e['importance'], 'others': others[:6], 'related': _related(model, e['topic'], loc) if is_release else [],
+                       'last_at': e['last_at'], 'day': stamp(e['first_at']).astimezone(BEIJING).date().isoformat(),
+                       'importance': e['importance'], 'others': others[:6], 'related': _related(model, e['topic'], loc) if is_release else [],
                        'zh_only': loc == 'en', 'facts': facts, 'action': action})
     # top stories: the last 48 hours by importance, then older selected events
     recent = [e for e in events if (stamp(cutoff) - stamp(e['last_at'])).total_seconds() <= 48 * 3600]

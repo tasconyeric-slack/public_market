@@ -37,6 +37,7 @@
 {% elif banner %}<div class="banner"><div class="wrap">{{ banner }}</div></div>
 {% elif not baseline %}<div class="banner"><div class="wrap">{{ t('banner.no_baseline') }}</div></div>{% endif %}
 <a class="skip" href="#main">{{ t('a11y.skip') }}</a>
+{% if not embedded %}
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html"><span class="brand-mark">CC Macro<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-sub">{{ t('site.tagline') }}</span></a>
   <nav id="primary-nav" aria-label="{{ t('a11y.nav') }}">{% for f, label, on in nav %}<a href="{{ f }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
@@ -51,9 +52,13 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="visually-hidden">{{ t('portal.menu') }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   </div>
 </div><span class="scroll-progress" aria-hidden="true"></span></header>
+{% endif %}
 <main id="main"><div class="wrap">
 {% block body %}{% endblock %}
 </div></main>
+{% if embedded %}
+<!-- shared-footer -->
+{% else %}
 <footer class="site-footer"><div class="wrap">
   <div class="footer-cols">
     <div class="footer-brand">
@@ -69,6 +74,7 @@
     <p class="footer-base">{{ t('footer.built_html', built=built_at|when, commit=commit or t('footer.uncommitted')) }}</p>
   </div>
 </div></footer>
+{% endif %}
 <script src="{{ asset }}charts.js"></script>
 <script src="{{ asset }}site.js"></script>
 {% if page in ["index", "daily"] %}<script src="{{ asset }}news-feed.js"></script>{% endif %}

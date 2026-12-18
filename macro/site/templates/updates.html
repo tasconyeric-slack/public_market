@@ -1,6 +1,29 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
+{% if embedded %}
+<h1>研究判断回顾</h1>
+<p class="lede">{{ case.question }}</p>
+<div class="timeline">
+{% for item in audit_items %}{% set d = item.doc %}
+  {% if item.kind == 'baseline' %}
+  <article class="tl-item base" id="baseline">
+    <h2>初始判断</h2><p>{{ d.rationale_l }}</p>
+  </article>
+  {% elif item.kind == 'amendment' %}
+  <article class="tl-item amend" id="{{ d.id }}">
+    <h2>{{ d.title_l }}</h2><p>{{ d.reason_l }}</p><p>{{ d.effect_l }}</p>
+  </article>
+  {% elif item.kind == 'update' %}
+  <article class="tl-item" id="u-{{ d._file.rsplit('.', 1)[0] }}">
+    <h2>{{ d.release_l }}</h2><p class="diff">{{ t('updates.diff_line', p0=d.previous_state.probability|pct, p1=d.probability|pct, c0=v.confidence(d.previous_state.conviction), c1=v.confidence(d.conviction), direction=v.direction(d.last_update_direction), status=v.status(d.status)) }}</p>
+    <p>{{ d.does_this_change_the_thesis_l }}</p>
+  </article>
+  {% endif %}
+{% endfor %}
+</div>
+<p><a href="evidence.html">查看证据与判断标准 →</a> · <a href="research.html">周报与月报 →</a></p>
+{% else %}
 <div class="eyebrow">{{ t('nav.updates') }}</div>
 <h1>{{ t('updates.h1') }}</h1>
 <p class="lede">{{ t('updates.lede') }}</p>
@@ -81,5 +104,6 @@
   </div>
 </div>
 {% if not updates and not latest_review %}<p class="small muted">{{ t('updates.no_update_yet') }}</p>{% endif %}
+{% endif %}
 {% endif %}
 {% endblock %}

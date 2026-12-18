@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import shutil
 import subprocess
@@ -56,11 +57,12 @@ from portal import CATEGORY_METRICS, portal_context  # noqa: E402
 from news_feed import news_context, edition_context, archive_context, edition_days, archive_months
 from daily import build_desk, desk_context, write_desk  # noqa: E402
 from data_portal import build_data_portal, data_context, public_history, write_data_assets  # noqa: E402
-from research_editions import build_editions, edition_context as research_context, write_editions
+from research_editions import build_editions, edition_context as research_context, load_monthly_reports, write_editions
 from japanification import build_japanification_model, japanification_context, write_japanification_assets
 
 SITE = yaml.safe_load((ROOT / "site/site.yaml").read_text(encoding="utf-8"))
-SITE_URL = SITE["url"].rstrip("/")
+SITE_URL = os.environ.get("CC_MACRO_SITE_URL", SITE["url"]).rstrip("/")
+EMBEDDED = "CC_MACRO_SITE_URL" in os.environ
 HYP_ORDER = ["H1", "H2", "H3", "H4", "H0"]
 PAGES = ["index", "news", "daily", "data", "policy", "memo", "research", "japanification", "japanification-research", "japanification-alpha", "library", "evidence", "updates", "charts", "method"] + [f"data-{c}" for c in CATEGORY_METRICS]
 PRIMARY_PAGES = ["index", "news", "data", "research", "japanification"]
@@ -74,7 +76,7 @@ def page_file(stem: str) -> str:
 
 def page_url(loc: str, stem: str) -> str:
     """Absolute URL used in canonical / hreflang / Open Graph (identical on every host that serves the build)."""
-    return f"{SITE_URL}/{loc}/" if stem == "index" else f"{SITE_URL}/{loc}/{stem}.html"
+    return f"{SITE_URL}/{loc}/" if stem == "index" and not EMBEDDED else f"{SITE_URL}/{loc}/{stem}.html"
 
 
 def git(*args) -> str:
@@ -352,7 +354,7 @@ def build_model(cfg) -> dict:
     # ---- analyst reviews of releases: draft (awaiting) vs signed vs rejected; never a judgment by themselves
     reviews = load_reviews(case_dir) if baseline and not preview else []
     model = {
-        "preview": preview, "banner": cfg.banner, "draft": draft, "case": case, "metrics": metrics,
+        "preview": preview, "public_site": EMBEDDED, "banner": cfg.banner, "draft": draft, "case": case, "metrics": metrics,
         "baseline": baseline, "amendments": amendments, "updates": updates, "refreshes": refreshes,
         "judgment_doc": judgment_doc, "judgment_file": judgment_file, "state": state, "history": history,
         "hypotheses": hyp, "charts": charts, "charts_by_h": by_h, "freshness": freshness, "latest_release": latest_rel,
@@ -363,15 +365,20 @@ def build_model(cfg) -> dict:
         "next_releases": next_releases, "audit_items": audit_items, "reviews": reviews,
         "presentation": presentation, "frozen_zh": frozen_zh, "policy": policy, "sources": sources,
         "view_current": (presentation.get("applies_to") == judgment_file) if presentation else None,
-        "built_at": now.replace(microsecond=0).isoformat(), "commit": git("rev-parse", "--short", "HEAD"),
+        "built_at": now.replace(microsecond=0).isoformat(), "commit": (os.environ.get("VERCEL_GIT_COMMIT_SHA") or os.environ.get("COMMIT_REF") or git("rev-parse", "HEAD"))[:7],
         "case_dir": case_dir,
         "observations": ev_obs, "observation_history": public_history(obs, metrics), "release_calendar": calendar,
         "data_portal": build_data_portal(obs, metrics, test_rows, ev_as_of),
     }
     # Edition archive belongs to the live case, never a replay/custom-case sandbox.
+    live_case = case_dir.resolve() == (ROOT / "research/cases/cn-nominal").resolve()
     model["research_editions"] = (build_editions(model, obs, load_optional(ROOT / "research/editions.yaml"))
-                                   if case_dir.resolve() == (ROOT / "research/cases/cn-nominal").resolve() else [])
-    model["japanification"] = build_japanification_model()
+                                   if live_case else [])
+    if EMBEDDED:
+        model["research_editions"] = [e for e in model["research_editions"] if e["edition_type"] == "monthly"]
+    model["monthly_reports"] = (load_monthly_reports(ROOT / "research/monthly")
+                                if live_case and EMBEDDED and not preview else [])
+    model["japanification"] = build_japanification_model(public_site=EMBEDDED)
     return model
 
 
@@ -479,7 +486,11 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
     ctx["policy"] = v.policy()
     ctx["rules"] = v.rules()
     ctx["scenarios"] = v.scenarios()
-    ctx["limitations"] = v.limitations()
+    ctx["limitations"] = ([
+        "GDP 历史数据采用当前修订值。",
+        "累计增速会平滑近期变化。对单月走势的推断在正文中单独说明。",
+        "不同机构的统计覆盖范围和公布频率各异，按各指标的定义和所属期比较。",
+    ] if EMBEDDED else v.limitations())
     ctx["sources_status"] = v.sources_status()
     ctx["eval"] = eval_view(model, v)
     ctx["metrics_table"] = [{"name": v.metric_name(m.metric_id), "alt": m.name if loc == "zh" else (m.name_zh or ""),
@@ -534,11 +545,14 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
         if "desk" not in model:
             public_case = Path(model["case_dir"]).resolve() == (ROOT / "research/cases/cn-nominal").resolve()
             event_dir = ROOT / "data/events" if public_case and not model["preview"] and not model.get("banner") else None
-            model["desk"] = build_desk(model, events_dir=event_dir)
+            model["desk"] = build_desk(model, events_dir=event_dir, release_calendar_only=EMBEDDED)
         ctx["desk"] = desk_context(model["desk"], v)
         ctx["metrics"] = model["metrics"]
         ctx["macro_news"] = news_context(model, loc)
         if stem == "index":
+            if EMBEDDED:
+                ctx["prices_now"] = model["prices_now"]
+                ctx["series"] = model["data_portal"]["series"]
             by_metric = {ch["m"].metric_id: ch for ch in model["charts"]}
             ctx["macro_snapshot"] = []
             for kpi in ctx["desk"]["kpis"][:4]:
@@ -561,6 +575,9 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
     if stem == "data":
         ctx["data_explorer"] = data_context(model, v)
     ctx["research_editions"] = [research_context(e, v) for e in model.get("research_editions", [])]
+    if EMBEDDED and stem in ("memo", "evidence"):
+        ctx["prices_now"] = model["prices_now"]
+    ctx["monthly_reports"] = model["monthly_reports"]
     if stem in (*TRACK02_PAGES, "research"):
         ctx["jp"] = japanification_context(model.get("japanification") or {}, loc)
     ctx["footer_boundary"] = v.t("footer.boundary_track02") if stem in TRACK02_PAGES else v.t("footer.boundary")
@@ -592,20 +609,25 @@ def meta(v: View, stem: str) -> dict:
     key_stem = "data" if stem.startswith("data-") else ("news" if stem.startswith("news-") else stem)
     title_key = "research.title" if key_stem == "research" else f"page.{key_stem}.title"
     title = t("site.title") if stem == "index" else f"{t(title_key)} · {t('site.title')}"
+    if EMBEDDED:
+        label = {"index": "中国宏观总览", "research": "中国宏观月报", "policy": "政策对比"}.get(stem)
+        title = f"{label or t(title_key)} · 公开市场研究"
     return {
         "title": title, "description": t("research.description") if key_stem == "research" else t(f"page.{key_stem}.description"), "canonical": page_url(loc, stem),
-        "alternates": [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES] + [("x-default", f"{SITE_URL}/")],
-        "og_image": f"{SITE_URL}/static/og-{loc}.png", "og_image_alt": t("site.og_alt"),
-        "og_locale": L.OG_LOCALE[loc], "og_alternate": [L.OG_LOCALE[x] for x in L.LOCALES if x != loc],
-        "site_name": t("site.name"),
+        "alternates": [] if EMBEDDED else [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES] + [("x-default", f"{SITE_URL}/")],
+        "og_image": os.environ.get("CC_MACRO_SHARE_IMAGE", f"{SITE_URL}/static/og-{loc}.png"),
+        "og_image_alt": "公开市场研究" if EMBEDDED else t("site.og_alt"),
+        "og_locale": L.OG_LOCALE[loc], "og_alternate": [] if EMBEDDED else [L.OG_LOCALE[x] for x in L.LOCALES if x != loc],
+        "site_name": "公开市场研究" if EMBEDDED else t("site.name"),
     }
 
 
 # ---------------------------------------------------------------- render
 def make_env(loc: str) -> Environment:
     env = Environment(loader=FileSystemLoader(ROOT / "site/templates"), autoescape=select_autoescape(["html"]))
+    env.globals["embedded"] = EMBEDDED
     env.filters["pct"] = L.pct
-    env.filters["when"] = lambda v: L.fmt_when(v, loc)
+    env.filters["when"] = lambda v: L.fmt_when(v, loc, beijing=EMBEDDED)
     env.filters["date"] = lambda v: L.fmt_date(v, loc)
     env.filters["period"] = lambda v: L.fmt_period(v, loc)
     env.filters["num"] = lambda v: "–" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.2f}"
@@ -617,34 +639,60 @@ def make_env(loc: str) -> Environment:
     return env
 
 
+def price_summary(series):
+    def by_month(key):
+        return {p["period"]: p["value"] for p in series[key]["points"] if p["value"] is not None}
+    ppi, cpi = by_month("cn_ppi_yoy"), by_month("cn_cpi_yoy")
+    months = sorted(ppi.keys() & cpi.keys())[-12:]
+    def label(m):
+        return f"{m[:4]} 年 {int(m[5:])} 月"
+    last = months[-1]
+    return {"MONTH": last, "RANGE": f"{label(months[0])}至{label(last)}",
+            "SUMMARY": f"{label(last)}，工业生产者出厂价格指数（PPI）同比 {ppi[last]:+.1f}%，居民消费价格指数（CPI）同比 {cpi[last]:+.1f}%。"}
+
+
 def render_site(model: dict, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / "site/static", out / "static")
     write_data_assets(model["data_portal"], out)
+    if EMBEDDED:
+        model["prices_now"] = price_summary(model["data_portal"]["series"])
+        (out / "data/price-summary.json").write_text(json.dumps(model["prices_now"]), "utf8")
     write_editions(model.get("research_editions", []), out)
-    write_japanification_assets(out)
+    write_japanification_assets(out, public_bundle=model["japanification"] if EMBEDDED else None)
     from prices import write_price_assets
     write_price_assets(model['data_portal'], out)
     # browsers ask for /favicon.ico at the root before they read any <link>
     if (out / "static/favicon.ico").exists():
         shutil.copy(out / "static/favicon.ico", out / "favicon.ico")
     missing: dict[str, list[str]] = {}
-    for loc in L.LOCALES:
+    public_templates = {"research": "monthly-index.html", "policy": "policy-wording.html"}
+    for loc in (("zh",) if EMBEDDED else L.LOCALES):
         env, env_md = make_env(loc), Environment()
         v = View(model, loc)
         (out / loc).mkdir()
         for stem in PAGES:
+            if EMBEDDED and stem in ("daily", "updates", "charts"):
+                continue
             ctx = context(model, v, stem, env_md)
             ctx["meta"] = meta(v, stem)
             ctx["asset"] = "../static/"
             ctx["lang_base"] = {l: f"../{l}/{page_file(stem)}" for l in L.LOCALES}
             ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == stem or (s == "data" and stem.startswith("data-")) or (s == "research" and stem == "memo") or (s == "japanification" and stem in TRACK02_PAGES)) for s in PRIMARY_PAGES]
             ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "library", "daily", "policy", "evidence", "updates", "charts", "method"]]
-            html = env.get_template('prices.html' if stem == 'data-prices' else ("data-category.html" if stem.startswith("data-") else page_file(stem))).render(**ctx)
+            template = 'prices.html' if stem == 'data-prices' else ("data-category.html" if stem.startswith("data-") else page_file(stem))
+            if EMBEDDED:
+                template = public_templates.get(stem, template)
+            html = env.get_template(template).render(**ctx)
             (out / loc / page_file(stem)).write_text(html, encoding="utf-8")
+            if EMBEDDED and stem == "index":
+                calendar = env.get_template("economic-calendar.html").render(**ctx)
+                (out / "calendar-fragment.html").write_text(calendar, encoding="utf-8")
             if stem == "news" and ctx["macro_news"]["enabled"]:
                 base = {k: ctx[k] for k in ("nav", "footer_nav", "asset")}
                 for kind, keys, render_ctx in (("edition", edition_days(), edition_context), ("archive", archive_months(), archive_context)):
+                    if EMBEDDED and kind == "edition":
+                        continue
                     for key in keys:
                         sub = f"news-{kind}-{key}"
                         sctx = {**context(model, v, sub, env_md), **base, kind: render_ctx(key, loc), "meta": meta(v, sub),
@@ -656,17 +704,30 @@ def render_site(model: dict, out: Path) -> dict:
             ctx = context(model, v, "research", env_md)
             ctx["page"] = stem
             ctx["edition"] = research_context(edition, v)
-            ctx["meta"] = {**meta(v, "research"), "title": ctx["edition"]["title"] + " · CC Macro",
+            ctx["meta"] = {**meta(v, "research"), "title": ctx["edition"]["title"] + (" · 公开市场研究" if EMBEDDED else " · CC Macro"),
                            "canonical": page_url(loc, stem),
-                           "alternates": [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES]}
+                           "alternates": [] if EMBEDDED else [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES]}
             ctx["asset"] = "../static/"
             ctx["lang_base"] = {l: f"../{l}/{stem}.html" for l in L.LOCALES}
             ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == "research") for s in PRIMARY_PAGES]
             ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "daily", "policy", "evidence", "updates", "method"]]
             (out / loc / page_file(stem)).write_text(env.get_template("research-edition.html").render(**ctx), encoding="utf-8")
+        if EMBEDDED:
+            ctx = context(model, v, "research", env_md)
+            for report in model["monthly_reports"]:
+                if any(e["edition_id"] == report["stem"] for e in model["research_editions"]):
+                    continue
+                stem = report["stem"]
+                title = f"{report['label']}宏观月报 · {report['title']}"
+                ctx["meta"] = {**meta(v, "research"), "title": title, "description": report["summary"],
+                               "canonical": page_url(loc, stem)}
+                html = env.get_template("monthly-report.html").render(**ctx, report=report, asset="../static/")
+                (out / loc / page_file(stem)).write_text(html, encoding="utf-8")
         missing[loc] = sorted(set(v.missing))
     # the root selector and the legacy V1.0 flat URLs
     write_desk(model["desk"], out)
+    if EMBEDDED:
+        return missing
     t_en, t_zh = L.Translator("en"), L.Translator("zh")
     env = make_env("en")
     root_ctx = {"site_url": SITE_URL, "t_en": t_en, "t_zh": t_zh, "asset": "static/",
@@ -695,7 +756,7 @@ def main(argv=None) -> int:
     model = build_model(a)
     missing = render_site(model, out)
     n = sum(1 for _ in out.rglob("*.html"))
-    print(f"built {n} pages ({len(L.LOCALES)} locales x {len(PAGES)} + selector + {len(PAGES) - 1} legacy redirects) -> {out}")
+    print(f"built {n} pages -> {out}")
     for loc, items in missing.items():
         if items and model["presentation"]:
             print(f"warning: {len(items)} text(s) fell back to English on the {loc} pages: {items[:5]}", file=sys.stderr)

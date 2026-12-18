@@ -23,8 +23,8 @@
     box.className='pm-macro';
     root.replaceChildren(box);
     box.innerHTML=`
-      <div class="mm-head"><h1>中国宏观</h1><a href="/cc/en/index.html">English ↗</a></div>
-      <div class="mm-note"><div><small>中国名义增长　/　研究判断　·　2026.10.04</small>
+      <div class="mm-head"><h1>中国宏观</h1></div>
+      <div class="mm-note"><div><small>中国名义增长</small>
       <h2>价格端已经转向，内需尚未广泛跟上</h2>
       <p>上游与外部价格推动名义增长反弹。判断需求能否接力，仍需跟踪核心通胀、居民信贷与房地产。</p></div>
       ${link('memo','阅读全文 →')}</div>

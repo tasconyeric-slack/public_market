@@ -6,7 +6,7 @@
 {% macro tier_badge(tier) -%}<span class="tier-badge tier-{{ tier|lower }}">{{ t('portal.tier.' ~ tier) }}</span>{%- endmacro %}
 
 {% macro source_line(publisher, period='', released='', retrieved='', url='') -%}
-<div class="source-line">{% if url %}<a href="{{ url }}" rel="noopener">{{ publisher }}</a>{% else %}{{ publisher }}{% endif %}{% if period %}<span>{{ period }}</span>{% endif %}{% if released %}<span>{{ t('portal.released') }} {{ released|date }}</span>{% endif %}{% if retrieved %}<span>{{ t('portal.retrieved') }} {{ retrieved|when }}</span>{% endif %}</div>
+<div class="source-line">{% if url %}<a href="{{ url }}" rel="noopener">{{ publisher }}</a>{% else %}{{ publisher }}{% endif %}{% if period %}<span>{{ period }}</span>{% endif %}{% if released %}<span>{{ t('portal.released') }} {{ released|date }}</span>{% endif %}{% if retrieved and not embedded %}<span>{{ t('portal.retrieved') }} {{ retrieved|when }}</span>{% endif %}</div>
 {%- endmacro %}
 
 {% macro column_card(url, title, description, kicker='', number='', frequency='', chips=[], meta='') -%}
@@ -41,7 +41,7 @@
 <div class="claim"{% if anchor %} id="{{ c.id }}"{% endif %}>
   {% if lens %}<div class="lens"><span class="tag lens-tag">{{ lens }}</span></div>{% endif %}
   <p class="claim-text{% if c.withheld %} withheld{% endif %}">{{ c.text }}</p>
-  <div class="prov"><span class="tag" title="{{ t('claim.type_hint') }}">{{ c.type_label }}</span>
+  {% if not embedded %}<div class="prov"><span class="tag" title="{{ t('claim.type_hint') }}">{{ c.type_label }}</span>
     {%- for line in c.prov %} <span class="prov-line">{{ line }}</span>{% endfor %}
     {%- if c.prov_more %} <span class="muted">{{ t('claim.more_sources', n=c.prov_more) }}</span>{% endif %}
     {%- if link %} <a class="more" href="evidence.html#{{ c.id }}">{{ t('claim.open_evidence') }} ›</a>{% endif %}</div>
@@ -55,10 +55,10 @@
       <dd>{% for r in c.lineage %}<div class="ref"><span class="mono">{{ r.ref }}</span>{% if r.value is not none %} = <span class="mono">{{ r.value }}</span>{% endif %}
         {%- if r.source_code %} <span class="muted">· {{ t('claim.source_code') }} {% if r.source_code.startswith('http') %}<a class="mono" href="{{ r.source_code }}" rel="noopener">{{ r.source_code }}</a>{% else %}<span class="mono">{{ r.source_code }}</span>{% endif %}</span>{% endif %}
         {%- if r.release_date %} <span class="muted">· {{ t('claim.release') }} {{ r.release_date|date }} ({{ r.release_basis }})</span>{% endif %}
-        {%- if r.retrieved_at %} <span class="muted">· {{ t('claim.retrieved') }} {{ r.retrieved_at|when }}</span>{% endif %}
+        {%- if r.retrieved_at and not embedded %} <span class="muted">· {{ t('claim.retrieved') }} {{ r.retrieved_at|when }}</span>{% endif %}
         {%- if r.inputs %}<div class="inputs muted">{{ t('claim.inputs')|colon }}<span class="mono">{{ r.inputs|join(", ") }}</span></div>{% endif %}</div>{% endfor %}</dd>
     </dl>
-  </details>
+  </details>{% endif %}
 </div>
 {%- endmacro %}
 
@@ -71,7 +71,7 @@
   <details class="lineage"><summary>{{ t('claim.lineage') }}</summary>
     <dl><dt>{{ t('chart.why') }}</dt><dd>{{ ch.role }}</dd>
     {% if ch.source_codes %}<dt>{{ t('claim.source_code') }}</dt><dd class="mono">{{ ch.source_codes|join(", ") }}</dd>{% endif %}
-    {% if ch.retrieved %}<dt>{{ t('claim.retrieved') }}</dt><dd>{{ ch.retrieved|when }}</dd>{% endif %}</dl>
+    {% if ch.retrieved and not embedded %}<dt>{{ t('claim.retrieved') }}</dt><dd>{{ ch.retrieved|when }}</dd>{% endif %}</dl>
   </details>
 </div>
 {%- endmacro %}

@@ -22,7 +22,10 @@
 .pm-actions button{padding:5px 0}
 .pm-filters [aria-pressed=true]{background:#0f1623;color:white}
 .pm-feature[hidden]{display:none}
-.pm-research .pm-empty{padding:80px 0;text-align:center;color:#646d7b}
+.pm-research .pm-empty{padding:52px 0;text-align:center;color:var(--ocm-text-muted)}
+.pm-empty button{padding:6px 14px;border:1px solid var(--ocm-border-subtle);border-radius:8px;background:white;color:var(--ocm-accent);font:inherit}
+.pm-filters button span{font-variant-numeric:tabular-nums;margin-inline-start:3px}
+.pm-research-intro{margin:14px 0 26px;color:var(--ocm-text-muted);max-width:60ch}
 @media(max-width:840px){.pm-feature{grid-template-columns:1fr;gap:24px}.pm-feature figure{padding:0;border:none}.pm-research{padding:24px 18px}.pm-sec{align-items:start;flex-direction:column;gap:12px}.pm-filters button{font-size:13px;padding:6px 9px}.pm-actions{gap:16px}.pm-feature h2{font-size:clamp(25px,7.5vw,32px)}.pm-figure text{font-size:13px}.pm-figure svg{overflow:visible}}
 .pm-brief{display:flex;gap:20px 32px;align-items:center;padding:20px 0 0;flex-wrap:wrap}
 .pm-brief a:first-child{font:700 20px var(--pm-serif)}

@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
-<div class="eyebrow">{{ t('nav.method') }}</div>
-<h1>{{ t('method.h1') }}</h1>
+{% if not embedded %}<div class="eyebrow">{{ t('nav.method') }}</div>{% endif %}
+<h1>{{ '研究方法' if embedded else t('method.h1') }}</h1>
 
 <h2>{{ t('method.chain_title') }}</h2>
 <p>{{ t('method.chain') }}</p>
@@ -11,10 +11,11 @@
 <h2>{{ t('method.flow_title') }}</h2>
 <div class="grid3">
   <div class="method-step"><h3>1 · {{ t('method.flow.obs_t') }}</h3><p class="small">{{ t('method.flow.obs') }}</p></div>
-  <div class="method-step"><h3>2 · {{ t('method.flow.claims_t') }}</h3><p class="small">{{ t('method.flow.claims') }}</p></div>
+  <div class="method-step"><h3>2 · {{ t('method.flow.claims_t') }}</h3><p class="small">区分已公布的事实、根据数据推算的结果和对传导机制的判断。</p></div>
   <div class="method-step"><h3>3 · {{ t('method.flow.thesis_t') }}</h3><p class="small">{{ t('method.flow.thesis', n=n_tests) }}</p></div>
 </div>
 
+{% if not embedded %}
 <h2 id="automation">{{ t('method.auto_title') }}</h2>
 <p>{{ t('method.auto') }}</p>
 <div class="grid2">
@@ -50,11 +51,13 @@
 </tbody></table></div>
 {% else %}<div class="empty">{{ t('method.no_eval') }}</div>{% endif %}
 <p class="small muted">{{ t('method.eval_note') }}</p>
+{% endif %}
 
 <h2 id="limitations">{{ t('method.limits_title') }}</h2>
 <ul class="small">{% for x in limitations %}<li>{{ x }}</li>{% endfor %}</ul>
 
 <h2 id="sources">{{ t('method.sources_title') }}</h2>
+{% if embedded %}<p>国内数据主要来自国家统计局、中国人民银行、海关总署和财政部。跨市场指标采用圣路易斯联储经济数据库的月度数据。</p>{% else %}
 <p>{{ t('method.boundary') }}</p>
 <div class="tablewrap" tabindex="0" role="region" aria-labelledby="sources"><table class="sources-table">
   <thead><tr><th>{{ t('method.sources.col_source') }}</th><th>{{ t('method.sources.col_status') }}</th></tr></thead>
@@ -65,12 +68,13 @@
   {% endfor %}
   </tbody></table></div>
 
-<h2 id="budget">{{ t('method.budget_title') }}</h2>
-<p>{{ t('method.budget_text', core=n_core, diag=n_diag) }}</p>
+{% endif %}
+<h2 id="budget">指标与研究用途</h2>
+
 <div class="tablewrap" tabindex="0" role="region" aria-labelledby="budget"><table>
 <thead><tr><th>{{ t('method.budget.col_metric') }}</th><th>{{ t('method.budget.col_tier') }}</th><th>{{ t('method.budget.col_serves') }}</th><th>{{ t('method.budget.col_why') }}</th><th>{{ t('method.budget.col_source') }}</th></tr></thead><tbody>
 {% for m in metrics_table %}
-<tr><td>{{ m.name }}{% if m.alt %}<div class="small muted" lang="{{ 'en' if loc == 'zh' else 'zh-Hans' }}">{{ m.alt }}</div>{% endif %}</td><td class="small">{{ m.tier }}</td><td class="mono small">{{ m.hypotheses|join(", ") }}</td><td class="small">{{ m.role }}</td><td class="small">{{ m.source }}</td></tr>
+<tr><td>{{ m.name }}{% if m.alt and not embedded %}<div class="small muted" lang="{{ 'en' if loc == 'zh' else 'zh-Hans' }}">{{ m.alt }}</div>{% endif %}</td><td class="small">{{ m.tier }}</td><td class="mono small">{{ m.hypotheses|join(", ") }}</td><td class="small">{{ m.role }}</td><td class="small">{{ m.source }}</td></tr>
 {% endfor %}
 </tbody></table></div>
 {% endblock %}

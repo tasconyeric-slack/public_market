@@ -100,6 +100,35 @@ def changes(points, freq):
     return delta(1), delta({"M": 12, "Q": 4, "D": 365}[freq])
 
 
+def reader_notes(notes):
+    translations = {
+        "As published by GACC": "采用海关总署公布的累计同比，避免修订后的当期值与上年初值混用。",
+        "Comparable-basis": "按可比口径计算同比，企业样本每年调整，1—2 月合并发布。",
+        "Composite diffusion": "综合扩散指数，50 为荣枯线，读数不代表增长率。",
+        "Early mortgage": "提前还贷会压低贷款净增额，应与新发放需求分开判断。",
+        "Exact NBS": "采用国家统计局直接公布的同比与环比增速，避免从取整后的指数反推。",
+        "Food (pork)": "猪肉价格和春节错位影响总指数，宜结合核心 CPI 判断。",
+        "From January 2025": "自 2025 年 1 月起，M1 纳入个人活期存款及非银行支付机构客户备付金，跨期比较须注意统计范围变化。",
+        "Headline composite": "综合扩散指数以 50 为荣枯线，读数不代表增长率。",
+        "Historical levels": "经济普查后历史数据会修订，计算同比需使用同一批修订数据。",
+        "January and February combined. USD": "1—2 月合并发布。美元和人民币口径受汇率影响，金额增速同时反映数量和价格变化。",
+        "January and February combined.": "1—2 月合并发布。",
+        "January and February published": "1—2 月合并发布。以旧换新补贴会影响耐用品销售。",
+        "Manufacturing only": "仅覆盖制造业，扩散指数衡量变化方向，不代表价格涨幅。",
+        "NBS publishes": "当季现价 GDP 采用公布值，或由相邻累计值相减得到。",
+        "Official published": "采用官方公布口径，历史修订与所属期见下表。",
+        "TSF coverage": "社融口径曾纳入政府债券、资产支持证券和贷款核销，跨期比较需留意统计范围变化。",
+        "The NBS metadata": "扩散指数按指数点展示，与其他采购经理指数分项一致。",
+        "Transport fuel": "2026 年起由交通工具用燃料调整为交通工具用能源，不代表全部能源价格。",
+        "YoY is computed": "采用统计局可比口径同比，与直接从公布总量计算的增速可能不同。",
+        "YoY is distorted": "同比受基数影响，需结合环比观察。",
+    }
+    if isinstance(notes, str):
+        notes = [notes]
+    return list(dict.fromkeys(text for note in notes for key, text in translations.items()
+                              if note.startswith(key) and not (key.endswith("combined.") and "USD" in note)))
+
+
 def data_context(model, v, category=None):
     cards = []
     source_rows = model.get("sources", {}).get("sources", [])
@@ -112,6 +141,11 @@ def data_context(model, v, category=None):
         pts = item["points"]
         latest = pts[-1] if pts else None
         prior, year = changes(pts, item["frequency"])
+        # These public level series are reported without seasonal adjustment.
+        # The month/quarter-to-quarter difference is not a comparable growth signal.
+        unadjusted_total = item["unit"] in {"CNY 100m", "USD thousand", "m2"}
+        if unadjusted_total:
+            prior = None
         if mid.startswith('cn_cpi_fuel_') and latest:
             if latest['period'] == '2026-01':
                 prior = None
@@ -130,8 +164,12 @@ def data_context(model, v, category=None):
                 plots = []
                 for size, width in (("wide", 640), ("compact", 360)):
                     chart_id = f"data-{mid}-{key}-{size}"
-                    details = [v.t("data_explorer.tooltip", released=v.date(p.get("release_date")) if p.get("release_date") else v.t("data_explorer.unknown_release"),
-                                   retrieved=v.date(p["retrieved_at"]), vintage=p["quality_flag"]) for p in selected]
+                    if model.get("public_site"):
+                        details = [v.t("prov.released", date=v.date(p["release_date"])) if p.get("release_date") else ""
+                                   for p in selected]
+                    else:
+                        details = [v.t("data_explorer.tooltip", released=v.date(p.get("release_date")) if p.get("release_date") else v.t("data_explorer.unknown_release"),
+                                       retrieved=v.date(p["retrieved_at"]), vintage=p["quality_flag"]) for p in selected]
                     plots.append({"size": size, "svg": Markup(line_chart([(p["period"], p["value"]) for p in selected], item["unit"],
                                       ref=50 if item["unit"].startswith("index") else (0 if item["unit"] == "%" else None),
                                       chart_id=chart_id, width=width, label=name, details=details,
@@ -141,14 +179,15 @@ def data_context(model, v, category=None):
         used = [t for t in model["tests"] if (mid in t["metrics"] if not derived else "deflator_yoy" in t["indicator"])]
         cards.append({"id": mid, "category": item["category"], "name": name,
                       "role": v.t("data_explorer.deflator_note") if derived else v.metric_role(mid),
-                      "unit": unit, "frequency": item["frequency"], "latest": latest,
+                      "unit": unit, "frequency": item["frequency"], "latest": latest, "unadjusted_total": unadjusted_total,
                       "value": f"{latest['value']:,.2f}" if latest else "–", "previous_change": delta_text(prior), "year_change": delta_text(year),
                       "publisher": v.source_name(latest["source"]) if latest else v.source_name(m.source_primary if m else "NBS"),
                       "source_url": source_url(latest or {}, m, source_rows), "source_code": (latest or {}).get("source_code") or (m.source_code if m else ""),
-                      "notes": m.caliber_notes if m else [], "ranges": ranges, "points": pts,
+                      "notes": (reader_notes(m.caliber_notes) if model.get("public_site") else m.caliber_notes) if m else [], "ranges": ranges, "points": pts,
                       "thumbnail": Markup(line_chart([(p["period"], p["value"]) for p in pts[-24:]], item["unit"],
                                              chart_id=f"thumb-{mid}", width=320, height=110, label=name,
                                              break_before=('2026-01',) if mid.startswith('cn_cpi_fuel_') else ())) if pts else None,
                       "vintages": list(reversed(item["vintages"])), "tests": used, "derived": derived,
                       "json_url": f"../data/series/{mid}.json", "csv_url": f"../data/series/{mid}.csv"})
-    return {"cards": cards, "available": sum(bool(c["latest"]) for c in cards), "gap_count": sum(not c["latest"] for c in cards)}
+    return {"cards": cards, "available": sum(bool(c["latest"]) and (not category or c["category"] == category) for c in cards),
+            "gap_count": sum(not c["latest"] for c in cards)}

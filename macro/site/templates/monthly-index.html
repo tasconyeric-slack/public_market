@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
+{% block body %}
+<header class="memo-head"><h1>中国宏观月报</h1></header>
+{% import "_research.html" as r with context %}
+<div class="research-grid">
+{% for edition in research_editions|sort(attribute='period_start', reverse=true) %}
+  {% set article = monthly_reports|selectattr('stem','equalto',edition.edition_id)|first %}
+  <article class="research-tile">
+    <p class="eyebrow">{{ edition.title }}</p>
+    <h2><a href="{{ edition.edition_id }}.html">{{ article.title if article else edition.takeaway }}</a></h2>
+    {% if article %}<p>{{ article.summary }}</p>{% endif %}
+    <ul>{% for c in edition.change_cards[:4] %}<li>{{ c.name }} · {{ c.latest.reference_period }} · {{ c.number }}</li>{% endfor %}</ul>
+    <a href="{{ edition.edition_id }}.html">阅读月报 →</a>
+  </article>
+{% endfor %}
+{% for report in monthly_reports if report.stem not in research_editions|map(attribute='edition_id') %}
+  <article class="research-tile"><p>{{ report.label }}</p><h3><a href="{{ report.stem }}.html">{{ report.title }}</a></h3><p>{{ report.summary }}</p></article>
+{% endfor %}
+</div>
+{% endblock %}

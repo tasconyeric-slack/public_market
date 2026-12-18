@@ -23,6 +23,7 @@ import { chooseLanguage, translate, LANGUAGE_STORAGE } from "./i18n.js";
 import { connectCloud, newestWorkspace, importCandidates, importConflict, MutationKeys } from "./cloud.js";
 const main = document.querySelector("#main");
 let buildRevision = "";
+const siteLocale = document.documentElement.dataset.pmLocale;
 let language = chooseLanguage(null, navigator.language);
 try {
   language = chooseLanguage(
@@ -30,6 +31,7 @@ try {
     navigator.language,
   );
 } catch {}
+if (siteLocale) language = siteLocale;
 let anonymousState;
 const cloud = {
   available: false, connection: null, user: null, loading: false,
@@ -326,14 +328,27 @@ function navigate(view, tab = "overview", capture = true) {
   save();
   render(true);
 }
+window.addEventListener("hashchange", () => {
+  const view = { "#nvidia-baseline": "baseline", "#nvidia-replay": "replay" }[location.hash];
+  if (view && view !== state.view) navigate(view);
+});
 function shell() {
   document.documentElement.lang = language;
-  document.title = t("Living Investment Thesis");
+  document.title = siteLocale ? "投资观点 · 公开市场研究" : t("Living Investment Thesis");
   document.querySelector(".skip-link").textContent = t("Skip to content");
   document.querySelector(".site-header").innerHTML =
-    `<button class="brand" data-action="home" aria-label="${tr("My Theses")}"><span class="brand-mark" aria-hidden="true">LT</span><span class="brand-copy"><span class="brand-title">Living Thesis</span><span class="brand-sub">${tr("INVESTMENT RESEARCH, IN MOTION")}</span></span></button><nav aria-label="${tr("Main navigation")}">${button("Add Thesis", "create", "nav-create", !!busy || cloud.loading)}${cloud.available ? button(cloud.user ? "Sign out" : "Sign in", cloud.user ? "signout" : "signin", "quiet account-button", cloud.authBusy) : ""}<div class="language-control" role="group" aria-label="${tr("Interface language")}"><button type="button" data-action="language" data-language="zh" aria-pressed="${language === "zh"}">中文</button><button type="button" data-action="language" data-language="en" aria-pressed="${language === "en"}">EN</button></div></nav>`;
-  document.querySelector("footer").innerHTML =
-    `<span>Living Investment Thesis <span class="footer-version">v0.7.1 · Product Baseline${buildRevision ? ` · ${e(buildRevision.slice(0, 7))}` : ""}</span></span><span>${tr("Your thesis. Your judgment.")} · <a class="footer-byline" href="https://www.byliyz.com/" target="_blank" rel="noopener noreferrer">${tr("A project by liyz")} ↗</a></span>${button(cloud.user ? "Clear local drafts" : "Clear this session", "clear", "quiet")}`;
+    `<button class="brand" data-action="home" aria-label="${tr("My Theses")}"><span class="brand-mark" aria-hidden="true">LT</span><span class="brand-copy"><span class="brand-title">Living Thesis</span><span class="brand-sub">${tr("INVESTMENT RESEARCH, IN MOTION")}</span></span></button><nav aria-label="${tr("Main navigation")}">${button("Add Thesis", "create", "nav-create", !!busy || cloud.loading)}${cloud.available ? button(cloud.user ? "Sign out" : "Sign in", cloud.user ? "signout" : "signin", "quiet account-button", cloud.authBusy) : ""}${siteLocale ? "" : `<div class="language-control" role="group" aria-label="${tr("Interface language")}"><button type="button" data-action="language" data-language="zh" aria-pressed="${language === "zh"}">中文</button><button type="button" data-action="language" data-language="en" aria-pressed="${language === "en"}">EN</button></div>`}</nav>`;
+  if (siteLocale) {
+    const header = document.querySelector(".site-header");
+    header.querySelector(".brand").remove();
+    header.querySelector("nav").setAttribute("aria-label", "观点操作");
+    header.querySelector('[data-action="language"]')?.remove();
+  }
+  const clear = button(cloud.user ? "Clear local drafts" : "Clear this session", "clear", "quiet");
+  const footerActions = document.querySelector("#thesis-footer-actions");
+  if (footerActions) footerActions.innerHTML = clear;
+  else document.querySelector("footer").innerHTML =
+    `<span>Living Investment Thesis <span class="footer-version">v0.7.1 · Product Baseline${buildRevision ? ` · ${e(buildRevision.slice(0, 7))}` : ""}</span></span><span>${tr("Your thesis. Your judgment.")} · <a class="footer-byline" href="https://www.byliyz.com/" target="_blank" rel="noopener noreferrer">${tr("A project by liyz")} ↗</a></span>${clear}`;
 }
 // A demo tile reads "NVIDIA demo" so it is never mistaken for the real NVDA workspace.
 const tileLabel = (item) => (item.mode === "demo" ? tr("NVIDIA demo") : e(item.standing.ticker));
@@ -348,10 +363,10 @@ function dashboard() {
   // Owner baseline that stands in for it until adopted, is always the first card.
   const own = findByTicker(state.workspaces, "NVDA");
   const tiles = [
-    own ? thesisTile(own) : baselineTile(language),
+    own ? thesisTile(own) : baselineTile(language, {accountAvailable: cloud.available, compact: Boolean(siteLocale)}),
     ...state.workspaces.filter((item) => item !== own).map((item) => thesisTile(item)),
   ];
-  return `${productIntro(language, { disabled: !!busy })}<div class="workspace-heading"><div><p class="eyebrow">LIVING THESIS</p><h2>${tr("My Theses")}</h2><p>${tr("Keep your investment view explicit. See what matters and what changed.")}</p></div></div><p class="session-note">${tr(cloud.user ? "Your account keeps your custom theses across browsers and devices." : "Saved in this browser tab session. Closing the session ends this workspace.")}</p>${alert(error)}<div class="thesis-grid">${tiles.join("")}</div>`;
+  return `${productIntro(language, { disabled: !!busy, accountAvailable: !siteLocale && cloud.available })}<div class="workspace-heading"><div><h2>${tr("My Theses")}</h2><p>${tr("Keep your investment view explicit. See what matters and what changed.")}</p></div></div><p class="session-note">${tr(cloud.user ? "Your account keeps your custom theses across browsers and devices." : "Saved in this browser tab session. Closing the session ends this workspace.")}</p>${alert(error)}<div class="thesis-grid">${tiles.join("")}</div>`;
 }
 // One workspace per ticker: instead of a dead end, offer the workspace that already exists.
 function duplicateOpen(ticker) {
@@ -450,7 +465,7 @@ function workspaceView() {
   if (!item) return dashboard();
   return `<div class="research-heading">
     ${button("← My Theses", "home", "quiet")}
-    <div class="card-top"><div><h1>${item.mode === "demo" ? "NVIDIA" : tileLabel(item)}</h1>
+    <div class="card-top"><div><h1>${item.mode === "demo" ? (siteLocale ? "英伟达 · 模拟案例" : "NVIDIA") : tileLabel(item)}</h1>
       <small>v${item.standing.version} · ${tr(durable(item) ? "Saved to your account" : "Session only")}</small></div>
       <div class="research-actions">${button("Add Evidence / Analyze Update", "new-evidence", "primary", !!busy || blocked(item))}
         <details class="more-actions"><summary aria-label="${tr("More actions")}">•••</summary><div>
@@ -465,7 +480,7 @@ function workspaceView() {
 }
 function replayPage() {
   const back = (key, action, kind) => button(key, action, kind, false);
-  if (replay.data) return replayView(replay.data, language, back);
+  if (replay.data) return replayView(replay.data, language, back, {compact: Boolean(siteLocale)});
   if (!replay.loading && !replay.failed) {
     replay.loading = true;
     loadReplay().then((data) => { replay.data = data; }, () => { replay.failed = true; })
@@ -504,7 +519,7 @@ function render(focus = false) {
       ? creation()
       : state.view === "baseline"
         ? baselineView(language, (key, action, kind) => button(key, action, kind, !!busy || cloud.loading),
-            { adoption: cloud.user ? "signed_in" : cloud.available ? "signed_out" : "unavailable" })
+            { adoption: cloud.user ? "signed_in" : cloud.available ? "signed_out" : "unavailable", compact: Boolean(siteLocale) })
       : state.view === "replay"
         ? replayPage()
       : state.view === "workspace"
@@ -1245,6 +1260,7 @@ fetch("/assets/build-info.json")
   .then(response => response.ok ? response.json() : Promise.reject())
   .then(info => {
     if (info.version !== "0.7.1" || !/^[a-f0-9]{40}$/.test(info.revision)) return;
+    if (siteLocale) return;
     buildRevision = info.revision;
     document.querySelector(".footer-version").textContent = `v0.7.1 · Product Baseline · ${buildRevision.slice(0, 7)}`;
   }).catch(() => {});

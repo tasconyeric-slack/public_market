@@ -1031,19 +1031,37 @@ def _svg_scatter(view: dict[str, Any], chart_id: str, loc: str, *, width: int, h
 # MODEL BUILDER & LOCALIZED CONTEXT FOR site/build.py
 # ---------------------------------------------------------------------------
 
-def build_japanification_model() -> dict[str, Any]:
+def _reader_labels(value: Any) -> Any:
+    """Localize presentation labels while preserving series keys and observations."""
+    if isinstance(value, list):
+        return [_reader_labels(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    out = {key: _reader_labels(item) for key, item in value.items() if key != "en"}
+    if isinstance(out.get("zh"), str):
+        text = out["zh"].replace("Event Time（中日同图对齐）", "按周期阶段对齐")
+        text = text.replace(" vs ", "与").replace(" Alpha", "超额收益").replace("Event Time", "周期阶段").replace("Track 02", "中日宏观研究")
+        text = re.sub(r"(\d{4})\s+1[-–](\d{1,2})M", r"\1 年前 \2 个月", text)
+        out["zh"] = re.sub(r"(\d{4})_(\d{1,2})M", r"\1 年前 \2 个月", text)
+    return out
+
+
+def build_japanification_model(*, public_site=False) -> dict[str, Any]:
     if not V3_BUNDLE.exists():
         return {}
-    return json.loads(V3_BUNDLE.read_text(encoding="utf-8"))
+    bundle = json.loads(V3_BUNDLE.read_text(encoding="utf-8"))
+    return _reader_labels(bundle) if public_site else bundle
 
 
-def write_japanification_assets(out: Path) -> None:
+def write_japanification_assets(out: Path, *, public_bundle=None) -> None:
     """Copy Track 02 v3 JSON payloads (plus legacy chart JSONs for backward link safety) to site/dist/data/japanification/."""
     dst = out / "data/japanification"
     dst_v3 = dst / "v3"
     dst_charts = dst_v3 / "charts"
     dst_charts.mkdir(parents=True, exist_ok=True)
-    if V3_BUNDLE.exists():
+    if public_bundle is not None:
+        (dst_v3 / "v3_bundle.json").write_text(json.dumps(public_bundle, ensure_ascii=False), encoding="utf-8")
+    elif V3_BUNDLE.exists():
         shutil.copy2(V3_BUNDLE, dst_v3 / "v3_bundle.json")
     if (V3_DIR / "charts").exists():
         for p in sorted((V3_DIR / "charts").glob("*.json")):

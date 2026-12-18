@@ -21,6 +21,7 @@ KPI_IDS = ("cn_rgdp_yoy", "cn_cpi_yoy", "cn_core_cpi_yoy", "cn_ppi_yoy",
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = ROOT / "data/dictionary/official_publications.yaml"
+INTERNATIONAL_CALENDAR = ROOT / "data/dictionary/international_calendar.yaml"
 # reported indicator -> the release kind that publishes it (to fold coverage into the official release)
 INDICATOR_KIND = {"cpi": "cpi", "core_cpi": "cpi", "ppi": "ppi", "ppi_in": "ppi", "pmi": "pmi", "pmi_nonmfg": "pmi",
                   "trade": "gacc_flash", "exports": "gacc_flash", "imports": "gacc_flash", "m2": "pboc", "m1": "pboc",
@@ -181,6 +182,26 @@ def stamp_after(value, clock):
     return _beijing_ts(value) > clock
 
 
+def international_calendar(clock):
+    schedule = yaml.safe_load(INTERNATIONAL_CALENDAR.read_text("utf8"))
+    now = _beijing_ts(clock)
+    events = []
+    for index, row in enumerate(schedule["releases"]):
+        at = row["at"]
+        stamp = _beijing_ts(at)
+        date_only = "T" not in at
+        elapsed = stamp.date() < now.date() if date_only else stamp <= now
+        status = "released" if row.get("document") else "elapsed" if elapsed else "scheduled"
+        events.append({
+            "kind": "international", "source": row["source"], "kinds": [], "metrics": [],
+            "release": at, "date": stamp.date().isoformat(), "time": "" if date_only else stamp.strftime("%H:%M"),
+            "period": row.get("period"), "status": status, "anchor": f"cal-international-{index + 1}",
+            "title_zh": row["title"], "title_en": row["title_en"],
+            "url": row.get("document") or schedule["sources"][row["source"]], "coverage": [], "hypotheses": [],
+        })
+    return events
+
+
 def _coverage(occ):
     """One link per outlet that reported the occurrence, first party first."""
     seen = {occ["publisher"]: occ["url"]}
@@ -272,7 +293,7 @@ def source_url(model, source, code=""):
                  if s["id"] == source and s.get("url")), "https://www.stats.gov.cn/sj/zxfb/")
 
 
-def build_desk(model, events_dir=None):
+def build_desk(model, events_dir=None, *, release_calendar_only=False):
     obs, metrics = model["observations"], model["metrics"]
     history = model.get("observation_history", obs)
     kpis, claims = [], []
@@ -370,11 +391,14 @@ def build_desk(model, events_dir=None):
             announcements.append(item)
     analyst_updates = [u for u in model["updates"] if not str(u.get("author", "")).startswith("automation")]
     judgment = analyst_updates[-1] if analyst_updates else model["baseline"]
+    calendar = build_calendar(model, occurrences=() if release_calendar_only else occurrences)
+    if release_calendar_only:
+        calendar += international_calendar(model["built_at"])
     return {"built_at": model["built_at"], "evidence_as_of": model["evidence_as_of"],
             "last_refresh": model["refresh_at"], "judgment_as_of": (judgment or {}).get("as_of"),
             "has_analyst_update": bool(analyst_updates), "kpis": kpis, "claims": claims,
-            "releases": releases, "calendar": build_calendar(model, occurrences=occurrences),
-            "calendar_tba": undated_releases(model, occurrences), "occurrences": occurrences,
+            "releases": releases, "calendar": calendar,
+            "calendar_tba": undated_releases(model, () if release_calendar_only else occurrences), "occurrences": occurrences,
             "events": events,
             "announcements": announcements, "source_status": sources}
 
@@ -414,7 +438,7 @@ def calendar_view(item, v):
                  _short_title(title, 14 if not i or lang_zh else 32))
         lang_zh = lang_zh and not (action or (inds and item["kind"] == "data"))
     members = [n for k, n in zip(kinds, names) if k != "economy"] if economy else []
-    period = L.fmt_period(item["period"], v.loc) if item.get("period") and kinds else ""
+    period = L.fmt_period(item["period"], v.loc) if item.get("period") and (kinds or item["kind"] == "international") else ""
     values = []
     for val in item.get("values", []):
         index = not val["unit"] == "%"
@@ -466,7 +490,7 @@ def desk_context(desk, v):
                         any(value["metric_id"] in item["metrics"] for value in r["values"])), None)
         item["related_id"] = related["item_id"] if related else None
     pending = [item for item in calendar if item["status"] in ("pending", "today", "scheduled")]
-    calendar = pending + sorted((item for item in calendar if item["status"] == "released"),
+    calendar = pending + sorted((item for item in calendar if item["status"] in ("released", "elapsed")),
                                 key=lambda item: (item["date"], item["time"]), reverse=True)
     announcements = [{**item, "title": item.get("title_" + v.loc) or item["title_zh"],
                        "original_language": v.loc == "en" and not item.get("title_en"),

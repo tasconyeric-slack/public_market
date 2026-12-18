@@ -15,6 +15,38 @@
       "destination": "/api/index"
     }
   ],
+  "redirects": [
+    {
+      "source": "/macro",
+      "destination": "/cc/zh/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/cc/zh/daily.html",
+      "destination": "/today/#calendar",
+      "permanent": true
+    },
+    {
+      "source": "/cc/zh/macro-weekly-:edition",
+      "destination": "/cc/zh/research.html",
+      "permanent": true
+    },
+    {
+      "source": "/cc/zh/news-edition-:edition",
+      "destination": "/cc/zh/news.html",
+      "permanent": true
+    },
+    {
+      "source": "/cc/en",
+      "destination": "/cc/zh/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/cc/en/:page",
+      "destination": "/cc/zh/:page",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

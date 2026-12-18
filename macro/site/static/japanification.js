@@ -1,4 +1,4 @@
-/* Track 02 v3 — Interactive Research Chart Engine, Living Cohort Tracker & Evidence Drawer
+/* Japanification — Interactive Research Chart Engine, Living Cohort Tracker & Evidence Drawer
    Zero external dependencies; progressive enhancement over server-rendered Masonry Red SVGs. */
 (function () {
   "use strict";

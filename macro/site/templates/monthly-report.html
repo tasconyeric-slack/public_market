@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
+{% block body %}
+<article class="memo">
+  <header class="memo-head">
+    <div>
+      <a href="research.html">中国宏观月报</a>
+      <p class="small muted">{{ report.label }}</p>
+      <h1>{{ report.title }}</h1>
+      <p class="lede">{{ report.summary }}</p>
+    </div>
+  </header>
+  {% for section in report.sections %}
+  <section aria-labelledby="section-{{ loop.index }}">
+    <h2 id="section-{{ loop.index }}">{{ section.title }}</h2>
+    {% for para in section.paragraphs %}<p>{{ para }}</p>{% endfor %}
+    {% if section.links %}<p class="small">{% for link in section.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

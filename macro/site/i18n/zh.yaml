@@ -25,12 +25,12 @@ nav:
   index: 首页
   daily: 每日宏观
   data: 数据研究
-  policy: 政策追踪
+  policy: 政策对比
   memo: 研究报告
   evidence: 命题与证据
   updates: 发布更新
   charts: 证据浏览
-  method: 方法与评估
+  method: 研究方法
 
 page:
   news:
@@ -43,29 +43,29 @@ page:
     title: 数据研究
     description: "七类真实公开宏观数据、图表与可追溯的官方来源。"
   policy:
-    title: 政策追踪
+    title: 政策对比
     description: "官方政策文本、事件进展与中国名义增长假设的联系。"
   index:
     title: 概览
-    description: "中国名义增长是否正在形成可持续拐点？预先登记、可证伪的宏观判断，附可追溯的证据，并随官方数据发布实时更新。"
+    description: "从工业品与消费价格、居民信贷和房地产入手，判断中国名义增长能否形成可持续拐点。"
   memo:
     title: 深度分析
     description: "为何价格端已经转向而内需尚未出现广泛确认，并给出有条件的研究含义。"
   japanification:
     title: 中国日本化观察与结构性机会
-    description: "通过 Event Time 中日同图对照、五层经济传导机制、真实部门资产负债表与 2027–2029 情景，追踪中国宏观阶段与低增长时代的结构性机会。"
+    description: "通过中日经济周期阶段对照、五层经济传导机制、真实部门资产负债表与 2027–2029 情景，追踪中国宏观阶段与低增长时代的结构性机会。"
   japanification-research:
     title: 深度实证 · 日本失落十年解剖、中日宏观对照与青年就业
-    description: "以硬数据图表为核心：解剖日本失落十年的资金循环与制造业机制，按 Event Time 对照中日平减指数、房价、信用、消费与利率，并检验青年就业入口与双轨自动化。"
+    description: "以硬数据图表为核心：解剖日本失落十年的资金循环与制造业机制，按经济周期阶段对照中日平减指数、房价、信用、消费与利率，并检验青年就业入口与双轨自动化。"
   japanification-alpha:
     title: 结构性机会 · 产业、投资与职业 Alpha
     description: "穿透中国产出–就业四象限、日本制造业量价背离、企业自由现金流分化与高复利职业路径。"
   library:
     title: 研究框架、方法论与官方统计信源
-    description: "四大核心研究维度、跨学派理论交锋、Event Time 事件时间锚点方法附录与官方统计信源索引。"
+    description: "四大核心研究维度、跨学派理论交锋、周期起点选取的方法附录与官方统计信源索引。"
   evidence:
     title: 命题与证据
-    description: "支撑该命题的假设、证据检验、政策背景和预先登记的终点判定规则。"
+    description: "对照价格、需求和信用的证据，比较名义增长的不同解释。"
   updates:
     title: 发布更新
     description: "基线、修订、自动数据刷新和分析师更新的只增不改记录，附提交哈希。"
@@ -88,7 +88,7 @@ footer:
   built_html: '构建于 {built}，对应提交 <span class="mono">{commit}</span>。'
   uncommitted: 未提交
   boundary: "公开版本仅使用官方和开放来源（国家统计局、中国人民银行、财政部、海关总署、FRED）。授权数据从不公开；依赖授权数据的结论会标注为“未公开”。"
-  boundary_track02: "Track 02 专题仅使用中日官方统计（国家统计局、中国人民银行、财政部、外汇局、日本内阁府 ESRI、日本央行、日本财务省）、国际组织（BIS、世界银行、IEA）及经授权披露的公开研究机构数据（NIFD、IFR、Recruit Works、麦可思、智联×北大），各图逐一标明口径与覆盖边界。"
+  boundary_track02: "中日宏观专题仅使用中日官方统计（国家统计局、中国人民银行、财政部、外汇局、日本内阁府 ESRI、日本央行、日本财务省）、国际组织（BIS、世界银行、IEA）及经授权披露的公开研究机构数据（NIFD、IFR、Recruit Works、麦可思、智联×北大），各图逐一标明口径与覆盖边界。"
   not_advice: 本站为研究系统，不构成投资建议。
   by_liyz_html: '由 <a href="https://www.byliyz.com/" rel="noopener">liyz</a> 构建的研究项目。'
   col_site: 本站
@@ -352,7 +352,7 @@ policy:
     listing: 发布机构页面
 
 rules:
-  title: 终点判定规则（预先登记）
+  title: 判断标准
   sustainable: "“可持续”的含义："
   check_now: "当前终点检查结果："
   amended_html: '经<a href="updates.html#{id}">{id}</a>（{title}）修订，该修订提交于任何已检验的发布之前。'
@@ -445,11 +445,11 @@ method:
   flow_title: 从数据到命题
   flow:
     obs_t: 观测值
-    obs: "只增不改的记录，包含发布日期、抓取时间和来源类别。未知的发布日期如实记为未知，绝不猜测。"
+    obs: "按数据所属期和发布机构整理价格、增长、信贷及房地产指标，比较时使用相同的统计口径。"
     claims_t: 结论
     claims: "数字只能以绑定到观测值或推算值的引用形式进入文字。每条结论分为事实、推算、外部观点或推断，并以相同的绑定同时提供中英文两个版本。"
     thesis_t: 命题
-    thesis: "{n} 项证据检验作用于各假设；预先登记的终点规则决定命题状态。概率以5个百分点为步长变动，且必须附有理由。"
+    thesis: "用 {n} 项检验对照不同解释，判断价格回升是否得到消费、信贷与房地产的共同支持。"
   auto_title: 自动刷新与分析师判断
   auto: "定时任务每天两次核对官方发布日历。有发布到期时，它从官方来源抓取新数据，只追加真正新增的观测值（修订值作为新版本保留），对照预先登记的案例重新运行全部证据检验，记录哪些检验发生翻转，运行下方的评估，并重新构建本站。没有新数据时再次运行不会产生任何改动。"
   auto_a_t: 自动更新的内容
@@ -553,7 +553,7 @@ portal:
   refresh_counts: 新增{observations}条观测，{flips}项检验变化
   no_refresh: 尚无自动刷新记录
   review_pending: 基线之后尚无分析师更新
-  review_note: 当前判断仍来自预先登记的分析师基线。数据刷新不代表新的研究决策。
+  review_note: 中国名义增长能否持续，仍取决于价格回升向内需扩散的程度。
   review_update: 最近一次分析师更新
   next: 下一次官方发布
   view_history: 查看发布记录
@@ -564,22 +564,22 @@ portal:
   daily_kicker: 每日宏观台
   calendar_title: 数据发布日历
   calendar_description: 经官方核实的发布时间，以及可能受到影响的证据。
-  calendar_kicker: Release calendar
+  calendar_kicker: 发布安排
   calendar_frequency: 按官方日程
-  data_group: 经济金融数据
-  data_note: 七类研究视角，只展示本项目实际持有的公开观测。
+  data_group: 数据库
+  data_note: 从增长、价格、信贷等七个维度跟踪经济变化。
   data_frequency: 随官方发布
   policy_group: 政策与研究
   policy_note: 从官方公告出发，追溯证据、假设与分析师判断。
-  policy_title: 政策追踪
+  policy_title: 政策对比
   policy_description: 官方文本、传导路径，以及下一条确认性观察。
-  policy_kicker: Policy tracker
+  policy_kicker: 政策文本
   research_title: 研究报告与命题
   research_description: 当前判断、竞争性解释与最强反方论证。
-  research_kicker: Research thesis
+  research_kicker: 专题报告
   evidence_title: 证据与方法
   evidence_description: 绑定来源的事实、确定性检验与研究局限。
-  evidence_kicker: Evidence & method
+  evidence_kicker: 研究方法
   public_sources: 官方与开放来源
   research_portal: 宏观数据研究门户
   read_research: 阅读研究报告
@@ -597,31 +597,31 @@ portal:
   category:
     growth:
       title: 增长与活动
-      kicker: Growth & activity
+      kicker: 经济活动
       description: GDP、消费、生产与房地产。
     prices:
       title: 物价
-      kicker: Prices & inflation
+      kicker: 通胀
       description: CPI、核心通胀与工业生产者价格。
     pmi:
       title: PMI与景气
-      kicker: PMI & sentiment
+      kicker: 景气调查
       description: 新订单、出口订单与出厂价格。
     trade:
       title: 外需
-      kicker: Trade & demand
+      kicker: 外部需求
       description: 出口与来自海外的需求。
     credit:
       title: 金融与信用
-      kicker: Money & credit
+      kicker: 金融条件
       description: 货币、信用存量与融资条件。
     fiscal:
       title: 财政
-      kicker: Fiscal policy
+      kicker: 财政政策
       description: 政府融资、财政支出与收入。
     external:
       title: 外部环境
-      kicker: Global environment
+      kicker: 国际市场
       description: 能源、金属、汇率与美债利率。
 
 desk:
@@ -680,24 +680,24 @@ data_explorer:
   not_available: 暂无可比值
   deflator: 隐含 GDP 平减指数同比
   deflator_note: 沿用确定性公式，由名义与实际 GDP 计算；保留输入观测值的引用链。
-  unknown_release: 发布时间未知；展示真实抓取时间。
+  unknown_release: 官方发布日期未披露。
   unknown: 未知
   tooltip: 发布：{released}；抓取：{retrieved}；版本：{vintage}
   range: 图表区间
   2y: 近两年
   5y: 近五年
   all: 全部
-  chart_hint: 悬停查看时期、数值与版本信息。各区间均来自静态公开数据。
+  chart_hint: 悬停查看各期数值。
   used_in: 相关证据检验
   gap: 暂无公开观测值
-  gap_note: 已纳入跟踪，但尚未持有公开观测值。不会以估算或授权私有数据补齐。
-  detail: 定义、来源与历史版本
+  gap_note: 本期暂未公布。
+  detail: 指标定义、来源与历史数据
   definition: 定义与研究用途
   caliber: 原始口径说明（英文）
   download: 下载公开 CSV
   json: 序列 JSON
   source: 官方来源
-  vintage_note: 下表保留各次实际抓取的版本。发布日期缺失时保持未知，不以抓取日期代替。
+  vintage_note: 下表列出各期观测及其修订记录。
   period: 参考时期
   value: 数值
   vintage: 版本标识
@@ -802,12 +802,12 @@ research:
   title: 研究报告
   description: 基于公开观测的中国宏观研究，呈现关键图表、反方证据及原始来源。
   draft: 研究草稿 · 待分析师审阅
-  period: 报告周期 · 北京时间
+  period: 覆盖区间
   asof: 证据截止
   generated: 生成时间
   lead: 如何理解本期证据
   changes: 本期发生了什么变化
-  no_changes: 本期所选研究指标未识别出新增实质变化。下方图表沿用此前观测，不代表经济没有变化。
+  no_changes: 本期跟踪的指标暂无新增数据。
   context: 沿用背景数据
   new: 本期新增可用数据
   why: 为什么重要 · 草稿解释
@@ -815,18 +815,18 @@ research:
   counter: 反方证据与替代解释
   counter_body: 生产端价格上涨可能来自成本或外部价格，而非内需增强。核心通胀、零售与房地产用于检验这一替代解释。反过来，地产单项偏弱也不足以排除其他领域的修复。应先对齐观察期再解释图景；相关性不能证明传导机制。
   watch: 什么证据会改变判断
-  watch_body: 关注核心通胀、新订单与零售能否持续形成更广泛的确认，以及地产拖累是否收窄。若生产端涨价缺少消费端和数量端确认，上游成本驱动的解释仍未被排除。这些是研究问题，不是新增的预注册阈值。
-  next: 截止时点已核实的后续发布
-  no_calendar: 当前截止时点的存档日历没有已核实的未来发布日期。请查阅官方发布日程，不推测日期。
+  watch_body: 关注核心通胀、新订单和零售能否同步改善，以及房地产的拖累是否收窄。如果生产端价格上升而消费和订单仍偏弱，涨价可能主要来自上游成本。
+  next: 后续数据发布
+  no_calendar: 查看经济日历了解后续发布安排。
   policy: 政策传导 · 来源背景
-  policy_note: 宣布措施或下达资金不等于需求已经形成。沿用的人工整理记录提供背景，不构成新的分析师决策。
+  policy_note: 政策传导可从资金下达、实际支出与需求变化三个环节观察。
   delta: 研究观点变化
   pending: 等待分析师审阅。本草稿不改变已签署观点、概率或确信度。冻结的既有判断仅供参照，不代表本期报告已获批准。
   prior: 冻结的既有判断
   sources: 来源与覆盖范围
-  coverage: 仅评估现有公开价格、活动、地产、订单和货币序列。没有核实发布日期的GDP不作为已定时发布事件；不推导资产价格结论。缺失领域不以新闻或估算填补。
+  coverage: 数据覆盖价格、工业与零售、房地产、订单和货币信贷。
   vintage: 这是现在生成的历史事实草稿，并非在历史周期内发布或签署的报告。截止后采集的公开数据可用于重建早期发布，下方披露采集日期与局限；这不等于独立存档的历史时点版本。
-  unknown: 官方发布时间未知；可用时间取采集时间。
+  unknown: 官方发布日期未披露
   release: 发布时间
   retrieved: 采集时间
   lineage: 观测引用与来源局限
@@ -870,7 +870,7 @@ review:
 
 jp:
   tracks_heading: 专题研究主线
-  track02_kicker: "Track 02 · 结构专题"
+  track02_kicker: "中日宏观研究"
   open_special: 进入专题
   baseline_date: 研究基线
   chart_date: 图表数据截至

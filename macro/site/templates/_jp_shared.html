@@ -1,6 +1,7 @@
 {# Shared macros for Track 02 v3.1 (Monitor / Research / Structural Alpha / Library) #}
 
 {% macro jp_subnav(active) -%}
+{% if not embedded %}
 <nav class="jp-subnav" aria-label="{{ '专题导航' if loc == 'zh' else 'Track 02 navigation' }}">
   <a class="jp-subnav-link{% if active == 'monitor' %} is-active{% endif %}" href="japanification.html"{% if active == 'monitor' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">01</span>
@@ -19,6 +20,7 @@
     <span>{{ 'Framework · 研究框架与方法' if loc == 'zh' else 'Framework & Method' }}</span>
   </a>
 </nav>
+{% endif %}
 {%- endmacro %}
 
 {% macro jp_chart_card(ch, fig_label=None) -%}
@@ -71,7 +73,7 @@
     <div class="jp-note-col">
       <div class="jp-note-head">
         <span class="jp-note-k">{{ '经济机制' if loc == 'zh' else 'Mechanism' }}</span>
-        <span class="jp-signoff-inline">{{ '分析师判断 · Owner 已签署' if loc == 'zh' else 'Analyst View · Signed' }}</span>
+
       </div>
       <span>{{ ch.commentary.mechanism }}</span>
     </div>

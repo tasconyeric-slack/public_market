@@ -35,7 +35,7 @@ test("the correction, annotations, reassessment and labelled scenario are all sh
     assert.match(html, language === "zh" ? /仅属驱动因素背景/ : /Driver context only/);
     const scenario = replay.scenarios[0];
     assert.ok(html.includes(`data-scenario="${scenario.id}"`));
-    assert.match(html, language === "zh" ? /不是 Owner 的论点/ : /NOT THE OWNER&#39;S THESIS/);
+    assert.match(html, language === "zh" ? /不是研究作者的论点/ : /NOT THE OWNER&#39;S THESIS/);
     assert.match(html, language === "zh" ? /仅限情景/ : /Scenario only/);
     for (const a of scenario.annotations) assert.ok(html.includes(`data-annotation="${a.id}"`), a.id);
     assert.ok(html.includes("0001045810-25-000082"));

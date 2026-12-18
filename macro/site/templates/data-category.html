@@ -10,7 +10,7 @@
     <p class="lede">{{ category.description }}</p>
   </div>
   <div class="data-total">
-    <strong>{{ data_explorer.available }}</strong>
+    <strong>{{ category.metric_count }}</strong>
     <span>{{ t('data_explorer.series') }}</span>
   </div>
 </div>
@@ -22,7 +22,7 @@
 <article class="data-metric chartcard" id="metric-{{ c.id }}">
 <header class="data-metric-heading"><div><h2>{{ c.name }}</h2><p class="small muted">{{ c.role }}</p></div>{{ mx.tier_badge('FACT') }}</header>
 {% if c.latest %}
-<div class="data-reading"><div><strong>{{ c.value }}</strong><span>{{ c.unit }}</span><p>{{ c.latest.period|period }}</p></div><dl><dt>{{ t('data_explorer.previous') }}</dt><dd>{{ c.previous_change }}</dd><dt>{{ t('data_explorer.year') }}</dt><dd>{{ c.year_change }}</dd></dl></div>
+<div class="data-reading"><div><strong>{{ c.value }}</strong><span>{{ c.unit }}</span><p>{{ c.latest.period|period }}{% if c.unadjusted_total %} · {{ '未季调' if loc == 'zh' else 'Unadjusted' }}{% endif %}</p></div><dl>{% if not c.unadjusted_total %}<dt>{{ t('data_explorer.previous') }}</dt><dd>{{ c.previous_change }}</dd>{% endif %}<dt>{{ t('data_explorer.year') }}</dt><dd>{{ c.year_change }}</dd></dl></div>
 {{ mx.source_line(c.publisher, c.latest.period|period, c.latest.release_date, c.latest.retrieved_at, c.source_url) }}
 {% if category.id == 'prices' %}<p class="small data-export-inline"><a href="{{ c.csv_url }}" download>{{ t('data_explorer.download') }}</a></p>{% endif %}
 {% if not c.latest.release_date %}<p class="small data-limitation">{{ t('data_explorer.unknown_release') }}</p>{% endif %}
@@ -33,9 +33,9 @@
 {% else %}{{ mx.empty_state(t('data_explorer.gap'),t('data_explorer.gap_note')) }}{% endif %}
 <details class="data-detail"><summary>{{ t('data_explorer.detail') }}</summary>
 <dl><dt>{{ t('data_explorer.definition') }}</dt><dd>{{ c.role }}</dd>{% if c.source_code %}<dt>{{ t('claim.source_code') }}</dt><dd class="data-code mono">{{ c.source_code }}</dd>{% endif %}</dl>
-{% if c.notes %}<p class="small muted">{{ t('data_explorer.caliber') }}</p><ul lang="en">{% for note in c.notes %}<li>{{ note }}</li>{% endfor %}</ul>{% endif %}
+{% if c.notes %}<p class="small muted">{{ '统计口径' if embedded else t('data_explorer.caliber') }}</p><ul>{% for note in c.notes %}<li>{{ note }}</li>{% endfor %}</ul>{% endif %}
 <p class="data-detail-links"><a href="{{ c.csv_url }}" download>{{ t('data_explorer.download') }}</a> · <a href="{{ c.json_url }}">{{ t('data_explorer.json') }}</a>{% if c.source_url %} · <a href="{{ c.source_url }}" rel="noopener">{{ t('data_explorer.source') }}</a>{% endif %}</p>
-{% if c.vintages %}<p class="small muted">{{ t('data_explorer.vintage_note') }}</p><div class="tablewrap"><table><thead><tr><th>{{ t('data_explorer.period') }}</th><th class="num">{{ t('data_explorer.value') }}</th><th>{{ t('portal.released') }}</th><th>{{ t('portal.retrieved') }}</th><th>{{ t('data_explorer.vintage') }}</th></tr></thead><tbody>{% for p in c.vintages %}<tr><td>{{ p.reference_period|period }}</td><td class="num">{{ p.value|num }}</td><td>{{ p.release_date|when if p.release_date else t('data_explorer.unknown') }}</td><td>{{ p.retrieved_at|when }}</td><td class="mono">{{ p.quality_flag }}</td></tr>{% endfor %}</tbody></table></div>{% elif c.derived %}<div class="tablewrap"><table><thead><tr><th>{{ t('data_explorer.period') }}</th><th class="num">{{ t('data_explorer.value') }}</th><th>{{ t('claim.inputs') }}</th></tr></thead><tbody>{% for p in c.points|reverse %}<tr><td>{{ p.period|period }}</td><td class="num">{{ p.value|num }}</td><td class="data-code mono">{{ p.inputs|join(', ') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if c.vintages %}<p class="small muted">{{ t('data_explorer.vintage_note') }}</p><div class="tablewrap"><table><thead><tr><th>{{ t('data_explorer.period') }}</th><th class="num">{{ t('data_explorer.value') }}</th><th>{{ t('portal.released') }}</th>{% if not embedded %}<th>{{ t('portal.retrieved') }}</th>{% endif %}{% if not embedded %}<th>{{ t('data_explorer.vintage') }}</th>{% endif %}</tr></thead><tbody>{% for p in c.vintages %}<tr><td>{{ p.reference_period|period }}</td><td class="num">{{ p.value|num }}</td><td>{{ p.release_date|when if p.release_date else t('data_explorer.unknown') }}</td>{% if not embedded %}<td>{{ p.retrieved_at|when }}</td>{% endif %}{% if not embedded %}<td class="mono">{{ p.quality_flag }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% elif c.derived %}<div class="tablewrap"><table><thead><tr><th>{{ t('data_explorer.period') }}</th><th class="num">{{ t('data_explorer.value') }}</th><th>{{ t('claim.inputs') }}</th></tr></thead><tbody>{% for p in c.points|reverse %}<tr><td>{{ p.period|period }}</td><td class="num">{{ p.value|num }}</td><td class="data-code mono">{{ p.inputs|join(', ') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
 </details>
 </article>{% endfor %}</div>
 {% endblock %}

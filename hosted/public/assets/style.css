@@ -2468,6 +2468,10 @@ code,
   line-height: 1.24;
 }
 
+:lang(zh) .product-intro h1 {
+  text-wrap: balance;
+}
+
 :lang(zh) :is(p, li, dd, textarea) {
   line-height: 1.7;
 }
@@ -2852,3 +2856,5 @@ main :is(.drivers-head, .workspace-heading, .action-panel) h2 {
   .baseline-context, .review-impacts, .replay-summary .replay-dl { padding: 12px; }
   .workspace-tabs button { min-height: 44px; }
 }
+
+:lang(zh) .baseline-brief:has(.baseline-judgment:only-child) { grid-template-columns: minmax(0, 1fr); }
