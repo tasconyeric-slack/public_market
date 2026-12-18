@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import "_macros.html" as mx with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}daily.css">{% endblock %}
+{% block body %}
+<header class="desk-heading"><div><h1>{{ t('portal.daily_title') }}</h1></div></header>
+<div class="desk-kpis" role="group" aria-label="{{ t('reader.snapshot') }}">{% for k in desk.kpis if k.metric_id in ['cn_rgdp_yoy','cn_cpi_yoy','cn_ppi_yoy','cn_pmi_mfg'] %}<div class="desk-kpi">{{ mx.kpi_tile(k.name, ('%.1f'|format(k.value)) if k.value is not none else '—', k.unit_label if k.value is not none else '', k.period|period if k.period else '', k.publisher_name, k.release_date, t('desk.delta', value=('%+.1f'|format(k.delta)) ~ ' ' ~ k.delta_unit) if k.delta is not none else '') }}
+{% if k.value is not none %}<a class="desk-data-link" href="data-{{ metrics[k.metric_id].category if k.metric_id in metrics else 'prices' }}.html#metric-{{ k.metric_id if k.metric_id in metrics else 'deflator' }}">{{ t('desk.chart_detail') }}</a>{% else %}<p class="small muted">{{ t('desk.awaiting_official') }}</p>{% endif %}</div>{% endfor %}</div>
+
+<section id="calendar" class="desk-calendar" data-calendar-root data-locale="{{ loc }}" data-today="{{ desk.built_at[:10] }}" aria-labelledby="calendar-title">
+  <div class="desk-calendar-head">
+    <h2 id="calendar-title">{{ t('portal.calendar_title') }}</h2>
+    <div class="desk-calendar-toolbar">
+      <span class="desk-calendar-tz">{{ t('desk.beijing') }}</span>
+      <button type="button" class="mr-btn mr-btn--tertiary" data-calendar-prev aria-label="{{ '上个月' if loc == 'zh' else 'Previous month' }}">‹</button>
+      <input type="month" data-calendar-month aria-label="{{ '选择月份' if loc == 'zh' else 'Choose month' }}" value="{{ desk.built_at[:7] }}">
+      <button type="button" class="mr-btn mr-btn--tertiary" data-calendar-next aria-label="{{ '下个月' if loc == 'zh' else 'Next month' }}">›</button>
+    </div>
+  </div>
+  <div class="desk-calendar-weekdays" aria-hidden="true">{% for wd in (['一','二','三','四','五','六','日'] if loc == 'zh' else ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']) %}<span>{{ wd }}</span>{% endfor %}</div>
+  <div class="desk-calendar-grid" data-calendar-grid aria-label="{{ t('portal.calendar_title') }}"></div>
+  <div class="desk-calendar-agenda" data-calendar-agenda aria-live="polite"></div>
+  <div class="desk-calendar-source" data-calendar-source>
+    {% set shown_releases = desk.releases[:18]|map(attribute='item_id')|list %}
+    {% for item in desk.calendar %}
+    <article class="desk-calendar-event" id="{{ item.anchor }}" data-calendar-event data-date="{{ item.date }}" data-time="{{ item.time }}" data-status="{{ 'released' if item.status in ['released', 'pending'] else 'upcoming' }}" data-kind="{{ item.kind }}">
+      <time datetime="{{ item.release }}"><span class="desk-calendar-date">{{ item.date[5:] }}</span>{{ item.time }}</time>
+      <div class="desk-calendar-body">
+        <h3 class="desk-calendar-name"{% if item.short_is_zh %} lang="zh-Hans"{% endif %} data-short="{{ item.short }}">{{ item.label }}</h3>
+        <div class="desk-calendar-detail">
+          <p class="desk-calendar-src">{{ item.publisher_name }}{% if item.members %} · {{ item.members|join(' · ') }}{% endif %} · {% if item.status in ['released', 'pending'] %}{{ '已发布' if loc == 'zh' else 'Released' }}{% else %}{{ '即将发布' if loc == 'zh' else 'Upcoming' }}{% endif %}{% if item.period and item.kinds %} · {{ '参考期' if loc == 'zh' else 'Period' }} {{ item.period|period }}{% endif %}</p>
+          {% if item['values'] %}<table class="desk-calendar-readings"><thead><tr><th></th><th>{{ '公布值' if loc == 'zh' else 'Actual' }}</th><th>{{ '前值' if loc == 'zh' else 'Previous' }}</th><th>{{ '变化' if loc == 'zh' else 'Change' }}</th></tr></thead><tbody>
+          {% for val in item['values'] %}<tr><th scope="row"><a href="data-{{ val.category }}.html#metric-{{ val.metric_id }}" title="{{ val.full_name }}">{{ val.name }}</a></th><td><strong>{{ '%.1f'|format(val.value) }}</strong>{{ val.unit_label }}</td><td>{{ ('%.1f'|format(val.previous)) ~ val.unit_label if val.previous is not none else '—' }}</td><td>{{ ('%+.1f'|format(val.delta)) ~ ' ' ~ val.delta_unit if val.delta is not none else '—' }}</td></tr>{% endfor %}
+          </tbody></table>{% endif %}
+          {% if item.reported %}<ul class="desk-calendar-reported">{% for f in item.reported %}<li><span>{{ f.name }}</span> <strong>{{ f.value }}{{ f.unit_label }}</strong>{% if f.previous is not none %} <small>{{ '前值' if loc == 'zh' else 'prev.' }} {{ f.previous }}{{ f.unit_label }}</small>{% endif %} <a href="{{ f.url }}" target="_blank" rel="noopener" title="{{ f.span }}">{{ ('据' ~ f.publisher) if loc == 'zh' else ('via ' ~ f.publisher) }}</a>{% if f.metric_id and f.metric_id in metrics %} <a href="data-{{ metrics[f.metric_id].category }}.html#metric-{{ f.metric_id }}">{{ '图表' if loc == 'zh' else 'Chart' }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+          {% if item.action %}<p class="desk-calendar-action"><strong>{{ (item.action.issuer_zh or '') ~ item.action.action_zh if loc == 'zh' else ((item.action.issuer_en ~ ' ') if item.action.issuer_en else '') ~ item.action.action_en }}</strong>{% if item.action.amount %} · {{ item.action.amount }}{% endif %}{% if item.action.rate %} · {{ item.action.rate }}{% endif %}{% if item.action.effective %} · {{ '生效' if loc == 'zh' else 'effective' }} {{ item.action.effective }}{% endif %}<br><span lang="zh-Hans">{{ item.action.span }}</span></p>{% endif %}
+          <p class="desk-calendar-links"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ '原文' if loc == 'zh' else 'Source' }} ↗</a>{% for c in item.coverage[:4] %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.publisher }}</a>{% endfor %}{% if item.related_id and item.related_id in shown_releases %}<a href="#{{ item.related_id }}">{{ '数据记录' if loc == 'zh' else 'Data record' }}</a>{% endif %}{% for h in item.hypotheses %}<a href="evidence.html#{{ h }}">{{ h }}</a>{% endfor %}</p>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if desk.calendar_tba %}<div class="desk-calendar-tba">
+    <h3>{{ '时间待公布' if loc == 'zh' else 'Date not yet announced' }}</h3>
+    <ul>{% for item in desk.calendar_tba %}<li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a> <span>{{ item.publisher_name }}</span></li>{% endfor %}</ul>
+  </div>{% endif %}
+</section>
+
+{% include "news-feed.html" %}
+<div class="desk-layout"><div>
+<section class="desk-brief" aria-labelledby="brief"><div class="desk-section-title"><h2 id="brief">{{ t('desk.brief_title') }}</h2>{{ mx.tier_badge('FACT') }}</div>{% for sentence in desk.brief %}<p>{{ sentence }}</p>{% endfor %}<a href="evidence.html">{{ t('desk.open_evidence') }}</a></section>
+<section class="desk-judgment" aria-labelledby="analyst-view"><div>{{ mx.tier_badge('JUDGMENT') }} <strong id="analyst-view">{{ t('desk.judgment') }}</strong></div><p>{{ t('desk.reviewed_update') if desk.has_analyst_update else t('portal.review_note') }}</p><p class="small">{{ t('desk.judgment_date') }} {{ desk.judgment_as_of|when }} <a href="updates.html">{{ t('portal.view_history') }}</a></p></section>
+<section aria-labelledby="official-announcements"><div class="desk-section-title"><h2 id="official-announcements">{{ t('desk.announcements') }}</h2><a href="policy.html">{{ t('nav.policy') }}</a></div>{% for event in desk.announcements[:10] %}<article class="desk-release"><h3{% if event.original_language %} lang="zh-Hans"{% endif %}><a href="{{ event.canonical_url }}" rel="noopener">{{ event.title }}</a></h3>{{ mx.source_line(event.publisher, '', event.published_at, event.retrieved_at, event.canonical_url) }}{% for hid in event.hypotheses %}<a href="evidence.html#{{ hid }}">{{ hid }}</a> {% endfor %}</article>{% else %}<p class="desk-notice">{{ t('desk.no_other_announcements') }}</p>{% endfor %}</section>
+<section aria-labelledby="released"><div class="desk-section-title"><h2 id="released">{{ t('desk.releases_title') }}</h2><a href="#calendar">{{ t('portal.calendar_title') }}</a></div>
+{% for release in desk.releases[:18] %}<article class="desk-release" id="{{ release.item_id }}"><div class="desk-release-top"><span>{{ release.period|period }}</span>{% if release.is_revision %}<span class="tag">{{ t('desk.revision') }}</span>{% endif %}</div><h3>{{ release.title }}</h3><div class="desk-release-values">{% for val in release['values'] %}<div><span>{{ val.name }}</span><strong>{{ '%.1f'|format(val.value) }}<small>{{ val.unit_label }}</small></strong><a href="data-{{ metrics[val.metric_id].category }}.html#metric-{{ val.metric_id }}">{{ t('desk.chart_detail') }}</a></div>{% endfor %}</div>
+{{ mx.source_line(release.publisher_name, release.period|period, release.published_at, release.retrieved_at, release.canonical_url) }}{% if release.flip_labels %}<p class="small muted">{{ t('desk.flips') }} {% for flip in release.flip_labels %}<a href="evidence.html#{{ flip.hypothesis }}">{{ flip.description }}</a> {% endfor %}</p>{% endif %}<a class="small" href="evidence.html">{{ t('desk.open_evidence') }}</a></article>{% endfor %}</section>
+</div><aside class="desk-sidebar"><section><h2>{{ t('desk.watch_next') }}</h2>{% for item in desk.upcoming[:3] %}<div class="desk-next"><span class="desk-state state-{{ item.status }}">{{ t('desk.state.' ~ item.status) }}</span><h3>{{ item.label }}</h3><p>{{ item.release|when }}</p><a href="{{ item.url }}" rel="noopener">{{ t('desk.official_calendar') }}</a></div>{% endfor %}</section><section><h2>{{ t('desk.research_path') }}</h2><div class="desk-research-links"><a href="memo.html">{{ t('nav.memo') }}</a><a href="evidence.html">{{ t('nav.evidence') }}</a><a href="updates.html">{{ t('nav.updates') }}</a></div></section></aside></div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset }}economic-calendar.js" defer></script>{% endblock %}

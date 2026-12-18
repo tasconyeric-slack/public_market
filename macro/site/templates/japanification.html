@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% from "_jp_shared.html" import jp_subnav, jp_chart_card, jp_drawer_and_modal with context %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset }}japanification.css">
+{% endblock %}
+
+{% block body %}
+{% set mon = jp.monitor %}
+<article class="jp-page" id="jp-app" data-bundle-url="{{ jp.v3_bundle_href }}" data-locale="{{ loc }}">
+  {{ jp_subnav('monitor') }}
+
+  {# ==================== HERO / MACRO VERDICT ==================== #}
+  <header class="jp-hero" id="section-01">
+    <div class="jp-hero-meta">
+      <span class="jp-eyebrow-pill">CC Macro · Track 02</span>
+      <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ mon.as_of }}</span>
+      <span class="tag">{{ ('情景窗口 ' if loc == 'zh' else 'Horizon ') ~ mon.scenario_window }}</span>
+    </div>
+    <h1>{{ mon.headline }}</h1>
+    <p class="jp-verdict">{{ mon.verdict }}</p>
+
+    <div class="jp-kpi-grid" role="region" aria-label="{{ '核心宏观指标' if loc == 'zh' else 'Key macro metrics' }}">
+      {% for k in mon.kpis[:4] %}
+      <button type="button" class="jp-kpi-card jp-kpi--{{ k.trend }}" data-drawer-id="{{ k.drawer_id }}">
+        <span class="jp-kpi-label">{{ k.label }}</span>
+        <strong class="jp-kpi-val mono">{{ k.value }}</strong>
+        <span class="jp-kpi-delta">{{ k.delta }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <details class="more-anchors"><summary>{{ '消费、银行与就业指标' if loc=='zh' else 'Consumption, banks and jobs' }}</summary>
+    <div class="jp-kpi-grid">      {% for k in mon.kpis[4:] %}
+      <button type="button" class="jp-kpi-card jp-kpi--{{ k.trend }}" data-drawer-id="{{ k.drawer_id }}">
+        <span class="jp-kpi-label">{{ k.label }}</span>
+        <strong class="jp-kpi-val mono">{{ k.value }}</strong>
+        <span class="jp-kpi-delta">{{ k.delta }}</span>
+      </button>
+      {% endfor %}
+    </div></details>
+  </header>
+  {# ==================== 3. CN-JP EVENT TIME CYCLE EXPLORER ==================== #}
+  <section class="jp-section" id="monitor-explorer" aria-labelledby="explorer-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心图谱 · Event Time 同图对比' if loc == 'zh' else 'Core Charts · Same-Chart Event Time' }}</div>
+        <h2 id="explorer-heading">{{ '当下的中国 vs 彼时的日本：五大核心宏观周期对照' if loc == 'zh' else 'China Today vs. Historical Japan: Five Core Macro Cycles' }}</h2>
+      </div>
+    </div>
+
+    <div class="mr-chips jp-explorer-nav" role="tablist" data-explorer-tabs>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="true" data-explorer-target="c01-gdp-deflator">{{ 'C01 · 平减指数与 GDP' if loc == 'zh' else 'C01 · Deflator & GDP' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c02-housing">{{ 'C02 · 房价周期与土地' if loc == 'zh' else 'C02 · Housing & Land' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c03-credit">{{ 'C03 · 部门信用与杠杆' if loc == 'zh' else 'C03 · Credit & Leverage' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c04-flow-of-funds">{{ 'C04 · 资金循环与财政' if loc == 'zh' else 'C04 · Flow of Funds' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c06-households">{{ 'C06 · 居民消费倾向' if loc == 'zh' else 'C06 · Household APC' }}</button>
+    </div>
+
+    <div class="jp-explorer-panels" data-explorer-panels>
+      {% for cid in ['c01-gdp-deflator', 'c02-housing', 'c03-credit', 'c04-flow-of-funds', 'c06-households'] %}
+      <div class="jp-explorer-pane{% if not loop.first %} is-hidden{% endif %}" data-explorer-pane="{{ cid }}">
+        {{ jp_chart_card(jp.charts_by_id[cid]) }}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+
+  {# ==================== 1. JAPAN ICE AGE MACRO ANATOMY (VISUAL TIMELINE) ==================== #}
+  <section class="jp-section" id="japan-anatomy" aria-labelledby="jp-anatomy-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '历史参照系 · 日本冰河期宏观解剖' if loc == 'zh' else 'Historical Reference · Japan Ice Age Anatomy' }}</div>
+        <h2 id="jp-anatomy-heading">{{ '日本冰河时期是怎么演化的？为什么持续了三十年？' if loc == 'zh' else 'How Japan’s Ice Age Evolved—and Why It Lasted Three Decades' }}</h2>
+      </div>
+      <a class="jp-sec-link" href="japanification-research.html#res-japan">{{ '查看日本资金循环与制造业实证' if loc == 'zh' else 'Japan Flow & Mfg Charts' }} →</a>
+    </div>
+
+    <div class="jp-timeline" role="list">
+      {% for ph in mon.japan_phases %}
+      <article class="jp-phase-step jp-phase--{{ ph.tone }}" role="listitem">
+        <div class="jp-phase-head">
+          <span class="jp-phase-period mono">{{ ph.period }}</span>
+          <span class="jp-phase-dot" aria-hidden="true"></span>
+        </div>
+        <h3>{{ ph.stage }}</h3>
+        <div class="jp-phase-metric mono">{{ ph.metric }}</div>
+        <p>{{ ph.why }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# ==================== 2. CN vs JP STAGE SCORECARD ==================== #}
+  <section class="jp-section" id="cn-jp-scorecard" aria-labelledby="score-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心对照 · 中国日本化到了哪一步？' if loc == 'zh' else 'Core Comparison · Where China Stands vs. Japan' }}</div>
+        <h2 id="score-heading">{{ '六维硬数据体检：哪里像日本，哪里本质不同？' if loc == 'zh' else 'Six-Dimension Diagnostic: Similarities vs. Structural Divergence' }}</h2>
+      </div>
+    </div>
+
+    <div class="card jp-table-card jp-table-card--tight">
+      <div class="tablewrap">
+        <table class="jp-table jp-score-table">
+          <thead>
+            <tr>
+              <th>{{ '宏观维度' if loc == 'zh' else 'Macro Dimension' }}</th>
+              <th>{{ '中国当下（2025–2026）' if loc == 'zh' else 'China Today (2025–26)' }}</th>
+              <th>{{ '日本彼时（1990s–2000s）' if loc == 'zh' else 'Historical Japan' }}</th>
+              <th>{{ '相对定位' if loc == 'zh' else 'Position' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in mon.cn_vs_jp_scorecard %}
+            <tr>
+              <td><strong>{{ r.dim }}</strong></td>
+              <td class="small">{{ r.cn }}</td>
+              <td class="small muted">{{ r.jp }}</td>
+              <td><span class="jp-pill jp-pill--{{ r.tone }}">{{ r.verdict }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {# ==================== 4. CONNECTED 5-LAYER CAUSAL FLOW DIAGRAM ==================== #}
+  <section class="jp-section" id="section-02" aria-labelledby="mech-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '宏观传导链条' if loc == 'zh' else 'Causal Transmission' }}</div>
+        <h2 id="mech-heading">{{ '从资产价格到微观体感与 Alpha 的五层传导链' if loc == 'zh' else 'Five-Stage Transmission: From Property Prices to Demand & Alpha' }}</h2>
+      </div>
+    </div>
+
+    <div class="jp-flow-wrap">
+      <div class="jp-flow-rail" role="list">
+        {% for node in mon.transmission_chain %}
+        <a class="jp-flow-node jp-flow--{{ node.tone }}" href="{{ node.href }}" role="listitem">
+          <span class="jp-flow-id mono">{{ node.id }}</span>
+          <strong class="jp-flow-metric mono">{{ node.metric }}</strong>
+          <span class="jp-flow-title">{{ node.title }}</span>
+          <span class="jp-flow-sub">{{ node.sub }}</span>
+        </a>
+        {% if not loop.last %}
+        <span class="jp-flow-arrow" aria-hidden="true">→</span>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ==================== 5. REAL-DATA SECTOR BALANCE SHEET ==================== #}
+  <section class="jp-section" id="sector-balance-sheet" aria-labelledby="sbs-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '部门资产负债表' if loc == 'zh' else 'Sectoral Balance Sheet' }}</div>
+        <h2 id="sbs-heading">{{ '六大部门实证账本：谁在缩表，谁在托底？' if loc == 'zh' else 'Six-Sector Ledger: Who Is Deleveraging and Who Holds the Floor?' }}</h2>
+      </div>
+    </div>
+    <div class="card jp-table-card jp-table-card--tight">
+      <div class="tablewrap">
+        <table class="jp-table">
+          <thead>
+            <tr>
+              <th>{{ '经济部门' if loc == 'zh' else 'Sector' }}</th>
+              <th>{{ '中国存量/杠杆' if loc == 'zh' else 'China Stock' }}</th>
+              <th>{{ '中国 2025–2026 边际流量' if loc == 'zh' else 'China Marginal Flow' }}</th>
+              <th>{{ '日本历史对照' if loc == 'zh' else 'Japan Reference' }}</th>
+              <th>{{ '诊断' if loc == 'zh' else 'Status' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in mon.sector_balance_sheet %}
+            <tr>
+              <td><strong>{{ row.sector }}</strong></td>
+              <td class="mono small">{{ row.cn_stock }}</td>
+              <td class="small">{{ row.cn_flow }}</td>
+              <td class="small muted">{{ row.jp_ref }}</td>
+              <td><span class="jp-pill jp-pill--{{ row.tone }}">{{ row.diagnosis }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {# ==================== 6. 3x3 SCENARIO COMPARISON MATRIX ==================== #}
+  <section class="jp-section" id="scenarios" aria-labelledby="sc-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '未来三年路径推演 · ' ~ mon.scenario_window if loc == 'zh' else 'Scenario Matrix · ' ~ mon.scenario_window }}</div>
+        <h2 id="sc-heading">{{ '三条宏观演化情景对照矩阵' if loc == 'zh' else 'Three Macro Scenarios: Triggers, Thresholds & Implications' }}</h2>
+      </div>
+    </div>
+
+    <div class="card jp-table-card jp-table-card--tight">
+      <div class="tablewrap">
+        <table class="jp-table jp-scenario-matrix">
+          <thead>
+            <tr>
+              <th>{{ '宏观情景' if loc == 'zh' else 'Scenario' }}</th>
+              <th>{{ '核心触发条件' if loc == 'zh' else 'Key Trigger' }}</th>
+              <th>{{ '关键观测基准' if loc == 'zh' else 'Observable Thresholds' }}</th>
+              <th>{{ '资产与产业含义' if loc == 'zh' else 'Asset & Sector Implications' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sc in mon.scenarios %}
+            <tr id="{{ sc.id }}" class="{% if sc.is_base %}jp-row-base{% endif %}">
+              <td><span class="jp-pill jp-pill--{{ sc.tone }}">{{ sc.code }}</span></td>
+              <td class="small">{{ sc.trigger }}</td>
+              <td class="small mono">{{ sc.watch }}</td>
+              <td class="small"><strong>{{ sc.implication }}</strong></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {# ==================== 7. COMPACT SECONDARY TOPICS ENTRY ==================== #}
+  <section class="jp-section" id="chart-05-employment" aria-labelledby="ext-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '延伸专题' if loc == 'zh' else 'Extended Research' }}</div>
+        <h2 id="ext-heading">{{ '宏观之下的两个延伸命题：代际就业与产业 Alpha' if loc == 'zh' else 'Two Extensions Beyond Macro: Youth Generation & Industry Alpha' }}</h2>
+      </div>
+    </div>
+    <div class="jp-bridge-grid">
+      <a class="card jp-ext-card" href="japanification-research.html#chart-05-employment">
+        <div class="jp-ext-top">
+          <span class="jp-code-badge">{{ '延伸 01' if loc == 'zh' else 'Extension 01' }}</span>
+          <span class="mono small muted">2022-04 · 17.2% · 59% Robots</span>
+        </div>
+        <h3>{{ '中国是否存在“失落的一代”？' if loc == 'zh' else 'Is a “Lost Generation” Forming in China?' }}</h3>
+        <p class="small muted">{{ '基于 2016–2026 分年龄失业率、国考四维数据与中日 Event Time 对照，检验青年入口压力及自动化双轨差异。' if loc == 'zh' else 'Testing youth entry pressure via 2016–2026 segmented rates, civil-service metrics, and CN–JP automation contrasts.' }}</p>
+        <span class="jp-ext-go">{{ '查看实证图表' if loc == 'zh' else 'View Evidence' }} →</span>
+      </a>
+      <a class="card jp-ext-card" href="japanification-alpha.html">
+        <div class="jp-ext-top">
+          <span class="jp-code-badge">{{ '延伸 02' if loc == 'zh' else 'Extension 02' }}</span>
+          <span class="mono small muted">4-Quadrants · CATL vs LONGi · MSCI JP IT</span>
+        </div>
+        <h3>{{ '参考日本冰河期，中国有哪些结构性产业机会？' if loc == 'zh' else 'Where Are China’s Structural Industry & Capital Opportunities?' }}</h3>
+        <p class="small muted">{{ '穿透中国产出–就业四象限、日本赢家/失败者硬财务锚点与能源链自由现金流分化。' if loc == 'zh' else 'China 4-quadrant industry map, Japan winner/loser financial anchors, and energy-chain FCF divergence.' }}</p>
+        <span class="jp-ext-go">{{ '查看产业 Alpha' if loc == 'zh' else 'Explore Alpha' }} →</span>
+      </a>
+    </div>
+  </section>
+
+  {{ jp_drawer_and_modal() }}
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset }}japanification.js"></script>
+{% endblock %}

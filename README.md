@@ -1,18 +1,25 @@
 # Public Markets
 
-[Open the research workspace](https://tasconyeric-slack.github.io/public_market/)
+[Research workspace](https://publicmarket.vercel.app/) · [China macro](https://publicmarket.vercel.app/#/macro) · [Living Thesis](https://publicmarket.vercel.app/lt/)
 
-A bilingual public markets research portfolio focused on China’s nominal growth, the comparison with Japan’s balance-sheet adjustment, and evidence-based investment research.
+Public Markets combines macro research, company coverage and evidence-based investment theses. This repository contains the source for the Vercel production site. Generated pages are build outputs.
 
-## Research
+## Source map
 
-- [China and Japan after the housing peak](https://tasconyeric-slack.github.io/public_market/cc/zh/japanification.html) — event-time comparisons across housing, sector credit, employment and investment.
-- [China’s nominal growth](https://tasconyeric-slack.github.io/public_market/cc/zh/memo.html) — a testable thesis on price transmission and domestic demand.
-- [Macro data](https://tasconyeric-slack.github.io/public_market/#/macro) — interactive series and underlying observations.
-- [Living Thesis](https://tasconyeric-slack.github.io/public_market/lt/) — historical evidence review and human decisions.
+- `app/` — shared navigation, research selection, interactive charts, Today, company notes and browser bookmarks.
+- `macro/` — Python research engine, templates, observations, bilingual research and audit records from [CC Macro 12ae867](https://github.com/tasconyeric-slack/CC-Macro-Analysis-OS-public/tree/12ae867e50a854ca3a7ba429914b9262d38a5857). The upstream audit manifest preserves historical provenance.
+- `api/`, `hosted/`, `backend/`, `supabase/` — FastAPI, browser workspace, evidence evaluation, migrations and tests adapted from [Living Thesis 9fc0c8a](https://github.com/tasconyeric-slack/LivingThesis_Public/tree/9fc0c8adc798b8951e9e9f1b88d02396747b87f7).
+- `scripts/refresh.py` — refreshes only public news and observation data from CC Macro main. Each build starts from tracked economic observations. No upstream scripts are executed by the refresh step.
+- `build.py` and `scripts/today.py` — assemble the research routes, search indexes, time series, calendar and headline fallback.
 
-## Publication
+## Build and run
 
-GitHub Pages serves the static edition from `main/docs` at `/public_market/`. To preview it, serve the contents of `docs` under that same URL prefix. This repository contains the public web edition only. The data are dated research snapshots. Bookmarks stay in the browser. Authentication, paid model calls and cloud writes are disabled.
+Use Node 22+, Python 3.14 and Bash on Linux or WSL. Run `npm ci` and `npm run build`. Serve the resulting frontend with `python3 -m http.server 8080 --directory dist --bind 127.0.0.1`. For API routes use Vercel development mode or install requirements.txt in a separate Python environment and run `python -m uvicorn api.index:app`. The production routes and output directory are configured in vercel.json. Run `npm test` for the Living Thesis JavaScript suite.
 
-Related projects: [CC Macro](https://github.com/tasconyeric-slack/CC-Macro-Analysis-OS-public) and [Living Thesis](https://github.com/tasconyeric-slack/LivingThesis_Public). See the [third-party notices](docs/cc/NOTICE.txt), bundled font licenses and original sources linked within each study. Third-party data remain subject to their respective terms. For research purposes only.
+## Updates
+
+Edit research in macro/research, charts and templates in macro/site, and featured stories in app/research.js. Push reviewed changes to main to trigger a Vercel rebuild. Macro data and calendar snapshots refresh at build time. Today also loads the latest upstream headlines via /api/market/news with a 15-minute edge cache. Sourced studies retain their own observation dates. If upstream access fails, the public site retains the build snapshot.
+
+Anonymous baseline, historical replay and session demo require no credentials. Custom model tasks and durable authentication require separate server-side provisioning. Only enable cloud storage after applying and verifying the migrations for a dedicated instance. Never commit private datasets, credentials or personal research notes.
+
+See macro/NOTICE and the font licenses under hosted/public/assets/fonts. Research is for informational purposes only.

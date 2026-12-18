@@ -1,0 +1,22 @@
+{
+  "gov_fiscal": {
+    "items_hash": "2ef5c1d052311efd545e1cce41bdd7ef04653981aff070bbc087c0539b949356",
+    "last_seen_id": "item_2d25fa921301088f0de05bee",
+    "last_seen_publication": "2026-12-16"
+  },
+  "gov_monetary": {
+    "items_hash": "9ae9ff15f13d1e06f37130f26da885ad45467c41e436fa7f19ac1cc4913c40b1",
+    "last_seen_id": "item_d2288312c06ae8999d9327a8",
+    "last_seen_publication": "2026-12-16"
+  },
+  "nbs": {
+    "items_hash": "e5dba65be50cc054deb5124060c0ff95ca174f5099dbae77737334a6a045f85d",
+    "last_seen_id": "item_4825b19f5974a8804fc0a3f9",
+    "last_seen_publication": "2026-12-15T10:00:05+08:00"
+  },
+  "pboc": {
+    "items_hash": "d7a78d2df06e1bb9af48b7700c4543405bf0e07fc85e4881ea21b889054e69da",
+    "last_seen_id": "item_725e95dfabb9e54721f648ff",
+    "last_seen_publication": "2026-12-16T14:33:41+08:00"
+  }
+}

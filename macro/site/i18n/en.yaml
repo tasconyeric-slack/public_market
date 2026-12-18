@@ -1,0 +1,984 @@
+# UI strings, English. Same keys, same {placeholders} as zh.yaml (tests/test_i18n.py enforces both).
+# Keys ending in _html hold trusted markup. Research prose does NOT live here: it is in
+# research/cases/cn-nominal/ (claims, presentation.yaml, frozen_zh.yaml, policy_events.yaml, memo.*.md.j2).
+site:
+  title: China Nominal Growth Monitor
+  name: CC Macro Analysis OS
+  brand: CC Macro Analysis OS
+  tagline: China nominal growth
+  og_alt: "China Nominal Growth Monitor: a preregistered, falsifiable view of whether China's nominal growth is turning"
+
+lang:
+  label: Language
+  name_en: EN
+  name_zh: 中文
+
+a11y:
+  skip: Skip to content
+  nav: Main navigation
+
+nav:
+  research: Research
+  japanification: Japanification
+  library: Research Library
+  news: News
+  daily: Daily
+  data: Data
+  policy: Policy
+  index: Overview
+  memo: Research
+  evidence: Thesis & Evidence
+  updates: Release Updates
+  charts: Evidence Explorer
+  method: Method & Eval
+
+page:
+  news:
+    title: Macro news
+    description: "China macro data releases, policy actions and market moves, ranked by importance and updated hourly, with daily editions and a searchable archive."
+  daily:
+    title: Daily Macro Desk
+    description: "Official releases and research updates, with facts, events and analyst judgment clearly separated."
+  data:
+    title: Data research
+    description: "Seven categories of real public macro data, charts and traceable official sources."
+  policy:
+    title: Policy tracker
+    description: "Official policy texts, event stages and links to the China nominal-growth hypotheses."
+  index:
+    title: Overview
+    description: "Is China forming a sustainable turning point in nominal growth? A current macro view with a preregistered, falsifiable thesis, traceable evidence and live release updates."
+  memo:
+    title: Deep Dive
+    description: "Why the price side has turned while broad domestic-demand confirmation is still absent, with conditional research implications."
+  japanification:
+    title: China Japanification Monitor & Structural Alpha
+    description: "Event-time China vs. historical Japan charts, five-layer empirical transmission, real-data sector balance sheets, and 2027–2029 scenarios."
+  japanification-research:
+    title: Deep Research · Japan's Lost Decades, CN–JP Macro Cycle & Youth Labor
+    description: "Data-first empirical research: Japan's Lost Decades flow-of-funds and manufacturing anatomy, Event-Time CN–JP comparison across prices, housing, credit, consumption and rates, plus youth labor and dual automation."
+  japanification-alpha:
+    title: Structural Alpha · Industry, Investment & Career
+    description: "Mapping China's output-employment four quadrants, Japan's manufacturing divergence, corporate cash-flow capture, and high-compounding career paths."
+  library:
+    title: Research Framework, Methodology & Official Sources
+    description: "Four core analytical pillars, cross-school theoretical debates, Event-Time anchor methodology appendix, and official statistical source registry."
+  evidence:
+    title: Thesis & Evidence
+    description: "Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis."
+  updates:
+    title: Release Updates
+    description: "Append-only record of the baseline, amendments, automatic data refreshes and analyst updates, with commit hashes."
+  charts:
+    title: Evidence Explorer
+    description: "Every series behind the thesis, with metric, period, unit, source and as-of date."
+  method:
+    title: Method & Eval
+    description: "How the system keeps itself honest: deterministic eval checks, data sources and their status, known limitations."
+
+selector:
+  question: Is China forming a sustainable turning point in nominal growth?
+  noscript: Choose a language
+
+banner:
+  preview_html: "<strong>SYNTHETIC PREVIEW.</strong> Random placeholder series for layout review only. These are not data and must never be published."
+  no_baseline: Baseline not yet preregistered. Figures shown are a working draft.
+
+footer:
+  built_html: 'Built {built} from commit <span class="mono">{commit}</span>.'
+  uncommitted: uncommitted
+  boundary: "Public build: official / open sources only (NBS, PBOC, MOF, GACC, FRED). Licensed data is never published; claims that rely on it are marked as withheld."
+  boundary_track02: "Track 02 uses official CN/JP statistics (NBS, PBOC, MOF, SAFE, Japan Cabinet Office ESRI, BOJ, MOF Japan), international bodies (BIS, World Bank, IEA), and authorized public research institutions (NIFD, IFR, Recruit Works, MyCOS, Zhaopin–PKU), with exact scope and definitions documented per chart."
+  not_advice: Research system, not investment advice.
+  by_liyz_html: 'A project by <a href="https://www.byliyz.com/" rel="noopener">liyz</a>.'
+  col_site: Site
+  col_research: "Research & method"
+  col_sources: Sources
+
+common:
+  list_sep: ", "
+  pending: pending
+  "yes": "yes"
+  "no": "no"
+
+kind:
+  baseline: baseline
+  amendment: amendment
+  data: data
+  update: update
+  next: next
+
+status:
+  ACTIVE: ACTIVE
+  CONFIRMED: CONFIRMED
+  FALSIFIED: FALSIFIED
+  RETIRED: RETIRED
+  PROPOSED: PROPOSED
+  DRAFT: DRAFT
+
+confidence:
+  LOW: LOW
+  MEDIUM: MEDIUM
+  HIGH: HIGH
+
+direction:
+  STRENGTHENED: strengthened
+  UNCHANGED: unchanged
+  WEAKENED: weakened
+  suggested:
+    toward_thesis: toward the thesis
+    against_thesis: against the thesis
+    neutral: neutral
+
+outcome:
+  "true": passes
+  "false": fails
+  insufficient_data: awaiting data
+
+effect:
+  supports: supports
+  challenges: challenges
+  pending: pending
+
+hyp:
+  short:
+    H1: Price
+    H2: Domestic demand
+    H3: Policy
+    H4: External
+    H0: Leading competing explanation
+
+state:
+  supportive: Supportive
+  partly: Partly confirmed
+  unconfirmed: Not yet confirmed
+  mixed: Mixed
+  leading_alt: Best-fitting alternative
+
+lens:
+  level: Level
+  marginal: Marginal change
+  breadth: Breadth
+  mechanism: Mechanism
+
+claim_type:
+  FACT: Fact
+  DERIVED: Derived
+  EXTERNAL_VIEW: External view
+  INFERENCE: Inference
+
+claim:
+  type_hint: "Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims."
+  more_sources: "+{n} more sources"
+  open_evidence: Open in Thesis & Evidence
+  lineage: Technical lineage
+  id: Claim
+  as_of: As of
+  supports: Rests on
+  all_sources: All sources
+  refs: References
+  source_code: source code
+  release: released
+  retrieved: retrieved
+  inputs: inputs
+
+prov:
+  released: "released {date}"
+  retrieved: "retrieved {date}"
+
+derived:
+  deflator_yoy: Implied GDP deflator, year on year
+  single: "{metric}, single month"
+  ma: "{metric}, {n}-month average"
+  yoy: "{metric}, year on year"
+  diff: "{metric}, change"
+  pctile: "{metric}, percentile rank"
+
+units:
+  USD thousand: USD thousand
+  "%": "%"
+  CNY 100m: CNY 100m
+  index (50 = no change): index (50 = no change)
+  USD/bbl: USD/bbl
+  USD/metric ton: USD/metric ton
+  CNY per USD: CNY per USD
+
+tier:
+  core: core
+  diagnostic: diagnostic
+
+chart:
+  aria: "{name}: line chart"
+  not_enough: Not enough data to chart.
+  no_data: no public data
+  no_public: No public observations yet.
+  meta_line: "Period: {period} · Source: {sources}"
+  latest_release: "latest {period}, released {date}"
+  why: Why it is here
+
+home:
+  eyebrow: Current macro view
+  current_view: Current view
+  policy_tag: Policy
+  policy_link: Policy context
+  view_stale: "A newer analyst update exists than the one this view was written for. Treat this summary as out of date until it is re-confirmed."
+  figures_label: Key figures
+  fig:
+    probability: Analyst probability
+    confidence: Judgment confidence
+    status: Status
+    evidence_as_of: Evidence as of
+    refresh: Latest data refresh
+  prob_note: "Discretionary analyst judgment on a 5ppt grid; not a statistically calibrated model probability."
+  states_title: Where each hypothesis stands
+  states_note: "A qualitative read set by the analyst. Test counts are diagnostics on the Evidence page, not a weighted score, and they do not set these states."
+  key_evidence: Key evidence
+  key_evidence_note: "Chosen by the analyst for what each item shows, in the order shown. Not ranked by a score, a test count or the order of the files. Each item is tagged with the question it answers: level, marginal change, breadth or mechanism."
+  evidence_for: For a sustainable turn
+  evidence_against: Against it
+  no_claims: No claims yet.
+  policy_title: "Policy: what is announced and what has shown up in the data"
+  next_title: What the next releases will test
+  now: now
+  context_only: Context only; no evidence test uses these series.
+  no_releases: No release dates on the verified calendar yet.
+  no_single_release_html: 'No single release can confirm or falsify the thesis; the <a href="evidence.html#rules">terminal rules</a> combine price and demand evidence.'
+  target_title: "Target: implied GDP deflator"
+  target_chart_title: GDP deflator, year on year, implied by nominal and real GDP
+  target_chart_sub: "% · derived: (nominal GDP / nominal GDP a year earlier) ÷ (1 + real GDP growth) − 1 · reference line at zero"
+  target_meta_html: 'Source: National Bureau of Statistics (derived) · as of {asof} · lineage for every point in the <a href="charts.html">Evidence Explorer</a>'
+  awaiting_gdp: Awaiting GDP data.
+  system_title: How this view is kept honest
+  system_intro: "A China-centred research system that states its thesis before the data arrive, tests it against every official release, and shows its work. Every number on this site comes from an official observation or a calculation from one."
+  thesis_title: The preregistered thesis
+  decision_window: Decision window
+  analyst_judgment: Analyst judgment,
+  set_at_baseline: "set at the baseline on {date}."
+  set_in_update: "set in the latest update on {date}."
+  no_release_since: "No release has been tested since the baseline yet; the first is {release}."
+  next_official: the next official release
+  changes_only: It changes only through an appended, reasoned update.
+  evidence_state: Evidence state (automatic)
+  terminal_check: Terminal check
+  window_open: decision window open
+  window_closed: window opens at the first 2027Q1 GDP print
+  flips: "{n} test(s) changed outcome since the baseline."
+  no_flips: No test has changed outcome since the baseline.
+  latest_release: "Latest official release in the data: {name}, {period} (released {date})."
+  diagnostics_note: "Recomputed from the data on every refresh. Test counts are diagnostics, not a weighted score."
+  audit_title: Audit trail
+  audit_baseline_html: 'Preregistered at {prob}, {conf} confidence · commit <span class="mono">{commit}</span> · {when}'
+  audit_commit: "commit {commit}"
+  audit_refresh: "{obs} new observation(s), {flips} test flip(s) · {when}"
+  before_any_release: before any tested release
+  full_history: Full history
+  not_preregistered: Not yet preregistered.
+  eval_ok: "deterministic eval: no failures"
+  eval_failing: "{n} eval check(s) failing"
+  eval_warn: "{n} warning(s)"
+  sources_title: Data sources
+  sources_note: "Wind private research integration is active locally; the public site still runs on official and open sources alone."
+  sources_link: Method and data boundary
+
+evidence:
+  h1: "Hypotheses, tests and claims"
+  intro: "Evidence tests move one hypothesis each. Only the preregistered terminal rules below can confirm or falsify the thesis."
+  asof_html: 'Results are the automatic evidence state as of <strong>{asof}</strong>; the last column shows each test at the baseline ({base}).'
+  counts_note: "Test counts are diagnostics, not a weighted score."
+  counts_why: "A tally of passing and failing tests says nothing about how much each one matters, and several tests share the same underlying data. The qualitative state of each hypothesis is the analyst's judgment."
+  competing: competing
+  baseline_assessment: Baseline assessment
+  see_policy: Policy context
+  col:
+    test: Test
+    condition: Condition
+    window: Window
+    observed: Observed
+    latest: Latest
+    result: Result
+    baseline: At baseline
+  tally: "Tally: ▲ {sup} support · ▼ {cha} challenge · ○ {pen} awaiting data. Test counts are diagnostics, not a weighted score."
+  for: Evidence for
+  against: Evidence against
+  none: None recorded.
+  other: Other claims
+
+policy:
+  title: Policy context
+  intro: "Official policy events, curated by hand from official sources. They give context for H3 (policy impulse) and are not evidence tests: they never feed a terminal rule and they do not change the preregistered baseline or any earlier judgment."
+  realized_note: "Realized impulse is what the credit and budget data show. An announcement or an allocation is not yet realized impulse."
+  forward_note: "Announcements, allocations and their stage. Context, not evidence tests."
+  stage_label: Stage of the measure
+  layer:
+    col_layer: Layer
+    col_what: What it holds
+    col_read: Current read
+    frozen: Frozen baseline judgment
+    frozen_what: "The information the preregistered baseline used for H3: the credit and budget tests and the claims behind them. No policy announcement is part of it."
+    frozen_read: "Unchanged. It is never rewritten."
+    forward: Forward policy stance
+    forward_what: "Official events listed below, with their stage."
+    realized: Realized quantitative impulse
+    realized_what: "What the latest credit and budget-expenditure data show, on the H3 tests."
+  category:
+    fiscal: Fiscal
+    monetary: Monetary
+    investment: Investment
+    consumption: Consumption
+    property: Property
+    multi: Macro-policy mix
+  stage:
+    signal: Signal
+    announced: Announced
+    funded: Funded
+    implementation: Implementation
+    observed_impact: Observed impact
+  scope:
+    in_baseline: Part of the frozen baseline judgment
+    before_baseline: "Public before the baseline date, but not used in the frozen baseline judgment"
+    after_baseline: Published after the baseline date
+  f:
+    measure: Policy measure
+    channel: Transmission channel
+    hypothesis: Linked hypothesis
+    interpretation: Analyst interpretation
+    next: Next observable confirmation
+    source: Source
+    reviewed: "checked against the source on {date}"
+    headline: Headline on the source page
+  source:
+    primary: official source
+    official_media: "official media carrying the announcement; the issuer's own list page:"
+    listing: issuer's page
+
+rules:
+  title: Terminal decision rules (preregistered)
+  sustainable: "Sustainable means:"
+  check_now: "Terminal check now:"
+  amended_html: 'As amended by <a href="updates.html#{id}">{id}</a> ({title}), committed before any tested release.'
+  fires_when: "Fires when"
+  before_window: before the window
+  test_passes: "Test passes"
+  test_fails: "Test fails"
+  all: "All of the following hold:"
+  any: "At least one of the following holds:"
+  at_least: "At least {n} of these {total} hold:"
+  now_is: "currently {state}"
+  now_count: "{met} satisfied so far"
+  pending_count: "({n} awaiting data)"
+  state_met: satisfied
+  state_not_met: not satisfied
+  state_pending: awaiting data
+  technical: "Technical details: the rule as stored"
+  name:
+    CONFIRMED: Confirmed
+    FALSIFIED: Falsified
+    FALSIFIED_EARLY: Falsified early
+
+scenario:
+  row:
+    rates: China rates
+    cny: CNY
+    equities: Broad equities and cyclicals
+    banks: Banks
+    confirming: Confirming evidence
+    falsifying: Falsifying evidence
+
+source_status:
+  active: active
+  private_pending: private / local only
+
+memo:
+  baseline_asof: "baseline as of {date}"
+  print: Print / save as PDF
+  print_line: "{url} · version built on {date}"
+  refs_title: References
+  refs_note: "Each bracketed number in the text is a claim. The sources are listed in plain words; open the technical lineage for the observation and derivation trace."
+  empty: "The Deep Dive is written in the baseline research run. Every figure in it is a bound claim that links to its evidence."
+
+charts:
+  h1: Every series behind the thesis
+  lede: "The core metrics, grouped by the hypothesis they serve. Each chart states its metric, period, unit, source and as-of date. Licensed series are not shown in the public build."
+
+updates:
+  h1: "Baseline, amendments, data refreshes and updates"
+  lede: "Everything here is append-only. The baseline was frozen before the first tested release; nothing earlier is ever rewritten, and the commit hashes let anyone check."
+  legend:
+    baseline: "the preregistered thesis, tests and judgment"
+    amendment: "a correction to decision logic, committed before any tested release"
+    data: "an automatic refresh: new observations and test outcomes, no change of judgment"
+    update: "an analyst judgment after a release (or a status set by a preregistered rule)"
+  no_baseline: No preregistered baseline yet.
+  preregistered: Preregistered
+  commit: commit
+  at: at
+  committed_before: "Committed before {release} ({when})."
+  baseline_line_html: "Probability <strong>{prob}</strong> · confidence {conf} · status {status}"
+  diff_line: "probability {p0} → {p1} · confidence {c0} → {c1} · {direction} · status {status}"
+  as_of_when: "As of {when}"
+  why: Why
+  effect: Effect
+  amends_html: 'Amends <span class="mono">{file}</span> (commit <span class="mono">{commit}</span>); must be committed before {release} ({when}); informed by tested data: {informed}.'
+  changed: Changed
+  unchanged: "Probability, confidence, evidence tests and claims are unchanged."
+  refresh_title: Automatic evidence refresh
+  new_obs: "{n} new observation(s)"
+  revised: revised
+  more: "+{n} more"
+  before: Before
+  after: After
+  no_flips: No evidence test changed outcome.
+  refresh_summary: "Terminal check {terminal}. Mechanical direction of the flips: {direction}. Analyst judgment unchanged at {prob}."
+  rule_fired: Terminal rule fired
+  why_moved: Why the probability moved
+  evidence_list: "evidence {evidence}; hypotheses {hyps}"
+  scheduled: Scheduled
+  next_note: "The refresh job fetches it automatically after release, re-runs the tests and appends a data record here. The analyst then appends an update saying whether it changes the thesis."
+  no_date: No verified release date on the calendar.
+  no_update_yet: "No analyst update since the baseline yet: no tested release has been published since it was frozen. This is the expected state until the first release above."
+
+method:
+  h1: How the system keeps itself honest
+  chain_title: Research chain
+  chain: "Observation → surprise → marginal change → decomposition → mechanism → cross-check → research view → asset implication → evidence test. Every interpretation answers ten questions, from \"compared with what?\" to \"what print would prove this wrong?\""
+  lenses: "Four lenses keep the wording honest. Level: where an indicator stands. Marginal change: which way it is moving now, which cumulative series can hide. Breadth: whether the move is shared. Mechanism: what drives it. A claim that mixes them is rewritten before it is published."
+  flow_title: From data to thesis
+  flow:
+    obs_t: Observations
+    obs: "Append-only rows with release date, retrieval time and source class. Unknown release dates are recorded as unknown, never guessed."
+    claims_t: Claims
+    claims: "Numbers enter prose only as bound references to observations or derived values. Each claim is typed Fact, Derived, External view or Inference, and exists in both languages with the same bindings."
+    thesis_t: Thesis
+    thesis: "{n} evidence tests move hypotheses; preregistered terminal rules move the thesis. Probability changes in 5-point steps, always with reasons."
+  auto_title: Automatic refresh vs analyst judgment
+  auto: "A scheduled job checks the official release calendar twice a day. When a release is due it fetches the new data from the official source, appends only genuinely new observations (a revised value is kept as a new vintage), re-runs every evidence test against the preregistered case, records which tests flipped, runs the eval below and rebuilds this site. Running it again with nothing new does nothing."
+  auto_a_t: Updated automatically
+  auto_a: "Observations, derived values, evidence-test outcomes, the terminal-rule check, charts and a factual record of what changed. A preregistered terminal rule is the only automatic way the thesis status can change."
+  auto_b_t: Changed only by the analyst
+  auto_b: "Probability and confidence. After a release the analyst appends an update saying whether it changes the thesis; any probability change must cite evidence and reasoning or the eval fails. The refresh only offers a mechanical tally of the direction of test flips."
+  latest_refresh: "Latest refresh {when}"
+  reachable: reachable
+  unreachable: unreachable
+  ai:
+    title: Where AI is used, and where it is forbidden
+    intro: "Three jobs are kept apart. Deterministic software establishes what happened. An AI Research Copilot interprets what it means. The analyst decides what to believe. The Copilot is in shadow mode: every run is recorded for audit and evaluation, and nothing it writes is shown on this site as the research view unless the analyst accepts it."
+    col_task: Task
+    col_who: Done by
+    col_check: Checked by
+    r1_task: "Fetching and calculating data, vintages and as-of dates, evidence-test outcomes, terminal rules, and finding which observations and tests changed"
+    r1_who: Software
+    r1_check: "Eval gate E0 to E5, unit tests, historical replay"
+    r2_task: "Writing numbers into text"
+    r2_who: "Software. The AI writes only references to evidence; code fills in the values"
+    r2_check: "A closed list of evidence ids for each run; any figure typed by the model fails validation"
+    r3_task: "Judging whether a change is material, mapping it to the hypotheses, naming the strongest competing explanation, what the evidence does not prove, and the next research questions"
+    r3_who: "AI Research Copilot: two bounded calls, a draft and then a challenge"
+    r3_check: "Hard validation of every output, then analyst review"
+    r4_task: "Probability, conviction and every change to the thesis"
+    r4_who: Analyst
+    r4_check: "Thesis discipline check E5; append-only, time-stamped updates"
+    forbidden_title: What the AI never does
+    f1: "Type a data figure, or recompute an indicator in prose"
+    f2: "Decide whether a terminal rule has fired, or change a preregistered rule or the mechanical direction of an evidence test"
+    f3: "Output or change a probability or a conviction"
+    f4: "Cite evidence outside the list the software supplies, or anything dated after the information set"
+    f5: "Publish. An answer that fails validation is discarded, and a run without a complete record is not used"
+    status: "Copilot v0 is in shadow mode. A historical replay tests interpretation under a given framework, not the framework's predictive power, and is never presented as live evidence."
+  eval_title: Deterministic eval
+  eval_meta_html: 'Generated {when} · commit <span class="mono">{commit}</span> · {mode} mode'
+  eval:
+    col_check: Check
+    col_proves: What it proves
+    col_status: Status
+  no_eval: No eval report yet.
+  eval_note: "These checks are deterministic code. A model grading its own research is not treated as evidence of correctness."
+  limits_title: Known data limitations
+  sources_title: Data sources and boundary
+  boundary: "Private Research Mode consumes Wind and licensed research through a local-only V1.2 Phase 1 integration and runs private diagnostics on top of it (Phase 2, also local-only); it is not required for the public V1. This public site is built only from official and open sources and tracked research artifacts. A claim that depends on licensed data shows as withheld rather than disappearing."
+  sources:
+    col_source: Source
+    col_status: Status
+  budget_title: Metric budget
+  budget_text: "{core} core metrics, evaluated in every run, and {diag} diagnostics, pulled only when a core signal needs decomposition."
+  budget:
+    col_metric: Metric
+    col_tier: Tier
+    col_serves: Serves
+    col_why: Why it is here
+    col_source: Source
+
+eval:
+  pass: pass
+  warn: warn
+  fail: fail
+  mode:
+    public: public
+    private: private
+  name:
+    E0: Data quality
+    E1: Citation integrity
+    E2: Derived calculation lineage
+    E3: As-of leakage
+    E4: Preregistration immutability
+    E5: Thesis update discipline
+  what:
+    E0: "Schema, duplicates, period formats, provenance or a stated limitation for every row"
+    E1: "Every number in every claim equals the data as of the claim's date; both language versions of a claim bind the same numbers and name the same periods"
+    E2: "Every derived value recomputes from observations that exist"
+    E3: "Nothing is cited before it was released"
+    E4: "Baseline, amendments, updates and refresh records were committed once and never edited; amendments precede the first tested release"
+    E5: "Probability on a 5-point grid; every change explained; terminal status only via rules"
+  detail:
+    not_public: "{metric}: not in the public build ({redistribution}); private mode only"
+    no_obs: "{metric}: no observations"
+    gaps: "{metric}: {n} gap(s), e.g. {periods}"
+  redistribution:
+    unclear: licence unclear
+    private_only: licensed
+    public: public
+
+# V2 public-source portal
+portal:
+  menu: Menu
+  column: Column
+  open_column: Open column
+  released: Released
+  retrieved: Retrieved
+  metrics: '{n} public series'
+  last_release: 'Latest release: {date}'
+  no_release: Release date unavailable
+  changed: What Changed Recently
+  changed_note: New facts are refreshed automatically. Research judgment changes only after analyst review.
+  refresh: Latest official data refresh
+  refresh_counts: '{observations} new observations · {flips} test changes'
+  no_refresh: No automatic refresh recorded yet
+  review_pending: No analyst update since baseline
+  review_note: The displayed view remains the preregistered analyst judgment. A data refresh is not a new research decision.
+  review_update: Latest analyst update
+  next: Next official release
+  view_history: View release history
+  daily_group: Daily and calendar
+  daily_note: Follow the next release, then inspect what actually changed.
+  daily_title: Daily Macro Desk
+  daily_description: Official releases, sourced facts and the research view in one place.
+  daily_kicker: Daily macro desk
+  calendar_title: Release calendar
+  calendar_description: Verified official release times and the evidence they could change.
+  calendar_kicker: Release calendar
+  calendar_frequency: By official schedule
+  data_group: Economic and financial data
+  data_note: Seven research lenses, using only the public observations held by this project.
+  data_frequency: Official releases
+  policy_group: Policy and research
+  policy_note: Trace an official announcement through evidence to the analyst view.
+  policy_title: Policy tracker
+  policy_description: Official texts, transmission channels and the next confirming observation.
+  policy_kicker: Policy tracker
+  research_title: Research thesis
+  research_description: The current view, competing explanations and the strongest counter-case.
+  research_kicker: Research thesis
+  evidence_title: Evidence and method
+  evidence_description: Source-bound claims, deterministic tests and the limits of this research.
+  evidence_kicker: Evidence & method
+  public_sources: Official and open sources
+  research_portal: Macro research portal
+  read_research: Read the research
+  browse_data: Explore public data
+  shell_daily: The Daily Desk is being connected to the release store. The verified calendar and existing history are available below.
+  shell_policy: Official-source intake and text comparison are being connected. Existing analyst-curated policy context remains available here.
+  no_data: No public observations in this category yet
+  no_data_note: This project does not fill gaps with estimates or licensed data.
+  tier:
+    FACT: Fact
+    EVENT: Event
+    EXTERNAL_VIEW: External view
+    JUDGMENT: Judgment
+    CANDIDATE: Candidate
+  category:
+    growth:
+      title: Growth and activity
+      kicker: Growth & activity
+      description: GDP, consumption, production and property.
+    prices:
+      title: Prices
+      kicker: Prices & inflation
+      description: CPI, core inflation and producer prices.
+    pmi:
+      title: PMI and sentiment
+      kicker: PMI & sentiment
+      description: Orders, export orders and output prices.
+    trade:
+      title: External demand
+      kicker: Trade & demand
+      description: Exports and demand beyond China.
+    credit:
+      title: Money and credit
+      kicker: Money & credit
+      description: Money, credit stocks and financing conditions.
+    fiscal:
+      title: Fiscal policy
+      kicker: Fiscal policy
+      description: Government financing, spending and revenue.
+    external:
+      title: Global environment
+      kicker: Global environment
+      description: Energy, metals, exchange rates and US yields.
+
+desk:
+  kicker: Daily macro desk
+  lede: Official releases, public observations and the research questions they inform.
+  beijing: Beijing time
+  last_refresh: Last factual refresh
+  delta: "Vs prior: {value}"
+  chart_detail: Chart and metric detail
+  publication_unknown: Publication time not recorded
+  awaiting_official: Awaiting the official observation
+  headline_pmi: Manufacturing PMI
+  deflator: Implied GDP deflator YoY
+  brief_title: The latest data, at a glance
+  brief_note: Deterministic facts bound to public observations. No analyst interpretation is implied.
+  open_evidence: View evidence and hypotheses
+  judgment: Analyst research state
+  reviewed_update: A reviewed update is available in the research history.
+  judgment_date: Judgment as of
+  releases_title: Releases and revisions
+  no_new_today: No new verified release today. The latest available releases are listed below.
+  revision: Data revision
+  received: Public data received
+  release_time: Released
+  flips: Evidence tests changed
+  no_flips: No evidence-test flips
+  watch_next: Next releases to watch
+  official_calendar: Official schedule / source
+  research_path: From facts to the research view
+  research_note: Observations update automatically. The analyst reviews their implications before changing the thesis.
+  calendar_note: All times are Beijing time. A scheduled time passing does not create a data release.
+  state:
+    released: Released
+    pending: Awaiting data
+    today: Due today
+    scheduled: Scheduled
+
+  pp: percentage points
+  points: index points
+  view_release: View release
+
+  announcements: Official announcements
+  announcements_note: Source-verified documents only. Data-release articles already linked above are shown once.
+  no_other_announcements: No additional source-verified announcements. Data releases are linked in the release list.
+  source_status: Official source collection
+  source_ok: Last collection succeeded
+  source_failed: Collection failed; retained items remain visible
+
+data_explorer:
+  series: available series
+  categories: Data categories
+  previous: Change vs prior period
+  year: Change vs year earlier
+  pp: pp
+  points: points
+  not_available: Unavailable
+  deflator: Implied GDP deflator YoY
+  deflator_note: Calculated from nominal and real GDP with the existing deterministic
+    formula; input observations remain linked.
+  unknown_release: Release time unknown; retrieval time is shown.
+  unknown: Unknown
+  tooltip: 'Released: {released}; retrieved: {retrieved}; vintage: {vintage}'
+  range: Chart range
+  2y: 2Y
+  5y: 5Y
+  all: All
+  chart_hint: Hover for period, value and vintage. All ranges work from static public
+    data.
+  used_in: Used in evidence tests
+  gap: No public observations
+  gap_note: This metric is tracked but no public observation is held. No estimate
+    or licensed substitute is shown.
+  detail: Definition, source and vintage history
+  definition: Definition and research role
+  caliber: Original caliber notes (English)
+  download: Download public CSV
+  json: Series JSON
+  source: Official source
+  vintage_note: Every captured vintage is retained below. A missing release date remains
+    unknown; it is never replaced with the retrieval date.
+  period: Period
+  value: Value
+  vintage: Vintage flag
+  coverage_title: Coverage and limits
+  coverage: Government-fund revenue has no public observations. Licensed interest-rate
+    and high-frequency series are excluded. Published figures are facts; a chart does
+    not change the analyst view.
+  calendar_note: Each category uses the observation dictionary and actual release
+    metadata. Revisions remain visible in the metric detail.
+
+official_inbox:
+  kicker: Official announcements
+  description: Official releases and policy documents, with source dates and a separate review trail.
+  count: '{n} source items'
+  archive_count: '{n} archived on first collection'
+  quarantine_count: '{n} awaiting a trustworthy date'
+  boundary: Source verification confirms the document and its date. It does not imply analyst approval, a changed thesis or a changed probability.
+  latest: Latest official items
+  published: Published
+  first_seen: First collected
+  retrieved: Retrieved
+  date_only: date precision
+  source: Official source
+  original: Original Chinese source; no English translation approved yet.
+  status_raw_candidate: Awaiting review
+  status_verified: Source verified
+  status_analyst_approved: Analyst approved
+  status_rejected: Rejected
+  empty: No new dated official items
+  empty_detail: Earlier items remain in the archive. Unavailable sources and undated items are reported separately.
+  sources: Source checks
+  source_ok: Parsed
+  source_failed: Unavailable
+  no_sources: No recorded source check for this information boundary.
+  source_note: Latest recorded change in source outcome. Repeated unchanged fetches do not create duplicate records.
+  calendar: Official release calendar
+  archive: Collected history
+  archive_detail: First collected more than 48 hours after publication. These documents are context, not today's news.
+  show_archive: 'Show {n} recent archived items'
+  research_events: Research-linked policy events
+
+event_triage:
+  candidate: Rule-based candidate
+  irrelevant: Outside the current thesis
+  monitor: Monitor
+  research_needed: Research needed
+  stage_signal: Signal
+  stage_announced: Announced
+  stage_funded: Funding or operation reported
+  stage_implementation: Implementation
+  stage_observed_impact: Observed outcome, without causal attribution
+  links: Hypothesis links and next confirmation
+  sources: '{n} source records for this occurrence'
+  ambiguous: Similar material remains separate because the relation is unresolved.
+
+reader:
+  snapshot: Macro snapshot
+  kicker: China macro
+  title: The economy, in focus
+  description: Recent releases, the trends behind them, and the evolving research view.
+  research: The current research view
+
+policy_compare:
+  heading: Policy wording, compared
+  intro: Compare the original statements and see what was added, removed or retained.
+  before: Previous statement
+  after: Latest statement
+  original: The comparison preserves the original Chinese wording.
+  more_changes: 'Show {n} more changes'
+  unchanged: 'Unchanged wording ({n})'
+  interpretation: Reviewed research interpretation
+  channel: Transmission channel
+  counter: Counter-reading
+  next: Next confirmation
+  sources: Source documents and collection details
+  source_note: Publication times use the publisher metadata. URL timestamps and text hashes remain recorded with each document.
+  collected: Collected
+  tag:
+    added: Added
+    removed: Removed
+    strengthened: Stronger wording
+    weakened: Softer wording
+    unchanged: Unchanged
+prices:
+  kicker: "PRICE TRANSMISSION · MONTHLY FACTS"
+  chain_title: "From factory gate to the consumer"
+  chain_note: "Compare upstream production, finished consumer goods and underlying consumer inflation. A gap describes relative price movements; it does not establish causal pass-through."
+  common: "Latest common month · YoY"
+  producer_gap: "Producer goods − consumer goods"
+  consumer_gap: "Consumer goods − core CPI"
+  no_common: "No common published month is available for the three series."
+  xlsx: "All price series · XLSX"
+  month: "This month"
+  table_note: "Each row labels its latest published month; prior is the immediately preceding calendar month. Missing published cells stay blank (–). Changes are percentage points for growth rates, index points for PMI."
+  component: "Component"
+  latest: "Latest"
+  prior: "Prior"
+  change: "Change"
+  percentile: "3-year percentile"
+  percentile_note: "Percentile: average rank within the trailing 36 calendar months, scaled from 0 to 100; ties average, constant samples = 50. n is the actual number of published observations, not an assumed 36."
+  components: "Explore the components"
+  fuel_note: "NBS transport fuel changes to transport energy in January 2026. The chart breaks at this classification change and percentiles use only the comparable segment; neither is broad energy. PMI prices are diffusion indices (50 = unchanged), not inflation rates."
+
+research:
+  title: Research editions
+  description: China macro research from public observations, with charts, counter-evidence and sources.
+  draft: Research draft · awaiting analyst
+  period: Reporting period · Beijing time
+  asof: Evidence cutoff
+  generated: Generated
+  lead: Reading the evidence
+  changes: What changed this period
+  no_changes: No new material change is identified in the selected research indicators this period. The charts below carry forward earlier observations; this is not evidence that the economy was unchanged.
+  context: Carried-forward context
+  new: New availability this period
+  why: Why it matters · draft interpretation
+  charts: Drivers and cross-checks
+  counter: Competing explanation and counter-evidence
+  counter_body: Producer prices can rise because of costs or external prices without stronger domestic demand. Core inflation, retail and property test that alternative. Conversely, weak property alone cannot rule out recovery elsewhere. Compare their periods before interpreting the pattern; correlation does not establish transmission.
+  watch: What would alter the view
+  watch_body: Look for sustained breadth across core inflation, new orders and retail, with a narrowing property drag. A producer-price rise without consumer or volume confirmation leaves the upstream-cost explanation open. These are research questions, not new preregistered thresholds.
+  next: Next verified releases at the cutoff
+  no_calendar: No future release was verified in the stored calendar at this cutoff. Consult the official release schedule; no date is inferred.
+  policy: Policy transmission · source context
+  policy_note: Announced or funded measures are not realized demand. These existing curated records provide context, not a new analyst decision.
+  delta: Thesis delta
+  pending: Pending analyst review. This draft changes no signed thesis, probability or conviction. The frozen prior remains a reference, not approval of this edition.
+  prior: Frozen prior
+  sources: Sources and coverage
+  coverage: Only the available public price, activity, property, orders and money series are assessed. GDP without a verified release date is not treated as a dated release; no asset-price inference is made. Missing sectors are not filled with news or estimates.
+  vintage: Retrospective factual draft generated now, not a report published or signed in the historical period. Public captures made after the cutoff may reconstruct earlier releases; retrieval dates and limitations are disclosed below. This is not an independently archived point-in-time vintage.
+  unknown: Official release time unknown; availability uses capture time.
+  release: Released
+  retrieved: Retrieved
+  lineage: Observation references and source limitations
+  archive: Edition archive
+  open: Read draft
+  json: Structured research data
+  refreshes: Refresh records during the period
+  legacy: Research library
+  weekly: Latest Weekly
+  monthly: Latest Monthly
+  chart_shortfall: Fewer than three chartable series are available at this cutoff; coverage is limited to the actual observations below.
+
+review:
+  title: Analyst review of the latest release
+  kind: review
+  status:
+    awaiting_analyst: "Draft · awaiting analyst"
+    approved: "Signed · approved as drafted"
+    edited: "Signed · edited by the analyst"
+    rejected: "Draft rejected · no update"
+    superseded: "Draft superseded by a newer release"
+  legend: "a draft produced by code after a release; it becomes a signed update only when the analyst approves or edits it"
+  release: "Release {name} · {when}"
+  drafted: "Drafted {when} from refresh record {file}"
+  in_force_html: 'The judgment shown on this site is still the last signed one: <span class="mono">{file}</span> ({when}).'
+  proposed: Proposed update (draft, not a judgment)
+  signed_html: 'Signed by <strong>{who}</strong> on {when} · {action} · <a href="#{anchor}">{file}</a>'
+  rejected_html: 'Rejected by <strong>{who}</strong> on {when}. No update was published; the judgment in force is unchanged.'
+  reason: Reason
+  flips: "Test changes since the judgment in force"
+  competing: Competing explanation
+  watch: Watch next
+  inputs: Research inputs considered
+  none: none
+  home_awaiting: "Latest release drafted for review; the judgment above is the previous signed one."
+  home_signed: "Latest release reviewed and signed by {who} on {when}."
+  home_rejected: "Latest release draft rejected by {who}; judgment unchanged."
+  action:
+    approve: approve
+    edit: edit
+
+jp:
+  tracks_heading: Thematic research tracks
+  track02_kicker: "Track 02 · Structural monitor"
+  open_special: Open monitor
+  baseline_date: Research baseline
+  chart_date: Chart data as of
+  window_label: Scenario window
+  toc_label: Section navigation
+  sec01_short: "01 View & scenarios"
+  sec02_short: "02 Mechanisms & charts 1–4"
+  sec03_short: "03 Employment & stability"
+  sec04_short: "04 Buy-side playbook"
+  sec05_short: "05 Views & evidence"
+  headline_evidence_title: Headline evidence
+  scenarios_title: "2027–2029 scenario dashboard"
+  scenarios_sub: "Scenario window {window}. Scenarios are tracked in parallel without probabilities or a composite score."
+  trigger_label: Trigger mechanism
+  confirm_label: Confirmation threshold
+  reconsider_label: Counterevidence & withdrawal
+  asset_label: Asset-pricing watch
+  filter_themes_by_scenario: Filter buy-side themes by scenario
+  monitor_table_title: Ten-row quarterly monitor
+  monitor_table_legend: "Status uses symbol and text together: Improving (green), Deteriorating (red), Mixed (yellow), Missing / stale (gray)."
+  col_indicator: Indicator
+  col_status: Status
+  col_period: Period
+  col_basis: Basis
+  col_counter: Counter-signal
+  pillars_title: Five-pillar revision rule
+  upgrade_a_label: Criteria to raise Scenario A
+  upgrade_b_label: Criteria to raise Scenario B
+  sec02_title: Mechanism comparison & key counterevidence
+  sec02_desc: Four-dimension comparison matrix, five buffers and two constraints, empirical charts 1–4, and four financial transmission propositions.
+  col_dim: Dimension & item
+  col_jp_mech: Japan mechanism
+  col_cn_obs: China observation
+  col_comp: Comparability
+  col_counter_cond: Counterevidence or conditions
+  chart_tag: "Evidence chart {n}"
+  c1_toggle_label: Toggle credit metric basis
+  c1_nominal: Local-currency balance
+  c1_gdp: Debt / GDP share
+  cn_label: China
+  jp_label: Japan
+  obs_label: What is observed
+  mech_label: Mechanism & boundaries
+  similarity_label: Signals of similar mechanism
+  counterevidence_label: Counterevidence or boundaries
+  evidence_label: Evidence
+  open_evidence_lib: Open evidence library
+  download_json: Download public snapshot JSON
+  copy_link: Copy anchor
+  propositions_title: Four financial transmission propositions
+  prop_signal: Minimal observable signal
+  prop_falsify: Falsification & alternative explanation
+  sec03_title: Employment Ice Age & security-seeking society
+  sec03_desc: Comparing Japan's graduate-cohort scarring with China's entry-level labor market across quantity, quality, and mobility.
+  emp_jp_title: Japan graduate-cohort employment and wage scarring
+  emp_cn_title: China youth labor entry and civil-service signals
+  emp_gap_title: Explicit data gap
+  emp_gap_default: Public continuous cohort data tracking China's university graduates at 6, 12, and 36 months (contract type, social security continuity, real wages, and job mobility) is unavailable. V1 explicitly flags this 36-month cohort gap rather than substituting single-point surveys.
+  sec04_title: Buy-side playbook & red-flag map
+  sec04_desc: Five investment themes filterable by scenario and industry; expand any card for Japan benchmarks, counterexamples, China angle, financial red flags, and withdrawal triggers.
+  filter_scenario: Filter by scenario
+  filter_industry: Filter by industry
+  filter_all: All
+  scenario_a_chip: Scenario A
+  scenario_b_chip: Scenario B
+  scenario_c_chip: Scenario C
+  scenario_short_a: Scenario A
+  scenario_short_b: Scenario B
+  scenario_short_c: Scenario C
+  showing_themes: "Showing {n} of {total} themes"
+  open_drawer: Expand research drawer (benchmarks / counterexamples / business model / red flags / withdrawal)
+  d_jp_bench: Japan benchmarks
+  d_jp_counter: Japan counterexamples
+  d_cn_opp: China angle
+  d_biz: Business model & moat
+  d_redflags: Financial screening & red flags
+  d_reconsider: Withdrawal triggers
+  filter_empty: No themes match the current scenario and industry filter combination. Reset one of the filters to see more.
+  valuation_title: Sector valuation anchors & applicability
+  red_flags_title: Six red flags to avoid
+  returns_title: Historical returns review & anti-survivorship protocol
+  col_sample: Index / sample
+  col_window: Window
+  col_return: Verified return
+  col_note: Basis & caveat
+  sec05_title: "05 Viewpoint matrix, evidence sources & public downloads (expand)"
+  views_title: External viewpoint matrix
+  col_author: Author / institution
+  col_thesis: Core thesis
+  col_conditions: Applicability
+  evidence_items_title: Evidence items & recalculation basis
+  back_to_chart: Back to chart
+  vintage_label: Vintage
+  official_source: Official source
+  downloads_title: Redistributable public snapshots
+  downloads_note: These six JSON files contain only attributed official statistics permitted for redistribution. Link-only index or commercial sources are referenced externally without file downloads.
+  sources_title: Source registry & licensing boundaries
+  col_source: Publisher
+  col_coverage: Coverage
+  col_license: Redistribution boundary
+  link_only_tag: Link only (no download)
+  public_snapshot_tag: Public statistical snapshot
+  terms_link: Terms
+  update_log_title: Monitor update log
