@@ -1,0 +1,35 @@
+name: Sync CC Macro
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cc-macro-sync
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Track upstream and Beijing report periods
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          set -eu
+          sha=$(curl -fsSL --retry 3 https://api.github.com/repos/tasconyeric-slack/CC-Macro-Analysis-OS-public/commits/main | jq -er '.sha | select(test("^[0-9a-f]{40}$"))')
+          period=$(date +%F)
+          printf '{"commit":"%s","period":"%s"}\n' "$sha" "$period" > upstream.json
+          if git diff --quiet -- upstream.json; then
+            echo "Already current: $sha $period"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add upstream.json
+          git commit -m "Sync CC Macro $sha ($period)"
+          git push origin HEAD:main

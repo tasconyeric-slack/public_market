@@ -33,6 +33,13 @@ for f in sorted((CC/'zh').glob('*.html')):
     if external(f.name): continue
     title=re.search(r'<title>(.*?)</title>',f.read_text('utf8')[:2200],re.S)
     if title: catalog.append(dict(title=html.unescape(title[1]),url='/cc/zh/'+f.name,kind='研究'))
+put('refresh.json',json.dumps({
+    **json.loads((ROOT/'upstream.json').read_text('utf8')),
+    'built_at':json.loads((CC/'data/briefing.json').read_text('utf8'))['built_at'],
+    'news_as_of':json.loads((ROOT/'macro/data/news/latest.json').read_text('utf8'))['as_of'],
+    'latest_input':max(p.stem for p in (ROOT/'macro/research/cases/cn-nominal/inputs').glob('*.json')),
+    **{k:max(p.stem for p in (CC/'zh').glob('macro-'+k+'-*.html')) for k in ('weekly','monthly')}
+}))
 put('index.json',json.dumps(catalog,ensure_ascii=False))
 for lang in ['zh','en']:
     for f in (CC/lang).glob('*.html'):

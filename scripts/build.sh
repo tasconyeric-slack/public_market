@@ -10,7 +10,7 @@ venv="$(mktemp -d)"
 py="$venv/bin/python"
 "$py" -m pip install -q pandas pyyaml jinja2 markdown beautifulsoup4
 node hosted/build.mjs
-"$py" scripts/refresh.py || echo "Using checked-in macro inputs and headline fallback"
+"$py" scripts/refresh.py
 PYTHONPATH="$PWD/macro/src" "$py" macro/site/build.py
 "$py" build.py
 "$py" scripts/today.py
