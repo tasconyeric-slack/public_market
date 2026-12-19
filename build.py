@@ -18,7 +18,6 @@ APP = ROOT / "app"
 LT = ROOT / "hosted/public"
 ORIGIN = "https://pub.byliyz.com"
 SITE_NAME = "公开市场研究"
-REPOSITORY = "https://github.com/tasconyeric-slack/public_market"
 UPSTREAM_REPO = "https://github.com/tasconyeric-slack/CC-Macro-Analysis-OS-public"
 SOCIAL_IMAGE = ORIGIN + "/share.png"
 
@@ -63,7 +62,7 @@ def footer(*, workspace=False):
     actions = '<div id="thesis-footer-actions"></div>' if workspace else ""
     return f"""<footer class="pm-footer"><div class="pm-footer-inner">
 <a class="pm-footer-brand" href="/">{SITE_NAME}</a>
-<nav aria-label="站点信息"><a href="/cc/zh/method.html">研究方法</a><a href="https://www.byliyz.com/">关于作者</a><a href="{REPOSITORY}/issues">反馈问题</a></nav>
+<nav aria-label="站点信息"><a href="/cc/zh/method.html">研究方法</a><a href="https://www.byliyz.com/">关于作者</a></nav>
 {actions}</div></footer>"""
 
 
