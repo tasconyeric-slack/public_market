@@ -48,15 +48,29 @@ def wording_rows(rows):
             tail = len(commonprefix((before[start:][::-1], after[start:][::-1])))
             end_before, end_after = len(before) - tail, len(after) - tail
             a, b = before[start:end_before], after[start:end_after]
-            operations = SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            # Ignore editorial punctuation only. Signs, percentages and decimal points carry meaning.
+            operations = [
+                (op != "equal" and bool((a[i:j] + b[k:l]).strip("，,；;。！？、：: “”‘’《》（）()\t\n")), i, j, k, l)
+                for op, i, j, k, l in SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            ]
+            # Keep the current punctuation and insert deleted wording at its original position.
+            merged = [(before[:start], "same")] if start else []
+            for changed, i, j, k, l in operations:
+                if changed and i < j:
+                    merged.append((a[i:j], "del"))
+                if k < l:
+                    merged.append((b[k:l], "ins" if changed else "same"))
+            if tail:
+                merged.append((after[end_after:], "same"))
             yield {
+                "merged": merged,
                 "before": [(before[:start], False)] * bool(start)
-                          + [(a[i:j], op != "equal") for op, i, j, _, _ in operations if i < j]
+                          + [(a[i:j], changed) for changed, i, j, _, _ in operations if i < j]
                           + [(before[end_before:], False)] * bool(tail),
                 "after": [(after[:start], False)] * bool(start)
-                         + [(b[i:j], op != "equal") for op, _, _, i, j in operations if i < j]
+                         + [(b[i:j], changed) for changed, _, _, i, j in operations if i < j]
                          + [(after[end_after:], False)] * bool(tail),
-                "changed": before != after,
+                "changed": any(op[0] for op in operations),
                 "procedural": all(PROCEDURAL.search(text) for text in (before, after) if text),
             }
 

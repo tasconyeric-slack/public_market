@@ -333,7 +333,9 @@ def build_model(cfg) -> dict:
 
     # ---- next releases and what they will test
     calendar = yaml.safe_load(Path(cfg.calendar).read_text(encoding="utf-8")).get("releases", []) if Path(cfg.calendar).exists() else []
-    upcoming = sorted((r for r in calendar if utc_naive(r["release"]) > utc_naive(ev_as_of)),
+    # A frozen evidence date should never keep past releases on the live calendar.
+    cutoff = utc_naive(now if EMBEDDED else ev_as_of)
+    upcoming = sorted((r for r in calendar if utc_naive(r["release"]) > cutoff),
                       key=lambda r: utc_naive(r["release"]))
     next_releases = []
     for r in upcoming[:5]:
@@ -581,6 +583,8 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
     if EMBEDDED and stem in ("memo", "evidence"):
         ctx["prices_now"] = model["prices_now"]
     ctx["monthly_reports"] = model["monthly_reports"]
+    if EMBEDDED and stem == "research":
+        ctx["monthly_notes"] = NOTES
     if stem in (*TRACK02_PAGES, "research"):
         ctx["jp"] = japanification_context(model.get("japanification") or {}, loc)
     ctx["footer_boundary"] = v.t("footer.boundary_track02") if stem in TRACK02_PAGES else v.t("footer.boundary")

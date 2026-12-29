@@ -24,7 +24,7 @@ window.pmSave = item => {
  return !on
 }
 const nav = [
- ['macro','中国宏观',overview], ['japan','日本化研究',cc+'japanification.html'], ['today','今日','/today/'], ['companies','公司','/companies/'], ['theses','投资观点','/lt/']
+ ['macro','中国宏观',overview], ['japan','日本化研究',cc+'japanification.html'], ['today','今日','/today/'], ['theses','投资逻辑','/lt/']
 ]
 const macroPages = [
  ['总览',overview], ['月报',cc+'research.html'], ['深度研究',cc+'memo.html'], ['政策对比',cc+'policy.html'], ['数据库',cc+'data.html']
@@ -34,7 +34,7 @@ const japanPages = [
  ['产业与投资机会',cc+'japanification-alpha.html'], ['研究框架与方法',cc+'library.html']
 ]
 const todaySections = [
- ['市场月度指标','#market'], ['宏观要闻','#feed'], ['宏观日历','#calendar'], ['公司跟踪','#company'], ['投资观点','#views']
+ ['市场月度指标','#market'], ['宏观要闻','#feed'], ['宏观日历','#calendar'], ['公司跟踪','#company'], ['投资逻辑','#views']
 ]
 const drawer=document.createElement('dialog')
 drawer.id='pm-drawer'
@@ -118,11 +118,11 @@ const contact=document.createElement('dialog')
 contact.id='pm-contact'
 contact.setAttribute('aria-labelledby','pm-contact-title')
 contact.innerHTML=`<button type="button" aria-label="关闭" class="wx-close">${icon('close')}</button>
-<h2 id="pm-contact-title">KEEP IN TOUCH</h2>
-<p>欢迎添加微信，共同交流功能建议、使用反馈，或研究想法</p>
-<small>如果是机构从业者，请注明所在机构</small>
+<h2 id="pm-contact-title">微信联系</h2>
+<p>欢迎交流研究想法，也欢迎反馈网站使用体验。</p>
+<small>机构从业者请注明所在机构。</small>
 <img src="/wechat-qr.png" width="634" height="621" alt="verifiedd 的微信二维码">
-<small>微信扫码添加 · 手机可长按二维码保存</small>
+<small>微信扫码添加，手机可长按保存二维码</small>
 <div class="wx-id"><strong>verifiedd</strong><button type="button">复制微信号</button></div>
 <div role="status"></div>`
 document.body.append(contact)
@@ -136,7 +136,7 @@ contact.querySelector('.wx-id button').onclick=async()=>{
  const id=contact.querySelector('strong')
  try{
   await navigator.clipboard.writeText(id.textContent)
-  feedback.textContent='微信号已复制，请点击微信搜索添加'
+  feedback.textContent='微信号已复制，可在微信中搜索添加'
  }catch{
   window.getSelection().selectAllChildren(id)
   feedback.textContent='请手动复制微信号，在微信中搜索添加'
@@ -150,7 +150,7 @@ window.pmHeader = tab => {
  const activePath = path.startsWith(cc+'data-') ? cc+'data.html'
   : path.startsWith(cc+'macro-') ? cc+'research.html'
   : path===cc+'evidence.html' ? cc+'memo.html' : path
- el.innerHTML = `<div class="pm-line"><div class="pm-inner"><a class="pm-logo" href="/"><img alt="" width="32" height="32" src="/mark.svg"><span>At the Margin</span></a><nav class="pm-links" aria-label="主导航">${nav.map(([id,label,url])=>`<a href="${url}" ${(newsPage?'today':japan?'japan':tab)===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="pm-tools"><button class="pm-search" aria-label="搜索">${icon('search')}<span>搜索</span><kbd>Ctrl K</kbd></button><button class="pm-book" aria-label="我的收藏">${icon('book')}<span>收藏</span></button><div class="pm-wx"><button type="button" aria-label="微信联系" aria-haspopup="dialog" aria-controls="pm-contact"><img src="/wechat.png" width="22" height="22" alt=""></button><div class="wx-tip"><b>加微信，聊聊研究</b><div>微信号：<strong>verifiedd</strong>　欢迎反馈与建议</div><button type="button">点击查看二维码 ↗</button><div>如果是机构从业者，请注明所在机构</div></div></div></div></div></div>`+
+ el.innerHTML = `<div class="pm-line"><div class="pm-inner"><a class="pm-logo" href="/"><img alt="" width="32" height="32" src="/mark.svg"><span>At the Margin</span></a><nav class="pm-links" aria-label="主导航">${nav.map(([id,label,url])=>`<a href="${url}" ${(newsPage?'today':japan?'japan':tab)===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="pm-tools"><button class="pm-search" aria-label="搜索">${icon('search')}<span>搜索</span><kbd>Ctrl K</kbd></button><button class="pm-book" aria-label="我的收藏">${icon('book')}<span>收藏</span></button><div class="pm-wx"><button type="button" aria-label="微信联系" aria-haspopup="dialog" aria-controls="pm-contact"><img src="/wechat.png" width="22" height="22" alt=""></button><div class="wx-tip"><b>微信联系</b><div>微信号 <strong>verifiedd</strong></div><div>欢迎交流研究想法和使用反馈。</div><button type="button" aria-haspopup="dialog" aria-controls="pm-contact">查看二维码 →</button><div>机构从业者请注明所在机构。</div></div></div></div></div></div>`+
   (secondary.length ? `<div class="pm-line"><nav class="pm-inner pm-sub" aria-label="${tab==='today'?'本页导航':japan?'日本化研究导航':'中国宏观导航'}">${secondary.map(([label,url])=>`<a href="${url}" ${url===activePath?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>` : '')+
   '<span class="scroll-progress" aria-hidden="true"></span>'
  el.querySelector('.pm-search').onclick=()=>openLibrary('search')
@@ -159,6 +159,17 @@ window.pmHeader = tab => {
  wx.onclick=()=>{
   feedback.textContent=''
   contact.showModal()
+  contact.scrollTop=0
+ }
+ const chapters = document.querySelector('[data-jp-toc]')
+ if(chapters){
+  const row = document.createElement('div')
+  row.className = 'pm-line'
+  row.append(chapters)
+  el.append(row)
+  const measure = () => document.documentElement.style.setProperty('--pm-header-height', el.offsetHeight+'px')
+  measure()
+  new ResizeObserver(measure).observe(el)
  }
  const secondaryNav = el.querySelector('.pm-sub')
  const active = secondaryNav?.querySelector('[aria-current]')

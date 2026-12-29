@@ -2,20 +2,23 @@
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
 <header class="memo-head"><h1>中国宏观月报</h1></header>
-{% import "_research.html" as r with context %}
+{% macro tile(stem, date, title, summary) %}
+  <article class="research-tile">
+    <p class="eyebrow">{{ date }}</p>
+    <h2><a href="{{ stem }}.html">{{ title.rstrip('。') }}</a></h2>
+    {% if summary and summary != title %}<p>{{ summary }}</p>{% endif %}
+    <a class="more" href="{{ stem }}.html">阅读月报 →</a>
+  </article>
+{% endmacro %}
 <div class="research-grid">
 {% for edition in research_editions|sort(attribute='period_start', reverse=true) %}
   {% set article = monthly_reports|selectattr('stem','equalto',edition.edition_id)|first %}
-  <article class="research-tile">
-    <p class="eyebrow">{{ edition.title }}</p>
-    <h2><a href="{{ edition.edition_id }}.html">{{ article.title if article else edition.takeaway }}</a></h2>
-    {% if article %}<p>{{ article.summary }}</p>{% endif %}
-
-    <a href="{{ edition.edition_id }}.html">阅读月报 →</a>
-  </article>
+  {% set note = monthly_notes.get((edition.period_end|string)[:7], {}) %}
+  {{ tile(edition.edition_id, edition.title, note.title or (article.title if article else '价格与需求跟踪'),
+          note.lead or (article.summary if article else edition.takeaway)) }}
 {% endfor %}
 {% for report in monthly_reports if report.stem not in research_editions|map(attribute='edition_id') %}
-  <article class="research-tile"><p>{{ report.label }}</p><h3><a href="{{ report.stem }}.html">{{ report.title }}</a></h3><p>{{ report.summary }}</p></article>
+  {{ tile(report.stem, report.label ~ '宏观月报', report.title, report.summary) }}
 {% endfor %}
 </div>
 {% endblock %}

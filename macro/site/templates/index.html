@@ -17,6 +17,12 @@
     {% if current_view.headline and current_view.body %}
     {% set first, stop, rest = current_view.body.partition('。' if loc == 'zh' else '. ') %}
     <p class="overview-synthesis">{{ first }}{{ stop }}</p>
+    {% if embedded and loc == 'zh' %}
+    <div class="overview-implications">
+      <p><strong>预期差与市场含义</strong> 若市场把出厂价格回升解读为内需全面复苏，可能高估下游盈利。消费品提价跟不上原料涨幅时，上游企业的定价优势反而会挤压下游利润率。</p>
+      <p><strong>何时调整判断</strong> 核心通胀、居民信贷和住房销售若同步改善，将增强拐点判断。确认拐点还需 2026 年四季度和 2027 年一季度 GDP 平减指数同比均不为负，且届时六项内需检验至少三项通过。</p>
+    </div>
+    {% endif %}
     {% if rest or current_view.policy %}
     <details class="overview-reasoning">
       <summary>{{ '判断依据与政策背景' if loc == 'zh' else 'Evidence and policy context' }}</summary>
@@ -64,13 +70,14 @@
   <section>
     <h2>{{ t('home.next_title') }}</h2>
     {% for r in next_releases[:3] %}
-    <div class="rel">
+    <div class="rel"{% if embedded %} data-release-at="{{ r.release }}"{% endif %}>
       <div><strong>{{ r.label }}</strong></div>
       <div class="small muted">{{ r.release|when }}</div>
       {% if r.tests %}<ul class="small">{% for x in r.tests %}<li><a href="evidence.html#{{ x.hypothesis }}">{{ x.description }}</a> <span class="muted">· {{ t('home.now') }} {{ mx.effect(x.result) }}</span></li>{% endfor %}</ul>
       {% else %}<p class="small muted">{{ t('home.context_only') }}</p>{% endif %}
     </div>
-    {% else %}<div class="empty">{{ t('home.no_releases') }}</div>{% endfor %}
+    {% endfor %}
+    <div class="empty" data-no-releases{% if next_releases %} hidden{% endif %}>{{ t('home.no_releases') }}{% if embedded %} <a href="/today/#calendar">查看宏观日历 →</a>{% endif %}</div>
 
   </section>
 </div>
@@ -110,7 +117,7 @@
       <h3>{{ t('home.evidence_against') }}</h3>
       {% if embedded %}<p class="claim">{{ indicator('cn_core_cpi_yoy','核心 CPI 同比','%') }}。剔除食品和能源后，消费端提价能力仍然有限。</p>
       <p class="claim">{{ indicator('cn_pmi_new_orders','制造业新订单指数','') }}，{{ indicator('cn_pmi_output_price','出厂价格指数','') }}。两项指数均以 50 为扩张与收缩的分界。</p>
-      <p class="claim">{{ indicator('cn_loans_hh_mlt_ytd','住户中长期贷款年内累计新增',' 亿元',2) }}，{{ indicator('cn_property_sales_area_ytd_yoy','商品房销售面积累计同比','%') }}。居民加杠杆与住房需求仍是内需修复的关键。</p>{% else %}{% for it in top_against %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}{% endif %}
+      <p class="claim">{{ indicator('cn_loans_hh_mlt_ytd','住户中长期贷款余额较上年末变动',' 亿元',2) }}，{{ indicator('cn_property_sales_area_ytd_yoy','商品房销售面积累计同比','%') }}。居民加杠杆与住房需求仍是内需修复的关键。</p>{% else %}{% for it in top_against %}{{ mx.claim(it.claim, anchor=false, lens=it.lens_label, link=true) }}{% else %}<div class="empty">{{ t('home.no_claims') }}</div>{% endfor %}{% endif %}
     </div>
   </div>
 </section>
@@ -123,7 +130,9 @@
       <header class="news-heading"><h2>主要经济指标</h2><a class="mr-btn mr-btn--tertiary" href="/today/#calendar">宏观日历 ›</a></header>
       <div class="release-ledger">{% include "_matrix.html" %}</div>
     </div>
-    <details class="news-fold"><summary>{{ t('nav.news') }}</summary>{% include "news-feed.html" %}</details>
+    {% if macro_news.enabled and macro_news.home_events %}
+    {% include "news-feed.html" %}
+    {% endif %}
   </div>
 </section>
 {% if policy.events %}

@@ -334,7 +334,7 @@ window.addEventListener("hashchange", () => {
 });
 function shell() {
   document.documentElement.lang = language;
-  document.title = siteLocale ? "投资观点 · At the Margin" : t("Living Investment Thesis");
+  document.title = siteLocale ? "投资逻辑 · At the Margin" : t("Living Investment Thesis");
   document.querySelector(".skip-link").textContent = t("Skip to content");
   document.querySelector(".site-header").innerHTML =
     `<button class="brand" data-action="home" aria-label="${tr("My Theses")}"><span class="brand-mark" aria-hidden="true">LT</span><span class="brand-copy"><span class="brand-title">Living Thesis</span><span class="brand-sub">${tr("INVESTMENT RESEARCH, IN MOTION")}</span></span></button><nav aria-label="${tr("Main navigation")}">${button("Add Thesis", "create", "nav-create", !!busy || cloud.loading)}${cloud.available ? button(cloud.user ? "Sign out" : "Sign in", cloud.user ? "signout" : "signin", "quiet account-button", cloud.authBusy) : ""}${siteLocale ? "" : `<div class="language-control" role="group" aria-label="${tr("Interface language")}"><button type="button" data-action="language" data-language="zh" aria-pressed="${language === "zh"}">中文</button><button type="button" data-action="language" data-language="en" aria-pressed="${language === "en"}">EN</button></div>`}</nav>`;

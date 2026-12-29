@@ -1369,13 +1369,29 @@
           }
         });
       }
-      if (pairs.length && "IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) setActiveLink(entry.target);
-          });
-        }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
-        pairs.forEach(function (pr) { io.observe(pr.sec); });
+      if (pairs.length) {
+        var currentSection, pending = false;
+        function trackChapter() {
+          pending = false;
+          var line = tocRoot.getBoundingClientRect().bottom + 24;
+          var visible = pairs[0].sec;
+          for (var pair of pairs) {
+            if (pair.sec.getBoundingClientRect().top > line) break;
+            visible = pair.sec;
+          }
+          if (visible !== currentSection) {
+            currentSection = visible;
+            setActiveLink(visible);
+          }
+        }
+        function queueChapter() {
+          if (!pending) requestAnimationFrame(trackChapter);
+          pending = true;
+        }
+        window.addEventListener("scroll", queueChapter, { passive: true });
+        window.addEventListener("resize", queueChapter);
+        window.addEventListener("load", queueChapter);
+        queueChapter();
       }
       pairs.forEach(function (pr) {
         pr.link.addEventListener("click", function () { setActiveLink(pr.sec); });

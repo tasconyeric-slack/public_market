@@ -64,9 +64,9 @@ def footer(*, workspace=False):
     actions = '<div id="thesis-footer-actions"></div>' if workspace else ""
     return f"""<footer class="pm-footer"><div class="pm-footer-inner">
 <div class="pm-signature"><a class="pm-footer-brand" href="/">{SITE_NAME}</a>
-<div lang="en">{TAGLINE_EN}</div><div>{TAGLINE_ZH}</div></div>
+<div>个人研究记录，仅供交流，不构成投资建议。</div></div>
 <nav aria-label="站点信息"><a href="/research/">研究精选</a><a href="/cc/zh/method.html">研究方法</a></nav>
-{actions}</div></footer>"""
+{actions}<a class="pm-author" href="https://fin.byliyz.com/">关于作者</a></div></footer>"""
 
 
 def embedded(doc, tab, shared_footer):
@@ -124,8 +124,8 @@ def assemble(out, cc, revision):
     write(out, "index.html", f"""<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
 {page_meta("/", "", TAGLINE_EN + " " + TAGLINE_ZH)}
 <script src="/entry.js"></script>
-<noscript><meta http-equiv="refresh" content="0;url=/cc/zh/index.html"></noscript>
-</head><body><a href="/cc/zh/index.html">中国宏观总览</a></body></html>""")
+<noscript><meta http-equiv="refresh" content="0;url=/cc/zh/japanification-research.html"></noscript>
+</head><body><a href="/cc/zh/japanification-research.html">日本化研究 · 深度实证</a></body></html>""")
     pages = ["/", "/research/", "/today/", "/companies/", "/lt/"]
     redirect(out, "macro/index.html", "/cc/zh/index.html")
     redirect(out, "cc/zh/daily.html", "/today/#calendar")
@@ -178,7 +178,7 @@ def assemble(out, cc, revision):
 
     lt = (LT / "index.html").read_text("utf8").replace('<html lang="en">', '<html lang="zh-Hans" data-pm-locale="zh">')
     lt = re.sub(r'  <meta name="description"[^\n]+\n  <title>[^<]+</title>',
-                page_meta("/lt/", "投资观点", "记录投资逻辑，以证伪条件和证据检验观点，并查看历史研究回放。"), lt, count=1)
+                page_meta("/lt/", "投资逻辑", "记录投资逻辑，以证伪条件和证据检验观点，并查看历史研究回放。"), lt, count=1)
     lt = re.sub(r"<footer>.*?</footer>", "<!-- shared-footer -->", lt, count=1, flags=re.S)
     lt = re.sub(r'<header class="site-header">.*?</header>', '<header class="site-header"></header>', lt, flags=re.S)
     lt = lt.replace("This application needs JavaScript to run the thesis workspace. ", "")

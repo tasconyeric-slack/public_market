@@ -12,7 +12,14 @@
 {%- endmacro %}
 {% macro comparison_rows(rows) %}
   {% for row in rows %}
-  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}">
+  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
+    <p class="wording-merged">
+      {%- for text, kind in row.merged -%}
+        {%- if kind == 'del' -%}<del>{{ text }}</del>
+        {%- elif kind == 'ins' -%}<ins>{{ text }}</ins>
+        {%- else -%}{{ text }}{%- endif -%}
+      {%- endfor -%}
+    </p>
     <div class="wording-cell">
       <span class="wording-side-label">前次</span>
       <p>{{ wording(row.before, 'del', '前次无此句') }}</p>
@@ -30,20 +37,27 @@
 <section class="wording-comparison" id="{{ pair.comparison_id }}" aria-labelledby="{{ pair.comparison_id }}-title">
   <div class="wording-intro">
     <h2 id="{{ pair.comparison_id }}-title">{{ pair.title }}</h2>
-    <p class="wording-legend"><del>删去</del> <ins>新增</ins></p>
+  </div>
+  {% if pair.comparison_id == "pboc-mpc-2026q2-to-q3" %}
+  <ul class="wording-summary" aria-label="三处措辞变化">
+    <li>在部署下一阶段政策时，“加大逆周期和跨周期调节力度”改为“加大逆周期调节力度”。</li>
+    <li>在“保持流动性充裕”之前，新增“综合运用并适时调整货币政策工具”。</li>
+    <li>汇率部分新增防范市场“羊群效应”和非理性预期自我强化的表述。</li>
+  </ul>
+  {% endif %}
+  <div class="wording-controls">
+    <div class="wording-modes" role="radiogroup" aria-label="对照方式">
+      <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="merged" checked><span>合并阅读</span></label>
+      <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="split"><span>分栏对照</span></label>
+    </div>
+    <label class="wording-filter"><input type="checkbox" checked>只看政策变化</label>
+    <p class="wording-legend"><del>删去措辞</del> <ins>新增措辞</ins></p>
   </div>
   <div class="wording-documents">
     <a href="{{ pair.before.canonical_url }}"><span>前次发布</span><strong>{{ pair.before.published_at|date }}</strong><small>阅读原文 ↗</small></a>
     <a href="{{ pair.after.canonical_url }}"><span>本次发布</span><strong>{{ pair.after.published_at|date }}</strong><small>阅读原文 ↗</small></a>
   </div>
-  {{ comparison_rows(pair.wording|selectattr('changed')|rejectattr('procedural')) }}
-  {% set others = (pair.wording|rejectattr('changed')|list) + (pair.wording|selectattr('changed')|selectattr('procedural')|list) %}
-  {% if others %}
-  <details class="wording-more">
-    <summary>查看沿用措辞与会议安排</summary>
-    {{ comparison_rows(others) }}
-  </details>
-  {% endif %}
+  {{ comparison_rows(pair.wording) }}
 </section>
 {% else %}
 <p>暂无可对照的声明。</p>

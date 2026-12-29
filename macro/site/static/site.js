@@ -2,6 +2,26 @@
 // points at the equivalent page in the other language.
 (function () {
   var KEY = "ccmacro.locale";
+  // Recheck static builds when opened, restored, or left open across a release.
+  const releases = Array.from(document.querySelectorAll('[data-release-at]'));
+  if (releases.length) {
+    let timer;
+    function refreshReleases() {
+      clearTimeout(timer);
+      const now = Date.now();
+      let next = Infinity;
+      for (const row of releases) {
+        const at = Date.parse(row.dataset.releaseAt);
+        row.hidden = at <= now;
+        if (at > now) next = Math.min(next, at);
+      }
+      document.querySelector('[data-no-releases]').hidden = releases.some(row => !row.hidden);
+      if (Number.isFinite(next)) timer = setTimeout(refreshReleases, Math.min(next - now, 86400000));
+    }
+    refreshReleases();
+    window.addEventListener('pageshow', refreshReleases);
+    document.addEventListener('visibilitychange', refreshReleases);
+  }
   var menu = document.querySelector('.menu-toggle');
   var navigation = document.getElementById('primary-nav');
   if (menu && navigation) {

@@ -46,9 +46,26 @@
 }
 .wording-heading h1 { margin-bottom: 1.5rem; }
 .wording-comparison { margin-bottom: 3rem; }
+.wording-summary { margin: 0 0 1.25rem; padding-inline-start: 1.4em; line-height: 1.8; color: var(--ink-2); }
+.wording-summary li::marker { color: var(--accent); }
 .wording-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
-.wording-intro h2 { margin: 0 0 .85rem; }
-.wording-legend { display: flex; gap: .5rem; margin: 0 0 .85rem; font-size: .875rem; }
+.wording-intro h2 { margin: 0 0 .85rem; border: 0; padding: 0; }
+.wording-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; margin: 1.25rem 0 .85rem; font-size: .875rem; }
+.wording-modes { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+.wording-modes label { position: relative; }
+.wording-modes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wording-modes span { display: block; padding: .35rem .9rem; border-radius: 5px; color: var(--ink-3); }
+.wording-modes label:hover span { color: var(--accent); }
+.wording-modes input:checked + span { background: var(--accent); color: var(--surface); font-weight: 600; }
+.wording-modes input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wording-filter { display: flex; align-items: center; gap: .45rem; cursor: pointer; color: var(--ink-2); }
+.wording-filter input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent); cursor: pointer; }
+.wording-comparison:has(.wording-filter input:checked) :is(.wording-unchanged,.wording-procedural) { display: none; }
+.wording-merged { display: none; margin: 0; padding: 1rem 1.25rem; line-height: 1.95; overflow-wrap: anywhere; }
+.wording-comparison:has([value="merged"]:checked) .wording-row { display: block; margin: 0; border-top: none; }
+.wording-comparison:has([value="merged"]:checked) .wording-merged { display: block; }
+.wording-comparison:has([value="merged"]:checked) .wording-cell { display: none; }
+.wording-controls .wording-legend { display: flex; gap: .5rem; margin: 0 0 0 auto; font-size: .85rem; }
 .wording-comparison del {
   background: #fbe6e1;
   color: #7d2b23;
@@ -88,10 +105,17 @@
 .wording-cell p { font-size: 1rem; line-height: 1.85; margin: 0; overflow-wrap: anywhere; }
 .wording-empty { color: #46576a; font-size: .875rem; }
 .wording-side-label { display: none; }
-.wording-more summary { cursor: pointer; color: var(--accent); padding-block: .85rem; }
-.wording-more .wording-row:first-of-type { border-top-width: 1px; }
+@media (max-width: 600px) {
+  .wording-heading h1 { margin-bottom: .85rem; }
+  main .wording-intro h2 { font: 600 clamp(15px,4.6vw,19px)/1.5 var(--font-body); }
+  .wording-summary { font-size: .88rem; line-height: 1.65; margin-bottom: 1rem; }
+  .wording-controls { gap: .6rem .85rem; font-size: .82rem; margin-top: 1rem; }
+  .wording-modes span { padding: .4rem .65rem; }
+  .wording-controls .wording-legend { margin: 0; font-size: .78rem; }
+  .wording-merged { padding: .8rem; font-size: .95rem; }
+}
 @media (max-width: 690px) {
-  .wording-documents a { padding: .65rem; display: grid; }
+  .wording-documents a { padding: .65rem; display: grid; gap: .2rem; font-size: .9rem; }
   .wording-documents small { margin-left: 0; }
   .wording-row { grid-template-columns: 1fr; }
   .wording-cell { padding: .65rem .8rem; }

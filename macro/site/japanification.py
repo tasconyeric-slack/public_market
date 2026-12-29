@@ -1031,6 +1031,19 @@ def _svg_scatter(view: dict[str, Any], chart_id: str, loc: str, *, width: int, h
 # MODEL BUILDER & LOCALIZED CONTEXT FOR site/build.py
 # ---------------------------------------------------------------------------
 
+READER_TITLES = {
+    "实际与名义 GDP 分化：中日平减指数 Event Time 对照": "中日 GDP 平减指数周期对照",
+    "中日住宅价格周期（Event Time 同图）与土地财政": "中日住宅价格周期与土地财政",
+    "部门信用与杠杆分化：中日 Event Time 同图对照": "中日各部门信用与杠杆率的周期对照",
+    "居民消费倾向（中日 Event Time）与住户防御性缩表": "中日居民消费倾向与住户防御性缩表",
+    "青年就业冰河期：中日 Event Time、口径分段与国考竞争": "青年就业冰河期：中日周期对照、统计口径与国考竞争",
+    "BIS 中日住宅价格 Event Time 与土地财政": "BIS 中日住宅价格周期与土地财政",
+    "C01 · 中日平减指数 Event Time": "C01 · 中日 GDP 平减指数周期对照",
+    "Event Time 占 GDP 比重 (%)": "信用占 GDP 比重（按周期对齐）",
+    "Event Time 中日对比（1993 vs 2022）": "中日周期对照（1993 年与 2022 年）",
+}
+
+
 def _reader_labels(value: Any) -> Any:
     """Localize presentation labels while preserving series keys and observations."""
     if isinstance(value, list):
@@ -1039,7 +1052,12 @@ def _reader_labels(value: Any) -> Any:
         return value
     out = {key: _reader_labels(item) for key, item in value.items() if key != "en"}
     if isinstance(out.get("zh"), str):
-        text = out["zh"].replace("Event Time（中日同图对齐）", "按周期阶段对齐")
+        text = READER_TITLES.get(out["zh"], out["zh"])
+        text = text.replace("Event Time（中日同图对齐）", "按周期阶段对齐")
+        text = text.replace("Event Time ", "按周期对齐的")
+        text = re.sub(r"住户贷款增量（(\d{4}) 1[-–](\d{1,2})M）", r"住户贷款总增量（\1 年 1–\2 月）", text)
+        text = text.replace("2026 贷款 −1.46 万亿，率先缩表", "2026 年 1–10 月住户贷款净减少 1.46 万亿元")
+        text = text.replace("记分卡", "计分卡")
         text = text.replace(" vs ", "与").replace(" Alpha", "超额收益").replace("Event Time", "周期阶段").replace("Track 02", "中日宏观研究")
         text = re.sub(r"(\d{4})\s+1[-–](\d{1,2})M", r"\1 年前 \2 个月", text)
         out["zh"] = re.sub(r"(\d{4})_(\d{1,2})M", r"\1 年前 \2 个月", text)
