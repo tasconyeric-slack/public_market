@@ -124,8 +124,8 @@ def assemble(out, cc, revision):
     write(out, "index.html", f"""<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
 {page_meta("/", "", TAGLINE_EN + " " + TAGLINE_ZH)}
 <script src="/entry.js"></script>
-<noscript><meta http-equiv="refresh" content="0;url=/cc/zh/japanification-research.html"></noscript>
-</head><body><a href="/cc/zh/japanification-research.html">日本化研究 · 深度实证</a></body></html>""")
+<noscript><meta http-equiv="refresh" content="0;url=/cc/zh/japanification.html"></noscript>
+</head><body><a href="/cc/zh/japanification.html">日本化研究 · 总览</a></body></html>""")
     pages = ["/", "/research/", "/today/", "/companies/", "/lt/"]
     redirect(out, "macro/index.html", "/cc/zh/index.html")
     redirect(out, "cc/zh/daily.html", "/today/#calendar")
@@ -183,7 +183,7 @@ def assemble(out, cc, revision):
     lt = re.sub(r'<header class="site-header">.*?</header>', '<header class="site-header"></header>', lt, flags=re.S)
     lt = lt.replace("This application needs JavaScript to run the thesis workspace. ", "")
     lt = lt.replace(">Skip to content<", ">跳至内容<")
-    write(out, "lt/index.html", embedded(lt, "theses", footer(workspace=True)))
+    write(out, "lt/index.html", embedded(lt, "theses", footer()))
     shutil.copytree(LT / "assets", out / "assets", dirs_exist_ok=True)
 
     write(out, "robots.txt", f"User-agent: *\nSitemap: {ORIGIN}/sitemap.xml\n")

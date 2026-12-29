@@ -114,3 +114,6 @@ html[data-pm-locale] #value-heading{text-wrap:balance;max-inline-size:16em;line-
 #pm-contact [role=status]:not(:empty){margin-top:10px}
 @media(max-width:780px){.pm-inner:not(.pm-sub){gap:4px}.pm-links{gap:8px}}
 @media(max-width:355px){#pm-header .pm-tools button{padding:5px}.pm-inner{padding-inline:10px}}
+body.page-research{display:flex;flex-direction:column;min-height:100vh}
+.page-research .pm-footer{margin-top:auto}
+#feed select{font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid var(--ocm-border-subtle);border-radius:5px;padding:4px}

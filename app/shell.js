@@ -167,7 +167,10 @@ window.pmHeader = tab => {
   row.className = 'pm-line'
   row.append(chapters)
   el.append(row)
-  const measure = () => document.documentElement.style.setProperty('--pm-header-height', el.offsetHeight+'px')
+  const measure = () => {
+   document.documentElement.style.setProperty('--pm-header-height', row.offsetHeight+'px')
+   el.style.top = (row.offsetHeight - el.offsetHeight)+'px'
+  }
   measure()
   new ResizeObserver(measure).observe(el)
  }

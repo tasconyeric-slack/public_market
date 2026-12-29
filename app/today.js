@@ -21,7 +21,7 @@
       <p class="td-market-note">来源为 FRED。各卡片标注月均值所属月份，红色表示较上月上升，绿色表示下降。</p>
       <div class="tdRibbon">${market.map(quote).join('')}</div>
       <div class="tdCols"><div>
-       <div id="feed" class="tdHeading"><h2>宏观要闻</h2><small>按近期重要度排序</small><a href="/cc/zh/news.html">更多要闻 →</a></div>
+       <div id="feed" class="tdHeading"><h2>宏观要闻</h2><select aria-label="要闻排序"><option value="rank">按重要度</option><option value="time">按时间</option></select><a href="/cc/zh/news.html">更多要闻 →</a></div>
        <div class="tdFilters"></div><div class="tdFeed"></div>
       </div><aside>
        <div id="company" hidden><div class="tdHeading"><h2>公司跟踪</h2></div>
@@ -60,9 +60,11 @@
       const filters=['全部',...['宏观','市场','行业','公司'].filter(k=>news.some(x=>x[1]===k)),'已收藏']
       if(!filters.includes(filter))filter='全部'
       const ids=news.flatMap((x,i)=>(filter==='全部'||x[1]===filter||(filter==='已收藏'&&window.pmSaved(x[5])))?[i]:[])
+      if(root.querySelector('#feed select').value==='time') ids.sort((a,b)=>news[b][0].localeCompare(news[a][0]))
       q('.tdFilters').innerHTML=filters.map(k=>`<button data-filter="${k}" aria-pressed="${k===filter}">${k}</button>`).join('')
       q('.tdFeed').innerHTML=ids.slice(0,limit).map(i=>row(i)).join('')+(ids.length>limit?`<button data-more>查看更多（余 ${ids.length-limit} 条）</button>`:!ids.length?'<p>此分类暂无动态。点击新闻旁的星标即可收藏。</p>':'')
     }
+    root.querySelector('#feed select').onchange=()=>{limit=initialLimit;renderFeed()}
     renderFeed();renderCompanies()
     fetch('/api/market/news').then(r=>r.ok?r.json():null).then(update=>{
       if(!update?.news?.length || update.date<=date || !box.isConnected || box.querySelector('details[open]'))return

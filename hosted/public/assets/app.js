@@ -346,7 +346,8 @@ function shell() {
   }
   const clear = button(cloud.user ? "Clear local drafts" : "Clear this session", "clear", "quiet");
   const footerActions = document.querySelector("#thesis-footer-actions");
-  if (footerActions) footerActions.innerHTML = clear;
+  if (siteLocale) document.querySelector(".site-header nav").insertAdjacentHTML("beforeend", clear);
+  else if (footerActions) footerActions.innerHTML = clear;
   else document.querySelector("footer").innerHTML =
     `<span>Living Investment Thesis <span class="footer-version">v0.7.1 · Product Baseline${buildRevision ? ` · ${e(buildRevision.slice(0, 7))}` : ""}</span></span><span>${tr("Your thesis. Your judgment.")} · <a class="footer-byline" href="https://www.byliyz.com/" target="_blank" rel="noopener noreferrer">${tr("A project by liyz")} ↗</a></span>${clear}`;
 }

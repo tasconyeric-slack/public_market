@@ -42,7 +42,9 @@ try {
   await p.setViewportSize({width:1440,height:950})
  }
  await go('/')
- assert.equal(new URL(p.url()).pathname,cc+'japanification-research.html')
+ assert.equal(new URL(p.url()).pathname,cc+'japanification.html')
+ assert.equal(await p.locator('.pm-sub [aria-current]').innerText(),'总览')
+ await go(cc+'japanification-research.html')
  assert.equal(await p.locator('.pm-sub [aria-current]').innerText(),'深度实证')
  const rail=p.locator('#pm-header .jp-toc')
  assert.equal(await rail.locator('a').count(),6)
@@ -53,7 +55,7 @@ try {
    await p.waitForFunction(id=>{
     const toc=document.querySelector('#pm-header .jp-toc').getBoundingClientRect()
     const gap=document.getElementById(id).getBoundingClientRect().top-toc.bottom
-    return toc.top>0&&gap>=0&&gap<30&&document.querySelector('.jp-toc [aria-current]').hash==='#'+id
+    return toc.top>=-1&&gap>=0&&gap<30&&document.querySelector('.jp-toc [aria-current]').hash==='#'+id
    },id)
   }
  }

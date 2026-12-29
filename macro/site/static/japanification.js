@@ -1143,6 +1143,7 @@
     if (legend) {
       legend.innerHTML = (view.series || []).map(function (s) {
         var cls = STYLE_MAP[s.style] || "jp-s-cn1";
+        if (["bar_line", "grouped_bar", "hbar"].includes(view.chart_type) && (s.kind || "bar") === "bar") cls += " jp-bar-key";
         var on = !hid[s.id];
         return '<button type="button" class="jp-legend-pill ' + cls + '" data-series-toggle="' + esc(s.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(pick(s.name)) + "</button>";
       }).join("");

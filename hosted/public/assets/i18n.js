@@ -4,7 +4,7 @@ export const zh = {
   "Record why you believe in a company, which facts support your view, and what could overturn it.": "记录你为什么看好一家企业、哪些事实支撑判断、什么变化可能推翻它。",
   "When you supply new evidence, AI identifies affected assumptions and suggests whether to revise your thesis. The final decision is yours.": "你提供新证据后，AI 帮你识别哪些假设受到影响，并提出是否修订投资逻辑的建议。最终决定由你做出。",
   "Your judgment": "你的判断",
-  "Your investment view and the conditions behind it": "投资观点及其支撑条件",
+  "Your investment view and the conditions behind it": "投资逻辑及其支撑条件",
   "New evidence": "新增证据",
   "Which conditions changed, and where evidence is missing": "哪些条件发生变化，哪里仍缺少证据",
   "Maintain, revise or keep watching": "维持、修改或继续观察",
@@ -15,7 +15,7 @@ export const zh = {
   "Read the baseline and its falsifiers.": "查看示例观点及其证伪条件。",
   "NVIDIA · PRODUCT BASELINE": "英伟达 · 投资逻辑工作流示例",
   "Owner baseline · read-only": "公开研究示例 · 只读",
-  "{count} of {total} falsifiers have monitoring gaps": "{total} 条证伪条件中有 {count} 条存在监控盲区",
+  "{count} of {total} falsifiers have monitoring gaps": "共 {total} 条证伪条件，其中 {count} 条需补充核查",
   "Read it, then adopt it as your own NVDA workspace.": "先阅读，再采纳为你自己的 NVDA 工作区。",
   "Monitorability Map": "证伪条件的可观测范围",
   "This map links each falsifier to a Watch Item and a source family. Every current input is manual; no source is automatically monitored.": "逐项对应证伪条件、关注事项与来源类型。当前证据均需手动提供，没有任何来源正在被自动监控。",
@@ -131,7 +131,7 @@ export const zh = {
   "Your thesis. Your judgment.": "你的投资逻辑，由你判断。",
   "Clear this session": "清除本次会话",
   "Keep your investment view explicit. See what matters and what changed.":
-    "让投资观点清晰可追踪，关注关键证据与最新变化。",
+    "让投资逻辑清晰可追踪，关注关键证据与最新变化。",
   "Saved in this browser tab session. Closing the session ends this workspace.":
     "仅保存在当前浏览器标签页会话中，关闭会话后不再保留。",
   "Standing v{version}": "当前投资逻辑 v{version}",
@@ -154,7 +154,7 @@ export const zh = {
   "Review this AI structure proposal, then explicitly confirm Standing v1.":
     "审核 AI 提出的结构建议，确认后建立当前投资逻辑 v1。",
   "One ticker and your own investment view. No outside research is added.":
-    "输入证券代码与自己的投资观点，不添加外部研究结论。",
+    "输入证券代码与自己的投资逻辑，不添加外部研究结论。",
   "← My Theses": "← 我的投资逻辑",
   "Your original thesis": "你的原始观点",
   "Normalized thesis": "规范化观点",
@@ -166,7 +166,7 @@ export const zh = {
   "← Back to my idea": "← 返回原始观点",
   "Confirm Standing Thesis →": "确认投资逻辑 →",
   Ticker: "证券代码",
-  "Your investment thesis": "你的投资观点",
+  "Your investment thesis": "你的投资逻辑",
   "I believe this company will outperform because…":
     "我认为这家公司将表现出色，因为……",
   "Write the idea in your own words. You review the AI structure before confirming it.":
@@ -364,7 +364,7 @@ export const zh = {
   "none": "无",
   "HISTORICAL T0 SCENARIO · NOT THE OWNER'S THESIS": "历史 T0 情景 · 不是研究作者的论点",
   "A filing that does answer a Watch Item": "一份确实回答了 跟踪事项 的文件",
-  "Separately labelled scenario. Its Standing reuses the approved Watch Item wording at an earlier date; it is not Owner-approved and never touches the live thesis.": "此情景沿用历史跟踪条件，不影响当前投资观点。",
+  "Separately labelled scenario. Its Standing reuses the approved Watch Item wording at an earlier date; it is not Owner-approved and never touches the live thesis.": "此情景沿用历史跟踪条件，不影响当前投资逻辑。",
   "Scenario Standing": "情景 当前观点",
   "not Owner-approved": "仅供情景分析",
   "T0": "T0",
