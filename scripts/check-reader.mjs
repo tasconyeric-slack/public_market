@@ -123,33 +123,105 @@ try {
  await p.locator('[data-explorer-target="c05-profit-wages"]').click()
  assert.ok(await p.locator('[data-explorer-pane="c05-profit-wages"] svg').first().isVisible())
  await go(cc+'policy.html')
- for(const tag of ['del','ins'])assert.ok(await p.locator('.wording-row '+tag+':visible').count())
- for(const change of await p.locator('.wording-row :is(del,ins)').allTextContents()){
-  assert.doesNotMatch(change,/^[，,；;。\s]+$/)
+ const policyIds=await p.locator('.wording-comparison[data-comparison-id]').evaluateAll(els=>els.map(el=>el.dataset.comparisonId))
+ assert.deepEqual(policyIds,['pboc-mpc-2026q3-to-q4','pboc-mpc-2026q2-to-q3','politburo-2025-07-to-2026-07','cewc-2025-to-2026'])
+ assert.equal(await p.locator('.wording-comparison:visible').count(),1)
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q3-to-q4')
+ assert.deepEqual(await p.locator('[data-series-tab]').allTextContents(),['央行货币政策例会','中央政治局会议','中央经济工作会议'])
+ // Verify all element IDs on the policy page are unique.
+ assert.equal(await p.evaluate(()=>{
+  const ids=[...document.querySelectorAll('[id]')].map(el=>el.id)
+  return ids.length===new Set(ids).size
+ }),true,'duplicate ids on policy.html')
+ // Verify every comparison's sources, punctuation hygiene, and merged/before/after text invariants.
+ for(const cid of policyIds){
+  const sec=p.locator('section#'+cid)
+  const hrefs=await sec.locator('.wording-documents a').evaluateAll(as=>as.map(a=>a.href))
+  assert.equal(hrefs.length,2,cid+' sources')
+  for(const href of hrefs)assert.match(href,/^https:\/\/www\.(pbc\.gov|gov)\.cn\//,cid+' official source '+href)
+  for(const change of await sec.locator(':is(.wording-sent,.wording-row) :is(del,ins)').allTextContents()){
+   assert.doesNotMatch(change,/^[，,；;。\s]+$/,cid+' punctuation-only diff')
+  }
+  assert.ok(await sec.evaluate(el=>{
+   const sents=[...el.querySelectorAll('.wording-sent')]
+   const rows=[...el.querySelectorAll('.wording-row')]
+   if(!sents.length||sents.length!==rows.length)return false
+   const normPunct=s=>s.replace(/[，,；;。！？、：:\s“”‘’《》（）()]+/g,'')
+   return rows.every((row,idx)=>{
+    const cells=row.querySelectorAll('.wording-cell p')
+    const beforeTxt=cells[0].querySelector('.wording-empty')?'':cells[0].textContent
+    const afterTxt=cells[1].querySelector('.wording-empty')?'':cells[1].textContent
+    const noDel=sents[idx].cloneNode(true)
+    noDel.querySelectorAll('del').forEach(node=>node.remove())
+    const noIns=sents[idx].cloneNode(true)
+    noIns.querySelectorAll('ins').forEach(node=>node.remove())
+    return noDel.textContent===afterTxt&&normPunct(noIns.textContent)===normPunct(beforeTxt)
+   })
+  }),cid+' merged text invariant')
  }
- const policy=p.locator('.wording-comparison').first()
- const merged=policy.locator('.wording-merged:visible'), split=policy.locator('.wording-cell:visible')
- const differences=await merged.count()
- assert.ok(differences>0)
- assert.equal(await split.count(),0)
- assert.equal(await policy.locator('.wording-unchanged:visible').count(),0)
- await policy.getByRole('radio',{name:'分栏对照'}).check()
- assert.equal(await split.count(),2*differences)
- assert.equal(await merged.count(),0)
- await policy.getByRole('checkbox',{name:'只看政策变化'}).uncheck()
- assert.ok(await policy.locator('.wording-unchanged:visible').count())
- const full=await split.count()
- await policy.getByRole('radio',{name:'合并阅读'}).check()
- assert.equal(await merged.count(),full/2)
- // With deletions removed, each inline paragraph must reproduce the current sentence.
- assert.ok(await policy.locator('.wording-row').evaluateAll(rows=>rows.every(row=>{
-   const text=row.querySelector('.wording-merged').cloneNode(true)
-   text.querySelectorAll('del').forEach(node=>node.remove())
-   const current=row.querySelector('.wording-cell:last-child p')
-   return text.textContent===(current.querySelector('.wording-empty')?'':current.textContent)
- })))
- await policy.getByRole('checkbox',{name:'只看政策变化'}).check()
- assert.equal(await merged.count(),differences)
+ // Verify switching, mode/filter persistence, and layout across 390, 821, 905, 1440px.
+ const selectComparison=async cid=>{
+  if(cid.startsWith('pboc-mpc')){
+   await p.locator('[data-series-tab="pboc-mpc"]').click()
+   await p.locator('[data-comparison-trigger="'+cid+'"]').click()
+  }else if(cid.startsWith('politburo')){
+   await p.locator('[data-series-tab="politburo"]').click()
+  }else{
+   await p.locator('[data-series-tab="cewc"]').click()
+  }
+  assert.equal(await p.locator('.wording-comparison:visible').count(),1)
+  assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),cid)
+ }
+ for(const width of [390,821,905,1440]){
+  await p.setViewportSize({width,height:900})
+  for(const cid of policyIds){
+   await selectComparison(cid)
+   const sec=p.locator('section#'+cid)
+   const merged=sec.locator('.wording-sent:visible'), split=sec.locator('.wording-cell:visible')
+   const overflow=await p.evaluate(()=>document.documentElement.scrollWidth)
+   assert.ok(overflow<=width+1,'policy overflow at '+width+'px on '+cid+': '+overflow)
+   if(width===1440){
+    const diffs=await merged.count()
+    assert.ok(diffs>0,cid+' diffs')
+    assert.ok(await sec.locator('.wording-para:visible').count()>0,cid+' merged paragraphs')
+    assert.equal(await split.count(),0)
+    assert.equal(await sec.locator('.wording-unchanged:visible').count(),0)
+    await sec.getByRole('radio',{name:'分栏对照'}).check()
+    assert.equal(await split.count(),2*diffs)
+    assert.equal(await merged.count(),0)
+    // Equal-width split columns on desktop.
+    const widths=await sec.locator('.wording-row:visible').first().locator('.wording-cell').evaluateAll(cs=>cs.map(c=>Math.round(c.getBoundingClientRect().width)))
+    assert.ok(Math.abs(widths[0]-widths[1])<=2,cid+' equal split widths '+widths)
+    await sec.getByRole('checkbox',{name:'只看政策变化'}).uncheck()
+    const full=await split.count()
+    assert.ok(full>=2*diffs)
+    await sec.getByRole('radio',{name:'合并阅读'}).check()
+    assert.equal(await merged.count(),full/2)
+    await sec.getByRole('checkbox',{name:'只看政策变化'}).check()
+    assert.equal(await merged.count(),diffs)
+   }
+  }
+ }
+ // Verify reading mode & filter state persist across group switches.
+ await p.setViewportSize({width:1440,height:950})
+ await selectComparison('pboc-mpc-2026q3-to-q4')
+ await p.locator('section#pboc-mpc-2026q3-to-q4').getByRole('radio',{name:'分栏对照'}).check()
+ await p.locator('section#pboc-mpc-2026q3-to-q4').getByRole('checkbox',{name:'只看政策变化'}).uncheck()
+ await selectComparison('politburo-2025-07-to-2026-07')
+ assert.ok(await p.locator('section#politburo-2025-07-to-2026-07 .wording-modes input[value="split"]').isChecked())
+ assert.ok(!(await p.locator('section#politburo-2025-07-to-2026-07 .wording-filter input').isChecked()))
+ // Verify browser back/forward history navigation.
+ await p.goBack()
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q3-to-q4')
+ await p.goForward()
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'politburo-2025-07-to-2026-07')
+ // Verify direct share links, legacy anchor, query param, and invalid parameter fallback.
+ await go(cc+'policy.html#pboc-mpc-2026q2-to-q3')
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q2-to-q3')
+ await go(cc+'policy.html?compare=cewc-2025-to-2026')
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'cewc-2025-to-2026')
+ await go(cc+'policy.html#invalid-comparison-id')
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q3-to-q4')
  await go('/today/')
  assert.ok(await p.locator('.tdFeed .tdStory').count()>=10)
  assert.equal(await p.evaluate(()=>window.pmTodayData.news.filter(x=>x[3]==='热').length),0)

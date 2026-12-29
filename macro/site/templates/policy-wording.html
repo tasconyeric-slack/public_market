@@ -10,56 +10,137 @@
   {%- else -%}<span class="wording-empty">{{ empty_label }}</span>
   {%- endfor -%}
 {%- endmacro %}
-{% macro comparison_rows(rows) %}
-  {% for row in rows %}
-  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
-    <p class="wording-merged">
+{% macro merged_doc(paragraphs) %}
+<div class="wording-merged-view">
+  {% for para in paragraphs %}
+  <p class="wording-para">
+    {%- for row in para -%}
+    <span class="wording-sent{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
       {%- for text, kind in row.merged -%}
         {%- if kind == 'del' -%}<del>{{ text }}</del>
         {%- elif kind == 'ins' -%}<ins>{{ text }}</ins>
         {%- else -%}{{ text }}{%- endif -%}
       {%- endfor -%}
-    </p>
+    </span>
+    {%- endfor -%}
+  </p>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% macro comparison_rows(rows, before_side, after_side, before_empty, after_empty) %}
+<div class="wording-split-view">
+  {% for row in rows %}
+  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
     <div class="wording-cell">
-      <span class="wording-side-label">前次</span>
-      <p>{{ wording(row.before, 'del', '前次无此句') }}</p>
+      <span class="wording-side-label">{{ before_side }}</span>
+      <p>{{ wording(row.before, 'del', before_empty) }}</p>
     </div>
     <div class="wording-cell">
-      <span class="wording-side-label">本次</span>
-      <p>{{ wording(row.after, 'ins', '本次删去此句') }}</p>
+      <span class="wording-side-label">{{ after_side }}</span>
+      <p>{{ wording(row.after, 'ins', after_empty) }}</p>
     </div>
   </div>
   {% endfor %}
+</div>
 {% endmacro %}
 {% block body %}
-<header class="wording-heading"><h1>政策对比</h1></header>
+{% set series_groups = [] %}
 {% for pair in policy_comparisons %}
-<section class="wording-comparison" id="{{ pair.comparison_id }}" aria-labelledby="{{ pair.comparison_id }}-title">
-  <div class="wording-intro">
-    <h2 id="{{ pair.comparison_id }}-title">{{ pair.title }}</h2>
-  </div>
-  {% if pair.comparison_id == "pboc-mpc-2026q2-to-q3" %}
-  <ul class="wording-summary" aria-label="三处措辞变化">
-    <li>在部署下一阶段政策时，“加大逆周期和跨周期调节力度”改为“加大逆周期调节力度”。</li>
-    <li>在“保持流动性充裕”之前，新增“综合运用并适时调整货币政策工具”。</li>
-    <li>汇率部分新增防范市场“羊群效应”和非理性预期自我强化的表述。</li>
-  </ul>
+  {% set existing = series_groups | selectattr('series', 'equalto', pair.series) | list %}
+  {% if not existing %}
+    {% set _ = series_groups.append({
+      'series': pair.series,
+      'label': pair.series_label,
+      'items': policy_comparisons | selectattr('series', 'equalto', pair.series) | list
+    }) %}
   {% endif %}
-  <div class="wording-controls">
-    <div class="wording-modes" role="radiogroup" aria-label="对照方式">
-      <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="merged" checked><span>合并阅读</span></label>
-      <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="split"><span>分栏对照</span></label>
-    </div>
-    <label class="wording-filter"><input type="checkbox" checked>只看政策变化</label>
-    <p class="wording-legend"><del>删去措辞</del> <ins>新增措辞</ins></p>
-  </div>
-  <div class="wording-documents">
-    <a href="{{ pair.before.canonical_url }}"><span>前次发布</span><strong>{{ pair.before.published_at|date }}</strong><small>阅读原文 ↗</small></a>
-    <a href="{{ pair.after.canonical_url }}"><span>本次发布</span><strong>{{ pair.after.published_at|date }}</strong><small>阅读原文 ↗</small></a>
-  </div>
-  {{ comparison_rows(pair.wording) }}
-</section>
-{% else %}
-<p>暂无可对照的声明。</p>
 {% endfor %}
+{% set default_id = policy_comparisons[0].comparison_id if policy_comparisons else '' %}
+<div class="policy-page" data-policy-root data-default-comparison="{{ default_id }}">
+  <header class="wording-heading"><h1>政策对比</h1></header>
+  {% if policy_comparisons %}
+  <div class="policy-switcher" data-policy-switcher hidden>
+    <div class="policy-series-tabs" role="tablist" aria-label="会议类型">
+      {% for grp in series_groups %}
+      <button type="button"
+              role="tab"
+              id="tab-{{ grp.series }}"
+              class="policy-tab"
+              data-series-tab="{{ grp.series }}"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              tabindex="{{ '0' if loop.first else '-1' }}">{{ grp.label }}</button>
+      {% endfor %}
+    </div>
+    <div class="policy-period-bar" aria-label="比较期间">
+      {% for grp in series_groups %}
+      <div class="policy-period-group" data-series-periods="{{ grp.series }}"{% if not loop.first %} hidden{% endif %}>
+        {% if grp['items'] | length > 1 %}
+          {% for item in grp['items'] %}
+          <button type="button"
+                  class="policy-period-btn"
+                  data-comparison-trigger="{{ item.comparison_id }}"
+                  aria-pressed="{{ 'true' if item.comparison_id == default_id else 'false' }}">{{ item.period_label }}</button>
+          {% endfor %}
+        {% else %}
+          <span class="policy-period-static" data-comparison-static="{{ grp['items'][0].comparison_id }}">{{ grp['items'][0].period_label }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <noscript>
+    <nav class="policy-noscript-nav" aria-label="政策对比目录">
+      {% for pair in policy_comparisons %}
+      <a href="#{{ pair.comparison_id }}">{{ pair.series_label }}：{{ pair.period_label }}</a>
+      {% endfor %}
+    </nav>
+  </noscript>
+  {% endif %}
+
+  {% for pair in policy_comparisons %}
+  <section class="wording-comparison"
+           id="{{ pair.comparison_id }}"
+           data-comparison-id="{{ pair.comparison_id }}"
+           data-series="{{ pair.series }}"
+           data-cadence="{{ pair.cadence }}"
+           aria-labelledby="{{ pair.comparison_id }}-title">
+    <div class="wording-intro">
+      <h2 id="{{ pair.comparison_id }}-title">{{ pair.title }}</h2>
+      <button type="button" class="policy-copy-link" data-copy-link="{{ pair.comparison_id }}">复制链接</button>
+    </div>
+    {% if pair.comparison_id == "pboc-mpc-2026q2-to-q3" %}
+    <ul class="wording-summary" aria-label="三处措辞变化">
+      <li>在部署下一阶段政策时，“加大逆周期和跨周期调节力度”改为“加大逆周期调节力度”。</li>
+      <li>在“保持流动性充裕”之前，新增“综合运用并适时调整货币政策工具”。</li>
+      <li>汇率部分新增防范市场“羊群效应”和非理性预期自我强化的表述。</li>
+    </ul>
+    {% endif %}
+    <div class="wording-controls">
+      <div class="wording-modes" role="radiogroup" aria-label="对照方式">
+        <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="merged" checked><span>合并阅读</span></label>
+        <label><input type="radio" name="mode-{{ pair.comparison_id }}" value="split"><span>分栏对照</span></label>
+      </div>
+      <label class="wording-filter"><input type="checkbox" checked>只看政策变化</label>
+      <p class="wording-legend"><del>删去措辞</del> <ins>新增措辞</ins></p>
+    </div>
+    <div class="wording-documents">
+      <a href="{{ pair.before.canonical_url }}" target="_blank" rel="noopener noreferrer"><span>{{ pair.before_label }}</span><strong>{{ pair.before.published_at|date }}</strong><small>阅读原文 ↗</small></a>
+      <a href="{{ pair.after.canonical_url }}" target="_blank" rel="noopener noreferrer"><span>{{ pair.after_label }}</span><strong>{{ pair.after.published_at|date }}</strong><small>阅读原文 ↗</small></a>
+    </div>
+    {{ merged_doc(pair.wording_paragraphs) }}
+    {{ comparison_rows(
+      pair.wording,
+      pair.before_side_label,
+      pair.after_side_label,
+      '上年同期无此句' if pair.cadence == 'yoy' else '前次无此句',
+      '本年删去此句' if pair.cadence == 'yoy' else '本次删去此句'
+    ) }}
+  </section>
+  {% else %}
+  <p>暂无可对照的声明。</p>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ asset }}policy-comparison.js"></script>
 {% endblock %}
