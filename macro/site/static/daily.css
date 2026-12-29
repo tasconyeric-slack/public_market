@@ -179,3 +179,19 @@
   .desk-kpi .source-line { display: grid; gap: 0; border: 0; padding: 0; align-content: start; }
   .desk-kpi .desk-data-link { align-self: end; }
 }
+
+.calendar-markets {display:none}
+.calendar-enhanced .calendar-markets {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.calendar-markets button {font:inherit;font-size:13px;padding:5px 12px;cursor:pointer;border:1px solid var(--rule);border-radius:4px;color:var(--ink);background:white}
+.calendar-markets button[aria-pressed=true] {color:white;background:var(--accent);border-color:var(--accent)}
+.calendar-coverage {font-size:12px;color:var(--ink-3);margin-left:auto}
+.desk-calendar-chip[data-market=CN] {--market:#96422d}
+.desk-calendar-chip[data-market=US] {--market:#17675a}
+.desk-calendar-chip[data-market=EU] {--market:#2c5297}
+.desk-calendar-chip[data-market=JP] {--market:#885308}
+.desk-calendar-chip b {font-size:11px;color:var(--market);white-space:nowrap}
+.desk-calendar[data-compact] .desk-calendar-chip {gap:5px;flex-wrap:wrap}
+.desk-calendar[data-compact] .desk-calendar-chip span {white-space:normal;overflow-wrap:anywhere}
+.desk-calendar[data-compact] .desk-calendar-readings {font-size:12px}
+.desk-calendar[data-compact] .desk-calendar-readings td {padding-right:4px}
+@media(max-width:480px){.calendar-markets button{padding:6px 9px}}

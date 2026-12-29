@@ -1,0 +1,21 @@
+{% macro number(n, sign=false) -%}
+{{ '—' if n is none else ('%+.1f' if sign and n else '%.1f')|format(n) }}
+{%- endmacro %}
+<div class="macro-matrix">
+  <div class="matrix-key"><span>{{ matrix.periods[0] }} 至 {{ matrix.periods[-1] }}</span>
+    <label><input type="checkbox"> 显示各月较上月变化</label>
+    <span><i class="rise3"></i>较上月上升　<i class="fall3"></i>下降　颜色越深，该行变化越大</span>
+  </div>
+  <div class="matrix-scroll" tabindex="0" role="region" aria-label="六个月宏观指标，左右滑动查看更多月份">
+  <table aria-label="主要宏观指标">
+    <thead><tr><th scope="col">指标</th><th scope="col">口径</th>
+    {% for p in matrix.periods %}<th scope="col">{{ p[-2:]|int }}月</th>{% endfor %}<th scope="col">较上月</th></tr></thead>
+    <tbody>{% for row in matrix.rows %}
+    <tr><th scope="row"><a href="{{ row.url }}">{{ row.label }}</a><small>{{ row.unit }}</small></th><td>{{ row.unit }}</td>
+    {% for c in row.cells %}<td class="{{ c.tone }}" title="{{ c.period }} · 较上月 {{ number(c.delta,true) }}{{ ' 点' if row.unit == '指数' else ' 个百分点' }}"><span class="level">{{ number(c.value) }}</span><span class="delta">{{ number(c.delta,true) }}</span></td>{% endfor %}
+    <td class="release-change">{{ number(row.cells[-1].delta,true) }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  </div>
+  <p class="matrix-note">变化为当月读数减上月读数，末列显示最新变化，百分比指标用百分点，指数用点。— 表示暂无数据。点击指标查看历史序列和来源。</p>
+</div>

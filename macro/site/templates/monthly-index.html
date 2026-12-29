@@ -10,7 +10,7 @@
     <p class="eyebrow">{{ edition.title }}</p>
     <h2><a href="{{ edition.edition_id }}.html">{{ article.title if article else edition.takeaway }}</a></h2>
     {% if article %}<p>{{ article.summary }}</p>{% endif %}
-    <ul>{% for c in edition.change_cards[:4] %}<li>{{ c.name }} · {{ c.latest.reference_period }} · {{ c.number }}</li>{% endfor %}</ul>
+
     <a href="{{ edition.edition_id }}.html">阅读月报 →</a>
   </article>
 {% endfor %}

@@ -1263,6 +1263,14 @@
   white-space: nowrap;
 }
 
+.jp-scenario-matrix .jp-pill {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.55;
+}
+
 .jp-pill--stress {
   color: var(--signal-neg);
   background: var(--signal-neg-wash);

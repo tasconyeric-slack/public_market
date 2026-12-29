@@ -17,11 +17,11 @@
     let filter='全部', limit=initialLimit
     root.innerHTML=`<div class="tdDesk">
       <div class="tdTop"><h1>今日速览</h1></div>
-      <div class="pm-brief"><a href="/">研究精选</a><a href="/cc/zh/japanification.html">房价下行之后，中日走向何处？ →</a><a href="/cc/zh/memo.html">中国名义增长是否正在形成可持续拐点？ →</a></div><div id="market" class="tdHeading"><h2>市场月度指标</h2><small>点击查看月度历史</small></div>
+      <div class="pm-brief"><a href="/research/">研究精选</a><a href="/cc/zh/japanification.html">房价下行之后，中日走向何处？ →</a><a href="/cc/zh/memo.html">中国名义增长是否正在形成可持续拐点？ →</a></div><div id="market" class="tdHeading"><h2>市场月度指标</h2><small>点击查看月度历史</small></div>
       <p class="td-market-note">来源为 FRED。各卡片标注月均值所属月份，红色表示较上月上升，绿色表示下降。</p>
       <div class="tdRibbon">${market.map(quote).join('')}</div>
       <div class="tdCols"><div>
-       <div id="feed" class="tdHeading"><h2>宏观要闻</h2><a href="/cc/zh/news.html">更多要闻 →</a></div>
+       <div id="feed" class="tdHeading"><h2>宏观要闻</h2><small>按近期重要度排序</small><a href="/cc/zh/news.html">更多要闻 →</a></div>
        <div class="tdFilters"></div><div class="tdFeed"></div>
       </div><aside>
        <div id="company" class="tdHeading"><h2>公司跟踪</h2><a href="/companies/">公司研究 →</a></div>
@@ -79,7 +79,7 @@
       }
       if(a.filter){filter=a.filter;limit=initialLimit;renderFeed()}
       if('more' in a){limit+=8;renderFeed()}
-      if(a.market){
+      if(btn.matches('.tdQuote[data-market]')){
         const [label,unit,code,rows]=market[a.market], modal=q('dialog')
         modal.innerHTML=`<form method="dialog"><button aria-label="关闭">×</button></form><h2 id="td-modal-title">${label}</h2><p>月均值 · ${unit} · ${anchor('https://fred.stlouisfed.org/series/'+code,'FRED '+code)}</p><table><thead><tr><th>月份</th><th>数值</th></tr></thead><tbody>${[...rows].reverse().map(([m,v])=>`<tr><td>${m}</td><td>${fmt(v,4)}</td></tr>`).join('')}</tbody></table>`
         modal.showModal();modal.scrollTop=0

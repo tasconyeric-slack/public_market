@@ -35,8 +35,11 @@
 .pm-co a{color:#1d4fa6}
 .pm-co button{border:1px solid #d3d8df;background:white;border-radius:20px;padding:6px 14px;float:right}
 .pm-co small{font:14px var(--pm-mono);color:#646d7b}
-@media(max-width:900px){.pm-inner{gap:20px;padding:0 16px}.pm-links{gap:16px}.pm-tools{gap:2px}.pm-tools span,.pm-tools kbd{display:none}}
-@media(max-width:660px){.pm-inner:not(.pm-sub){height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.pm-links{order:3;width:100%;height:42px;justify-content:space-between;gap:6px;font-size:14px}.pm-sub{height:38px;font-size:13px}.tdHeading{scroll-margin-top:145px}.pm-co{padding:24px 16px}#pm-header .pm-logo{font-size:14px}}
+#pm-header .pm-links [aria-current]{color:var(--ocm-accent)}
+.pm-signature{font-size:12px;margin-right:auto}
+.pm-signature .pm-footer-brand{font-size:16px}
+@media(max-width:1020px){.pm-inner{gap:20px;padding:0 16px}.pm-links{gap:16px}.pm-tools{gap:2px}.pm-tools span,.pm-tools kbd{display:none}}
+@media(max-width:740px){.pm-inner:not(.pm-sub){height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.pm-links{order:3;width:100%;height:42px;justify-content:space-between;gap:6px;font-size:14px}.pm-sub{height:38px;font-size:13px;gap:16px}.pm-links{font-size:clamp(12px,3.65vw,14px)}.tdHeading{scroll-margin-top:145px}.pm-co{padding:24px 16px}#pm-header .pm-logo{font-size:14px}}
 @media print{#pm-header,.pm-footer{display:none!important}}
 #pm-header[data-nav="macro"]{position:sticky;top:0;z-index:35}
 .pm-macro .mm-head{border-bottom:1px solid var(--ocm-border-subtle);padding-bottom:18px}
@@ -60,7 +63,7 @@
 .pm-home{min-height:100vh;display:flex;flex-direction:column}
 .pm-home #workspace{flex:1}
 body:has(#pm-header[data-nav=macro]) main [id]:target{scroll-margin-top:128px}
-@media(max-width:660px){
+@media(max-width:740px){
  .pm-footer-inner{padding:18px 16px;gap:10px 18px}
  .pm-footer nav{gap:8px 16px}
  #thesis-footer-actions{margin-inline-start:0}
@@ -72,3 +75,24 @@ html[data-pm-locale] .site-header{justify-content:flex-end;min-height:0;padding-
 html[data-pm-locale] #value-heading{text-wrap:balance;max-inline-size:16em;line-height:1.25}
 .page-index .evidence-panels .claim a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c2cddd;color:inherit}
 .page-index .evidence-panels .claim a:hover{color:var(--ocm-accent)}
+
+.pm-wx{position:relative}
+#pm-header .pm-wx>button{display:flex;border-radius:50%}
+#pm-header .pm-wx>button:hover{background:#e7f5ee}
+.pm-wx .wx-tip{display:none;position:absolute;right:0;top:100%;width:274px;padding:16px;box-shadow:0 10px 30px #102e2420;background:#fff;border:1px solid #d4e5db;border-radius:12px;color:#42594f;font:13px/1.8 var(--pm-sans);cursor:pointer;z-index:5}
+@media(hover:hover){body:not(:has(#pm-contact[open])) .pm-wx:hover .wx-tip{display:block}}
+.pm-wx .wx-tip b{font-size:16px;color:#133d30}
+#pm-header .wx-tip button{padding:5px 0;color:#146444;font-weight:650}
+#pm-contact{box-sizing:border-box;width:min(414px,94vw);max-height:94dvh;margin:auto;padding:28px 22px 14px;border:0;border-radius:18px;background:#fff;color:#163c31;text-align:center;font:15px/1.65 var(--pm-sans);box-shadow:0 18px 80px #001d1940;overflow:auto}
+#pm-contact::backdrop{background:#0f1929a6}
+#pm-contact h2{font:700 14px/1.6 var(--pm-sans);letter-spacing:.18em;margin:0 0 12px;color:#23664e}
+#pm-contact p{margin:0 auto 5px;max-width:21em;text-wrap:balance}
+#pm-contact small{display:block;color:#53675e;font-size:13px}
+#pm-contact img{display:block;box-sizing:content-box;width:min(220px,58vw,36dvh);height:auto;padding:18px;margin:16px auto 10px;border:1px solid #dae6df;border-radius:14px;-webkit-touch-callout:default}
+#pm-contact button{cursor:pointer;border:none;font:600 14px var(--pm-sans);padding:11px;color:#fff;background:#216648;border-radius:8px}
+#pm-contact .wx-close{position:absolute;top:7px;right:7px;background:transparent;color:#435c51;display:flex}
+#pm-contact .wx-id{display:flex;align-items:center;justify-content:space-between;padding:8px;background:#f0f6f3;border-radius:10px;margin-top:15px}
+#pm-contact strong{flex:1;font:600 18px var(--pm-mono);user-select:all}
+#pm-contact [role=status]{font-size:13px;color:#146444;margin-top:6px;min-height:22px}
+@media(max-width:780px){.pm-inner:not(.pm-sub){gap:4px}.pm-links{gap:8px}}
+@media(max-width:355px){#pm-header .pm-tools button{padding:5px}.pm-inner{padding-inline:10px}}

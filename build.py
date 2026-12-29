@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parent
 APP = ROOT / "app"
 LT = ROOT / "hosted/public"
 ORIGIN = "https://pub.byliyz.com"
-SITE_NAME = "公开市场研究"
+SITE_NAME = "At the Margin"
+TAGLINE_EN = "Research on markets, businesses, and changing expectations."
+TAGLINE_ZH = "研究市场、企业与不断变化的预期。"
 UPSTREAM_REPO = "https://github.com/tasconyeric-slack/CC-Macro-Analysis-OS-public"
 SOCIAL_IMAGE = ORIGIN + "/share.png"
 
@@ -36,7 +38,7 @@ def write(out, name, data):
 
 
 def page_meta(path, title, description):
-    title = html.escape(f"{title} · {SITE_NAME}")
+    title = html.escape(f"{title} · {SITE_NAME}" if title else SITE_NAME)
     description = html.escape(description, quote=True)
     url = ORIGIN + path
     return f"""<title>{title}</title>
@@ -61,8 +63,9 @@ def page_meta(path, title, description):
 def footer(*, workspace=False):
     actions = '<div id="thesis-footer-actions"></div>' if workspace else ""
     return f"""<footer class="pm-footer"><div class="pm-footer-inner">
-<a class="pm-footer-brand" href="/">{SITE_NAME}</a>
-<nav aria-label="站点信息"><a href="/cc/zh/method.html">研究方法</a><a href="https://www.byliyz.com/">关于作者</a></nav>
+<div class="pm-signature"><a class="pm-footer-brand" href="/">{SITE_NAME}</a>
+<div lang="en">{TAGLINE_EN}</div><div>{TAGLINE_ZH}</div></div>
+<nav aria-label="站点信息"><a href="/research/">研究精选</a><a href="/cc/zh/method.html">研究方法</a></nav>
 {actions}</div></footer>"""
 
 
@@ -107,9 +110,9 @@ def assemble(out, cc, revision):
     for anchor in calendar.select("a[href]"):
         anchor["href"] = urljoin("/cc/zh/index.html", anchor["href"])
     routes = {
-        "/": ("研究精选", "汇集中国宏观、中日宏观比较及可检验的投资逻辑。"),
+        "/research/": ("研究精选", "汇集中国宏观、中日宏观比较及可检验的投资逻辑。"),
         "/today/": ("今日速览", "浏览最新要闻、经济日历与注明报告月份的市场指标。"),
-        "/companies/": ("公司研究", "公开市场研究的公司栏目，原创研究待发布。"),
+        "/companies/": ("公司研究", "聚焦商业模式、盈利驱动与估值。"),
     }
     for path, (title, description) in routes.items():
         doc = template.replace("<!-- page-meta -->", page_meta(path, title, description))
@@ -118,7 +121,12 @@ def assemble(out, cc, revision):
             doc = doc.replace('<script defer src="/workspace.js">', assets + '<script defer src="/workspace.js">')
             doc = doc.replace("</body>", f'<template id="pm-calendar-template">{calendar}</template></body>')
         write(out, path.lstrip("/") + "index.html", doc.replace("<!-- shared-footer -->", footer()))
-    pages = ["/", "/today/", "/companies/", "/lt/"]
+    write(out, "index.html", f"""<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
+{page_meta("/", "", TAGLINE_EN + " " + TAGLINE_ZH)}
+<script src="/entry.js"></script>
+<noscript><meta http-equiv="refresh" content="0;url=/cc/zh/index.html"></noscript>
+</head><body><a href="/cc/zh/index.html">中国宏观总览</a></body></html>""")
+    pages = ["/", "/research/", "/today/", "/companies/", "/lt/"]
     redirect(out, "macro/index.html", "/cc/zh/index.html")
     redirect(out, "cc/zh/daily.html", "/today/#calendar")
     for pattern, destination in (("macro-weekly-*.html", "/cc/zh/research.html"),

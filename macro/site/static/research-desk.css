@@ -49,9 +49,6 @@ header.top nav a::after {background:var(--ink)}
 .decision-grid .chartcard {padding:0;border:0}
 .decision-grid .rel {padding-block:8px;margin:0}
 .page-index .overview-developments {display:block}
-.page-index .release-ledger-row {display:grid;grid-template-columns:23% 1fr 35%;gap:16px;align-items:center;padding:12px 0}
-.release-ledger-row .release-ledger-meta {display:grid}
-.release-ledger-row .change-values,.release-ledger-row h3 {margin:0;background:none;border:0;padding:0}
 .page-index .section-heading {margin:32px 0 16px;border-color:var(--line-strong)}
 main :is(.news-fold,.desk-directory,.more-anchors)>summary {cursor:pointer;color:var(--accent);padding:12px 0;font-size:14px}
 .page-data .data-intro {border:0;padding:0}
@@ -121,8 +118,6 @@ main :is(.news-fold,.desk-directory,.more-anchors)>summary {cursor:pointer;color
   .series-book tr>:nth-child(3) {grid-area:3/1}
 }
 @media(max-width:640px){
-  .page-index .release-ledger-row {grid-template-columns:1fr;gap:4px}
-  .release-ledger-row .release-ledger-meta {display:flex}
   .page-index .reader-snapshot,.jp-page .jp-kpi-grid {gap:12px}
   .page-index .reader-indicator {grid-template-columns:1fr;display:flex}
   .page-index .reader-indicator svg.chart {height:40px}

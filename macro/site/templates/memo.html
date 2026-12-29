@@ -32,8 +32,8 @@
   <nav class="memo-links" aria-label="{{ t('nav.memo') }}"><a href="evidence.html">{{ t('nav.evidence') }} ›</a><a href="charts.html">{{ t('nav.charts') }} ›</a></nav>
 </aside>
 </div>
-<section class="memo-refs" aria-labelledby="refs">
-  <h2 id="refs">{{ t('memo.refs_title') }}</h2>
+<details class="memo-refs">
+  <summary id="refs">{{ t('memo.refs_title') }} ({{ memo_refs|length }})</summary>
   <p class="small muted">{{ t('memo.refs_note') }}</p>
   <ol class="refs">
   {% for r in memo_refs %}
@@ -49,6 +49,6 @@
     </li>
   {% endfor %}
   </ol>
-</section>
+</details>
 {% else %}<div class="empty">{{ t('memo.empty') }}</div>{% endif %}
 {% endblock %}

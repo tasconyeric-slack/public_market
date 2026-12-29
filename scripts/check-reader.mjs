@@ -17,7 +17,7 @@ const cc='/cc/zh/'
 const go=async path=>{
  await p.goto('http://localhost'+path)
  await p.waitForSelector('.pm-links')
- assert.deepEqual(await p.locator('.pm-links a').allTextContents(),['研究','今日','公司','投资观点'],path)
+ assert.deepEqual(await p.locator('.pm-links a').allTextContents(),['中国宏观','日本化研究','今日','公司','投资观点'],path)
  assert.equal(await p.locator('.pm-footer').count(),1,path)
  assert.equal(await p.locator('.pm-book').count(),1,path)
  const text=await p.locator('body').innerText()
@@ -26,12 +26,12 @@ const go=async path=>{
 }
 try {
  const pages=readdirSync(dir+cc).filter(n=>n.endsWith('.html')&&n!=='daily.html')
- for(const path of ['/','/companies/','/today/','/lt/',...pages.map(n=>cc+n)]){
+ for(const path of ['/research/','/companies/','/today/','/lt/',...pages.map(n=>cc+n)]){
   await go(path)
   const url='https://pub.byliyz.com'+path
   assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url)
   assert.equal(await p.locator('meta[property="og:url"]').getAttribute('content'),url)
-  assert.equal(await p.locator('meta[property="og:site_name"]').getAttribute('content'),'公开市场研究')
+  assert.equal(await p.locator('meta[property="og:site_name"]').getAttribute('content'),'At the Margin')
   for(const selector of ['meta[property="og:image"]','meta[name="twitter:image"]'])assert.equal(await p.locator(selector).getAttribute('content'),'https://pub.byliyz.com/share.png')
   assert.ok(await p.locator('meta[name=description]').getAttribute('content'))
   await p.setViewportSize({width:390,height:844})
@@ -40,6 +40,11 @@ try {
   await p.setViewportSize({width:1440,height:950})
  }
  await go('/')
+ assert.equal(new URL(p.url()).pathname,cc+'index.html')
+ assert.equal(await p.locator('.pm-links [aria-current]').innerText(),'中国宏观')
+ assert.doesNotMatch(await p.locator('.release-ledger').innerText(),/收到公开数据/)
+ assert.ok(await p.locator('.release-change').count())
+ await go('/research/')
  await p.waitForSelector('.pm-prices svg')
  const summary=(await p.locator('.pm-feature p').last().innerText()).split('。')[0]
  assert.equal(await p.locator('.pm-feature svg').count(),2)
@@ -58,6 +63,12 @@ try {
  for(const name of pages.filter(x=>x.startsWith('macro-monthly-'))){
   await go(cc+name)
   assert.ok(await p.locator('.research-chart svg').count()>=3)
+  assert.equal(await p.locator('.matrix-scroll thead th').nth(-2).innerText(),Number(name.slice(-7,-5))+'月')
+  assert.equal(await p.locator('.matrix-scroll tbody tr:first-child .level:visible').count(),6)
+  await p.locator('.matrix-key input').check()
+  assert.equal(await p.locator('.matrix-scroll tbody tr:first-child .delta:visible').count(),6)
+  assert.equal(await p.locator('.month-sources[open]').count(),0)
+  assert.ok(await p.locator('.month-sources a').count())
  }
  await go(cc+'data.html')
  const counts=(await p.locator('.series-book td:first-child small').allTextContents()).map(x=>parseInt(x))
@@ -67,7 +78,9 @@ try {
  assert.equal(await p.locator('.series-book tbody tr').count(),total)
  await p.locator('#series-toggle input').check()
  assert.equal(await p.locator('.series-book tbody tr:visible').count(),total)
- await go(cc+'japanification.html')
+ await p.locator('.pm-links a',{hasText:'日本化研究'}).click()
+ assert.equal(await p.locator('.pm-links [aria-current]').innerText(),'日本化研究')
+ assert.equal(await p.locator('.pm-sub [aria-current]').innerText(),'总览')
  const codes=await p.locator('#monitor-explorer .jp-code-badge').allTextContents()
  assert.deepEqual(codes,['C01','C02','C03','C04','C05','C06'])
  await p.locator('[data-explorer-target="c05-profit-wages"]').click()
@@ -86,12 +99,30 @@ try {
  const initial=await grid.innerText()
  await p.locator('[data-calendar-prev]').click()
  assert.notEqual(await grid.innerText(),initial)
+ await p.locator('[data-calendar-month]').selectOption('2026-12')
+ const market=code=>p.locator('.calendar-markets [data-market='+code+']')
+ await market('EU').click()
+ assert.equal(await grid.locator('.desk-calendar-chip:not([data-market=EU])').count(),0)
+ await market('US').click()
+ for (const code of ['US','EU']) {
+  await grid.locator('button.desk-calendar-chip[data-market='+code+']').first().click()
+  assert.ok(await p.locator('.desk-calendar-popover .desk-calendar-readings').isVisible())
+  await p.keyboard.press('Escape')
+ }
+ await market('all').click()
+ await p.locator('.tdQuote').first().click()
+ assert.ok(await p.locator('.tdDesk dialog[open]').count())
+ await p.keyboard.press('Escape')
+ assert.ok(await grid.locator('.desk-calendar-chip[data-market=JP]').count())
  assert.match(await go('/lt/'),/投资逻辑工作流示例/)
  await go('/lt/#nvidia-baseline')
  await go('/lt/#nvidia-replay')
  await p.locator('details summary').filter({hasText:'查看研究记录'}).first().click()
  assert.doesNotMatch(await p.locator('body').innerText(),/Owner|falsifier|NVIDIA/)
  await go(cc+'memo.html#sec-09')
+ assert.equal(await p.locator('.memo-refs[open]').count(),0)
+ await p.locator('.memo-refs summary').click()
+ assert.ok(await p.locator('.memo-refs ol').isVisible())
  assert.match(await p.locator('#sec-09').innerText(),/改变/)
  assert.deepEqual(errors,[])
  console.log('通过',pages.length+4,'页',counts,total,codes,summary)

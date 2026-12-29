@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}matrix.css">{% endblock %}
+{% block body %}
+<article class="monthly-reader">
+  <header><nav><a href="research.html">宏观月报</a>
+    {% if edition.previous_edition %}<a href="{{ edition.previous_edition }}.html">‹ 上一期</a>{% endif %}
+    {% if edition.next_edition %}<a href="{{ edition.next_edition }}.html">下一期 ›</a>{% endif %}
+  </nav><h1>{{ edition.title }}</h1>
+  <p>{{ note.lead }}</p></header>
+  {% include "_matrix.html" %}
+  <div class="month-copy">
+    {% for para in note.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  </div>
+  <div class="month-charts">
+    {% for chart in matrix.charts %}
+    <figure class="research-chart" id="{{ chart.mid }}"><figcaption><a href="{{ chart.url }}">{{ chart.label }} · {{ chart.unit }}</a></figcaption>{{ chart.svg }}</figure>
+    {% endfor %}
+  </div>
+  <details class="month-sources"><summary>参考来源</summary>
+    {% for label,url in note.sources %}<a href="{{ url }}">{{ label }} ↗</a>{% endfor %}
+  </details>
+</article>
+{% endblock %}

@@ -1,0 +1,103 @@
+# Each reading is [name, unit, announced, previous comparable period as revised in this release].
+# Keep date-only releases when no official time was verified.
+- at: "2026-11-10T08:30:00-05:00"
+  source: BLS-2026
+  title: 美国 CPI
+  title_en: US CPI
+  period: "2026-10"
+  document: https://www.bls.gov/news.release/archives/cpi_11102026.htm
+  readings: [[CPI 季调环比, "%", 0.4, 0.6]]
+- at: "2026-11-18"
+  source: Eurostat
+  title: 欧元区 HICP 终值
+  title_en: Euro area HICP
+  period: "2026-10"
+  document: https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-18112026-ap
+  readings: [[HICP 同比, "%", 4.0, 3.8]]
+- at: "2026-11-20"
+  source: SBJ
+  title: 日本全国 CPI
+  title_en: Japan national CPI
+  period: "2026-10"
+  document: https://www.stat.go.jp/info/mail/pdf/20261120_no1917.pdf
+  readings: [[CPI 同比, "%", 2.3, 2.1]]
+- at: "2026-12-04T08:30:00-05:00"
+  source: BLS-2026
+  title: 美国非农就业
+  title_en: US employment
+  period: "2026-11"
+  document: https://www.bls.gov/news.release/archives/empsit_12042026.htm
+  readings: [[非农就业月增, 万人, -0.6, 14.4]]
+- at: "2026-12-07"
+  source: Eurostat
+  title: 欧元区 GDP
+  title_en: Euro area GDP
+  period: "2026Q3"
+  document: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap
+  readings: [[实际 GDP 季调环比, "%", 0.4, 0.7]]
+- at: "2026-12-09T14:00:00-05:00"
+  source: FED
+  title: 美联储利率决议
+  title_en: FOMC decision
+  document: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+  readings: [[目标区间下限, "%", 4.0, 3.75], [目标区间上限, "%", 4.25, 4.0]]
+- at: "2026-12-10T08:30:00-05:00"
+  source: BLS-2026
+  title: 美国 CPI
+  title_en: US CPI
+  period: "2026-11"
+  document: https://www.bls.gov/news.release/archives/cpi_12102026.htm
+  readings: [[CPI 季调环比, "%", -0.1, 0.4], [核心 CPI 季调环比, "%", 0.2, 0.3]]
+- at: "2026-12-15T08:30:00-05:00"
+  source: BLS-2026
+  title: 美国 PPI
+  title_en: US PPI
+  period: "2026-11"
+  document: https://www.bls.gov/news.release/archives/ppi_12152026.htm
+  readings: [[最终需求 PPI 季调环比, "%", -0.1, 0.1]]
+- at: "2026-12-17"
+  source: Eurostat
+  title: 欧元区 HICP 终值
+  title_en: Euro area HICP
+  period: "2026-11"
+  document: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap
+  readings: [[HICP 同比, "%", 3.7, 4.0]]
+- at: "2026-12-17"
+  source: ECB
+  title: 欧洲央行利率决议
+  title_en: ECB policy decision
+  document: https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html
+  readings: [[存款便利利率, "%", 2.75, 2.50], [主要再融资利率, "%", 2.90, 2.65]]
+- at: "2026-12-18"
+  source: SBJ
+  title: 日本全国 CPI
+  title_en: Japan national CPI
+  period: "2026-11"
+  document: https://www.stat.go.jp/info/mail/pdf/20261218_no1925.pdf#page=1
+  readings: [[CPI 同比, "%", 2.5, 2.3], [剔除生鲜食品同比, "%", 2.6, 2.2]]
+- at: "2026-12-18"
+  source: BOJ
+  title: 日本央行利率决议
+  title_en: Bank of Japan policy decision
+  document: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf
+  readings: [[隔夜拆借目标利率, "%", 1.50, 1.25]]
+- at: "2026-12-23T08:30:00-05:00"
+  source: BEA-2026
+  title: 美国 GDP（三次估计）
+  title_en: US GDP (third estimate)
+  period: "2026Q3"
+  document: https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd
+  readings: [[实际 GDP 季环比年率, "%", 4.3, 2.2]]
+- at: "2026-12-23T08:30:00-05:00"
+  source: BEA-2026
+  title: 美国 PCE 物价指数
+  title_en: US PCE prices
+  period: "2026-11"
+  document: https://bea.gov/news/2026/personal-income-and-outlays-november-2026
+  readings: [[PCE 环比, "%", 0.1, 0.3], [核心 PCE 环比, "%", 0.2, 0.3]]
+- at: "2027-01-06"
+  source: Eurostat
+  title: 欧元区 HICP 初值
+  title_en: Euro area flash HICP
+  period: "2026-12"
+  schedule: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap

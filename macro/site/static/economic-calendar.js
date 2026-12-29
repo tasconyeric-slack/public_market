@@ -24,10 +24,19 @@ window.initMacroCalendar = root => {
     }));
     input.value = month;
   }
-  const days = {};
-  for (const event of events) (days[event.date] ||= []).push(event);
-  // Timed events first, in Beijing order; date-only items close the day.
-  for (const day of Object.values(days)) day.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+  const markets = root.querySelector('.calendar-markets');
+  const active = new Set();
+  function groupedDays() {
+    const groups = {};
+    for (const event of events) {
+      if (active.size && !active.has(event.node.dataset.market)) continue;
+      (groups[event.date] ||= []).push(event);
+    }
+    // Timed events first, in Beijing order; date-only items close the day.
+    for (const day of Object.values(groups)) day.sort((a,b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+    return groups;
+  }
+  let days = groupedDays();
   const upcoming = events.map(event => event.date).filter(date => date >= today).sort();
   let selected = days[today] ? today : (upcoming.find(date => date.slice(0, 7) === today.slice(0, 7)) || today);
   const statusText = {elapsed: language === 'zh' ? '排期已过' : 'Scheduled date passed', released: language === 'zh' ? '已发布' : 'Released', upcoming: language === 'zh' ? '即将发布' : 'Upcoming'};
@@ -37,17 +46,24 @@ window.initMacroCalendar = root => {
     const button = document.createElement(tag);
     button.className = 'desk-calendar-chip';
     button.dataset.status = event.status;
+    button.dataset.market = event.node.dataset.market;
     if (tag === 'button') button.type = 'button';
     const dot = document.createElement('i');
     dot.setAttribute('aria-hidden', 'true');
     button.append(dot);
-    if (event.time && !root.hasAttribute('data-compact')) {
+    if (markets) {
+      const country = document.createElement('b');
+      country.textContent = {CN:'中国',US:'美国',EU:'欧洲',JP:'日本'}[button.dataset.market];
+      button.append(country);
+    }
+    if (event.time) {
       const time = document.createElement('time');
       time.textContent = event.time;
       button.append(time);
     }
     const label = document.createElement('span');
     label.textContent = name.dataset.short || name.textContent.trim();
+    if (markets) label.textContent = label.textContent.replace(/^(美国|日本|欧洲)/, '').trim();
     if (name.lang) label.lang = name.lang;
     button.append(label);
     button.title = name.textContent.trim();
@@ -155,9 +171,13 @@ window.initMacroCalendar = root => {
     const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
     const offset = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
     grid.replaceChildren();
-    if (!selected.startsWith(input.value)) {
-      const first = events.find(event => event.date.startsWith(input.value));
-      selected = first ? first.date : input.value + '-01';
+    const monthRecords = Object.keys(days).filter(date => date.startsWith(input.value) && days[date].length).sort();
+    if (markets) {
+      const n = monthRecords.reduce((total, date) => total + days[date].length, 0);
+      markets.querySelector('.calendar-coverage').textContent = n ? n + ' 项' : '本月暂无收录';
+    }
+    if (!selected.startsWith(input.value) || !days[selected]?.length) {
+      selected = monthRecords.find(date => date >= today) || monthRecords[0] || input.value + '-01';
     }
     function spacerCell() {
       const spacer = document.createElement('div');
@@ -201,6 +221,22 @@ window.initMacroCalendar = root => {
     for (let i = 0; i < trailing; i++) spacerCell();
     showAgenda();
   }
+
+  markets?.addEventListener('click', e => {
+    const key = e.target.closest('button')?.dataset.market;
+    if (!key) return;
+    if (key === 'all') active.clear();
+    else if (active.has(key)) active.delete(key);
+    else active.add(key);
+    const buttons = markets.querySelectorAll('button');
+    if (active.size === buttons.length - 1) active.clear();
+    for (const button of buttons) {
+      const code = button.dataset.market;
+      button.setAttribute('aria-pressed', String(code === 'all' ? !active.size : active.has(code)));
+    }
+    days = groupedDays();
+    render();
+  });
 
   function changeMonth(delta) {
     const m = input.value.match(/^(\d{4})-(\d{2})$/);

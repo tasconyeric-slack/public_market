@@ -55,6 +55,8 @@ from cnmacro.review import reviews as load_reviews  # noqa: E402
 from views import View, pick, validate_policy_events  # noqa: E402
 from portal import CATEGORY_METRICS, portal_context  # noqa: E402
 from news_feed import news_context, edition_context, archive_context, edition_days, archive_months
+from monthly_matrix import matrix
+from monthly_notes import NOTES
 from daily import build_desk, desk_context, write_desk  # noqa: E402
 from data_portal import build_data_portal, data_context, public_history, write_data_assets  # noqa: E402
 from research_editions import build_editions, edition_context as research_context, load_monthly_reports, write_editions
@@ -551,6 +553,7 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
         ctx["macro_news"] = news_context(model, loc)
         if stem == "index":
             if EMBEDDED:
+                ctx["matrix"] = matrix(model)
                 ctx["prices_now"] = model["prices_now"]
                 ctx["series"] = model["data_portal"]["series"]
             by_metric = {ch["m"].metric_id: ch for ch in model["charts"]}
@@ -611,14 +614,14 @@ def meta(v: View, stem: str) -> dict:
     title = t("site.title") if stem == "index" else f"{t(title_key)} · {t('site.title')}"
     if EMBEDDED:
         label = {"index": "中国宏观总览", "research": "中国宏观月报", "policy": "政策对比"}.get(stem)
-        title = f"{label or t(title_key)} · 公开市场研究"
+        title = f"{label or t(title_key)} · At the Margin"
     return {
         "title": title, "description": t("research.description") if key_stem == "research" else t(f"page.{key_stem}.description"), "canonical": page_url(loc, stem),
         "alternates": [] if EMBEDDED else [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES] + [("x-default", f"{SITE_URL}/")],
         "og_image": os.environ.get("CC_MACRO_SHARE_IMAGE", f"{SITE_URL}/static/og-{loc}.png"),
-        "og_image_alt": "公开市场研究" if EMBEDDED else t("site.og_alt"),
+        "og_image_alt": "At the Margin" if EMBEDDED else t("site.og_alt"),
         "og_locale": L.OG_LOCALE[loc], "og_alternate": [] if EMBEDDED else [L.OG_LOCALE[x] for x in L.LOCALES if x != loc],
-        "site_name": "公开市场研究" if EMBEDDED else t("site.name"),
+        "site_name": "At the Margin" if EMBEDDED else t("site.name"),
     }
 
 
@@ -704,14 +707,26 @@ def render_site(model: dict, out: Path) -> dict:
             ctx = context(model, v, "research", env_md)
             ctx["page"] = stem
             ctx["edition"] = research_context(edition, v)
-            ctx["meta"] = {**meta(v, "research"), "title": ctx["edition"]["title"] + (" · 公开市场研究" if EMBEDDED else " · CC Macro"),
+            ctx["meta"] = {**meta(v, "research"), "title": ctx["edition"]["title"] + (" · At the Margin" if EMBEDDED else " · CC Macro"),
                            "canonical": page_url(loc, stem),
                            "alternates": [] if EMBEDDED else [(L.HREFLANG[l], page_url(l, stem)) for l in L.LOCALES]}
             ctx["asset"] = "../static/"
             ctx["lang_base"] = {l: f"../{l}/{stem}.html" for l in L.LOCALES}
             ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == "research") for s in PRIMARY_PAGES]
             ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "daily", "policy", "evidence", "updates", "method"]]
-            (out / loc / page_file(stem)).write_text(env.get_template("research-edition.html").render(**ctx), encoding="utf-8")
+            template = "research-edition.html"
+            if EMBEDDED and edition["edition_type"] == "monthly":
+                period = str(edition["period_end"])[:7]
+                report = next((r for r in model["monthly_reports"] if r["stem"] == stem), None)
+                ctx["note"] = NOTES.get(period) or {
+                    "lead": report["summary"] if report else ctx["edition"]["takeaway"],
+                    "paragraphs": [p for section in report["sections"] for p in section["paragraphs"]] if report else [],
+                    "sources": [(link["label"], link["url"]) for section in report["sections"] for link in section["links"]] if report else [],
+                }
+                ctx["matrix"] = matrix(model, period)
+                ctx["meta"]["description"] = ctx["note"]["lead"]
+                template = "reader-month.html"
+            (out / loc / page_file(stem)).write_text(env.get_template(template).render(**ctx), encoding="utf-8")
         if EMBEDDED:
             ctx = context(model, v, "research", env_md)
             for report in model["monthly_reports"]:

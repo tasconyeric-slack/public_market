@@ -186,18 +186,31 @@ def international_calendar(clock):
     schedule = yaml.safe_load(INTERNATIONAL_CALENDAR.read_text("utf8"))
     now = _beijing_ts(clock)
     events = []
-    for index, row in enumerate(schedule["releases"]):
+    # The deployment refresh replaces the upstream schedule. Keep reviewed readings
+    # separately, matching both the release date and release name (GDP and PCE can coincide).
+    additions = yaml.safe_load((ROOT / "data/dictionary/international_readings.yaml").read_text("utf8"))
+    records = {(r["at"][:10], r["title"]): r for r in schedule["releases"]}
+    for extra in additions:
+        key = extra["at"][:10], extra["title"]
+        records[key] = {**records.get(key, {}), **extra}
+    for index, row in enumerate(records.values()):
         at = row["at"]
         stamp = _beijing_ts(at)
         date_only = "T" not in at
         elapsed = stamp.date() < now.date() if date_only else stamp <= now
-        status = "released" if row.get("document") else "elapsed" if elapsed else "scheduled"
+        document = row.get("document") if elapsed else None
+        status = "released" if document else "elapsed" if elapsed else "scheduled"
+        source = row["source"].split("-")[0]
+        market = row.get("market") or {"BOJ": "JP", "BLS": "US", "BEA": "US", "FED": "US",
+                                       "ECB": "EU", "Eurostat": "EU", "SBJ": "JP"}.get(source, "other")
         events.append({
             "kind": "international", "source": row["source"], "kinds": [], "metrics": [],
             "release": at, "date": stamp.date().isoformat(), "time": "" if date_only else stamp.strftime("%H:%M"),
             "period": row.get("period"), "status": status, "anchor": f"cal-international-{index + 1}",
             "title_zh": row["title"], "title_en": row["title_en"],
-            "url": row.get("document") or schedule["sources"][row["source"]], "coverage": [], "hypotheses": [],
+            "market": market, "readings": row.get("readings", []) if document else [],
+            "url": document or row.get("schedule") or schedule["sources"].get(row["source"]) or row["document"],
+            "coverage": [], "hypotheses": [],
         })
     return events
 

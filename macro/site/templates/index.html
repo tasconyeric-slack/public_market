@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
-{% block head %}<link rel="stylesheet" href="{{ asset }}overview.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}overview.css"><link rel="stylesheet" href="{{ asset }}matrix.css">{% endblock %}
 {% block body %}
 {% if not embedded %}<div class="overview-meta-bar" id="front-title">
   <div><strong>{{ t('portal.research_portal') }}</strong> · {{ t('portal.public_sources') }}</div>
@@ -120,20 +120,8 @@
   <div class="section-heading"><span class="section-number">03</span><div><h2 id="recent-changes">{{ t('portal.changed') }}</h2></div></div>
   <div class="overview-developments">
     <div>
-      <header class="news-heading"><h2>{{ t('desk.releases_title') }}</h2><a class="mr-btn mr-btn--tertiary" href="/today/#calendar">宏观日历 ›</a></header>
-      <div class="release-ledger">
-      {% for release in desk.releases[:4] %}
-        <article class="release-ledger-row">
-          <div class="release-ledger-meta"><span>{{ release.published_at|date if release.published_at else '' }}</span><a href="{{ release.canonical_url }}">{{ release.publisher_name }}</a></div>
-          <h3><a href="{{ release.canonical_url }}">{{ release.title }}</a></h3>
-          {% if release['values'] %}<dl class="change-values">
-          {% for value in release['values'][:2] %}
-            <div><dt><a href="data-{{ metrics[value.metric_id].category }}.html#metric-{{ value.metric_id }}">{{ value.name }}</a></dt><dd>{{ '%.1f'|format(value.value) }}<small>{{ value.unit_label }}</small></dd></div>
-          {% endfor %}
-          </dl>{% endif %}
-        </article>
-      {% endfor %}
-      </div>
+      <header class="news-heading"><h2>主要经济指标</h2><a class="mr-btn mr-btn--tertiary" href="/today/#calendar">宏观日历 ›</a></header>
+      <div class="release-ledger">{% include "_matrix.html" %}</div>
     </div>
     <details class="news-fold"><summary>{{ t('nav.news') }}</summary>{% include "news-feed.html" %}</details>
   </div>

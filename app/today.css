@@ -15,6 +15,9 @@
 .tdRibbon .tdQuote{padding:14px 20px;font-size:14px;text-align:left;font-weight:600}
 .tdQuote+.tdQuote{border-left:1px solid var(--ocm-border-subtle)}
 .tdQuote>div{margin:3px 0}
+.tdQuote>span small{flex:none;white-space:nowrap}
+#feed small{margin-right:auto;font-style:italic}
+#feed{flex-wrap:wrap}
 .tdQuote b{font:700 20px/26px var(--pm-serif)}
 .tdQuote svg{width:44%;max-width:112px}
 .tdQuote:hover,.tdFilters button:hover,.tdFeed [data-more]{background:var(--ocm-surface-soft)}
