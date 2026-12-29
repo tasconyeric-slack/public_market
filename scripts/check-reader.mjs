@@ -124,7 +124,7 @@ try {
  assert.ok(await p.locator('[data-explorer-pane="c05-profit-wages"] svg').first().isVisible())
  await go(cc+'policy.html')
  const policyIds=await p.locator('.wording-comparison[data-comparison-id]').evaluateAll(els=>els.map(el=>el.dataset.comparisonId))
- assert.deepEqual(policyIds,['pboc-mpc-2026q3-to-q4','pboc-mpc-2026q2-to-q3','politburo-2025-07-to-2026-07','cewc-2025-to-2026'])
+ assert.deepEqual(policyIds,['pboc-mpc-2026q3-to-q4','pboc-mpc-2026q2-to-q3','politburo-2025-12-to-2026-12','politburo-2025-07-to-2026-07','cewc-2025-to-2026'])
  assert.equal(await p.locator('.wording-comparison:visible').count(),1)
  assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q3-to-q4')
  assert.deepEqual(await p.locator('[data-series-tab]').allTextContents(),['央行货币政策例会','中央政治局会议','中央经济工作会议'])
@@ -152,20 +152,21 @@ try {
     const beforeTxt=cells[0].querySelector('.wording-empty')?'':cells[0].textContent
     const afterTxt=cells[1].querySelector('.wording-empty')?'':cells[1].textContent
     const noDel=sents[idx].cloneNode(true)
-    noDel.querySelectorAll('del').forEach(node=>node.remove())
+    noDel.querySelectorAll('del,.wording-moved-tag').forEach(node=>node.remove())
     const noIns=sents[idx].cloneNode(true)
-    noIns.querySelectorAll('ins').forEach(node=>node.remove())
+    noIns.querySelectorAll('ins,.wording-moved-tag').forEach(node=>node.remove())
     return noDel.textContent===afterTxt&&normPunct(noIns.textContent)===normPunct(beforeTxt)
    })
   }),cid+' merged text invariant')
  }
- // Verify switching, mode/filter persistence, and layout across 390, 821, 905, 1440px.
+ // Verify switching via tabs + dropdown select, mode/filter persistence, and layout across 390, 821, 905, 1440px.
  const selectComparison=async cid=>{
   if(cid.startsWith('pboc-mpc')){
    await p.locator('[data-series-tab="pboc-mpc"]').click()
-   await p.locator('[data-comparison-trigger="'+cid+'"]').click()
+   await p.locator('select[data-period-select="pboc-mpc"]').selectOption(cid)
   }else if(cid.startsWith('politburo')){
    await p.locator('[data-series-tab="politburo"]').click()
+   await p.locator('select[data-period-select="politburo"]').selectOption(cid)
   }else{
    await p.locator('[data-series-tab="cewc"]').click()
   }
@@ -202,19 +203,20 @@ try {
    }
   }
  }
- // Verify reading mode & filter state persist across group switches.
+ // Verify reading mode & filter state persist across group switches, plus dropdown & back/forward history.
  await p.setViewportSize({width:1440,height:950})
  await selectComparison('pboc-mpc-2026q3-to-q4')
  await p.locator('section#pboc-mpc-2026q3-to-q4').getByRole('radio',{name:'分栏对照'}).check()
  await p.locator('section#pboc-mpc-2026q3-to-q4').getByRole('checkbox',{name:'只看政策变化'}).uncheck()
- await selectComparison('politburo-2025-07-to-2026-07')
- assert.ok(await p.locator('section#politburo-2025-07-to-2026-07 .wording-modes input[value="split"]').isChecked())
- assert.ok(!(await p.locator('section#politburo-2025-07-to-2026-07 .wording-filter input').isChecked()))
+ await p.locator('[data-series-tab="cewc"]').click()
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'cewc-2025-to-2026')
+ assert.ok(await p.locator('section#cewc-2025-to-2026 .wording-modes input[value="split"]').isChecked())
+ assert.ok(!(await p.locator('section#cewc-2025-to-2026 .wording-filter input').isChecked()))
  // Verify browser back/forward history navigation.
  await p.goBack()
  assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q3-to-q4')
  await p.goForward()
- assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'politburo-2025-07-to-2026-07')
+ assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'cewc-2025-to-2026')
  // Verify direct share links, legacy anchor, query param, and invalid parameter fallback.
  await go(cc+'policy.html#pboc-mpc-2026q2-to-q3')
  assert.equal(await p.locator('.wording-comparison:visible').getAttribute('id'),'pboc-mpc-2026q2-to-q3')

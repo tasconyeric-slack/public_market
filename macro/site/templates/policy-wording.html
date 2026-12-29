@@ -15,7 +15,8 @@
   {% for para in paragraphs %}
   <p class="wording-para">
     {%- for row in para -%}
-    <span class="wording-sent{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
+    <span class="wording-sent{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}{% if row.moved %} wording-moved{% endif %}">
+      {%- if row.moved -%}<span class="wording-moved-tag" aria-label="位置调整后对照">调序</span>{%- endif -%}
       {%- for text, kind in row.merged -%}
         {%- if kind == 'del' -%}<del>{{ text }}</del>
         {%- elif kind == 'ins' -%}<ins>{{ text }}</ins>
@@ -30,9 +31,9 @@
 {% macro comparison_rows(rows, before_side, after_side, before_empty, after_empty) %}
 <div class="wording-split-view">
   {% for row in rows %}
-  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}">
+  <div class="wording-row{% if not row.changed %} wording-unchanged{% endif %}{% if row.procedural %} wording-procedural{% endif %}{% if row.moved %} wording-moved{% endif %}">
     <div class="wording-cell">
-      <span class="wording-side-label">{{ before_side }}</span>
+      <span class="wording-side-label">{{ before_side }}{% if row.moved %}（调序）{% endif %}</span>
       <p>{{ wording(row.before, 'del', before_empty) }}</p>
     </div>
     <div class="wording-cell">
@@ -75,12 +76,14 @@
       {% for grp in series_groups %}
       <div class="policy-period-group" data-series-periods="{{ grp.series }}"{% if not loop.first %} hidden{% endif %}>
         {% if grp['items'] | length > 1 %}
-          {% for item in grp['items'] %}
-          <button type="button"
-                  class="policy-period-btn"
-                  data-comparison-trigger="{{ item.comparison_id }}"
-                  aria-pressed="{{ 'true' if item.comparison_id == default_id else 'false' }}">{{ item.period_label }}</button>
-          {% endfor %}
+          <label class="policy-period-select-wrap">
+            <span class="visually-hidden">选择{{ grp.label }}比较期间</span>
+            <select class="policy-period-select" data-period-select="{{ grp.series }}" aria-label="{{ grp.label }}比较期间">
+              {% for item in grp['items'] %}
+              <option value="{{ item.comparison_id }}"{% if item.comparison_id == default_id %} selected{% endif %}>{{ item.period_label }}</option>
+              {% endfor %}
+            </select>
+          </label>
         {% else %}
           <span class="policy-period-static" data-comparison-static="{{ grp['items'][0].comparison_id }}">{{ grp['items'][0].period_label }}</span>
         {% endif %}

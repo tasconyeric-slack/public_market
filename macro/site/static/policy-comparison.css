@@ -83,7 +83,7 @@
   font-weight: 600;
 }
 .policy-tab:focus-visible,
-.policy-period-btn:focus-visible,
+.policy-period-select:focus-visible,
 .policy-copy-link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -102,30 +102,49 @@
   gap: .4rem;
 }
 .policy-period-group[hidden] { display: none; }
-.policy-period-btn {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2, var(--ink));
-  font: inherit;
-  font-size: .84rem;
-  line-height: 1.35;
-  padding: .3rem .72rem;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
+.policy-period-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
-.policy-period-btn:hover { border-color: var(--accent); color: var(--accent); }
-.policy-period-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+.policy-period-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--accent);
+  background-color: var(--accent-wash);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%231e4a61' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .65rem center;
   color: var(--accent-strong, var(--accent));
+  font: inherit;
+  font-size: .85rem;
   font-weight: 600;
+  line-height: 1.4;
+  padding: .34rem 2rem .34rem .8rem;
+  border-radius: 7px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.policy-period-select:hover {
+  border-color: var(--accent-strong, var(--ink));
+  background-color: var(--surface);
 }
 .policy-period-static {
   font-size: .85rem;
   color: var(--muted);
   padding: .25rem .1rem;
+}
+.wording-moved-tag {
+  display: inline-block;
+  font-size: .72rem;
+  line-height: 1.35;
+  padding: .06rem .34rem;
+  margin-inline-end: .28rem;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  vertical-align: .08em;
 }
 .policy-noscript-nav {
   display: flex;
@@ -240,7 +259,9 @@
   .policy-series-tabs { width: 100%; justify-content: space-between; }
   .policy-tab { flex: 1 1 0; text-align: center; padding: .36rem .3rem; font-size: .78rem; }
   .policy-period-bar { margin-left: 0; width: 100%; }
-  .policy-period-btn { font-size: .8rem; padding: .28rem .6rem; }
+  .policy-period-group { width: 100%; }
+  .policy-period-select-wrap { width: 100%; }
+  .policy-period-select { width: 100%; font-size: .82rem; padding: .34rem 1.9rem .34rem .7rem; }
   .policy-period-static { font-size: .8rem; }
   main .wording-intro h2 { font: 600 clamp(15px,4.6vw,19px)/1.5 var(--font-body); }
   .wording-summary { font-size: .88rem; line-height: 1.65; margin-bottom: 1rem; }

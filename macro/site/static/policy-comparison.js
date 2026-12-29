@@ -9,7 +9,7 @@
   const byId = new Map(sections.map((el) => [el.dataset.comparisonId, el]));
   const tabs = [...switcher.querySelectorAll('[data-series-tab]')];
   const periodGroups = [...switcher.querySelectorAll('[data-series-periods]')];
-  const periodBtns = [...switcher.querySelectorAll('[data-comparison-trigger]')];
+  const periodSelects = [...switcher.querySelectorAll('[data-period-select]')];
   const defaultId = root.dataset.defaultComparison || sections[0].dataset.comparisonId;
 
   // Remember the most recently selected comparison per series so switching tabs feels natural.
@@ -71,9 +71,10 @@
       grp.hidden = grp.dataset.seriesPeriods !== series;
     }
 
-    for (const btn of periodBtns) {
-      const pressed = btn.dataset.comparisonTrigger === targetId;
-      btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    for (const sel of periodSelects) {
+      if (sel.dataset.periodSelect === series && sel.value !== targetId) {
+        sel.value = targetId;
+      }
     }
 
     const url = new URL(window.location.href);
@@ -90,12 +91,19 @@
 
   // Keep mode & filter state synchronized when user changes controls in the active section.
   root.addEventListener('change', (ev) => {
-    const input = ev.target;
-    if (!(input instanceof HTMLInputElement)) return;
-    if (input.type === 'radio' && input.closest('.wording-modes')) {
-      currentMode = input.value === 'split' ? 'split' : 'merged';
-    } else if (input.type === 'checkbox' && input.closest('.wording-filter')) {
-      currentOnlyChanges = input.checked;
+    const target = ev.target;
+    if (target instanceof HTMLSelectElement && target.matches('[data-period-select]')) {
+      const nextId = target.value;
+      if (nextId && nextId !== activeId) {
+        activate(nextId, { push: true });
+      }
+      return;
+    }
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.type === 'radio' && target.closest('.wording-modes')) {
+      currentMode = target.value === 'split' ? 'split' : 'merged';
+    } else if (target.type === 'checkbox' && target.closest('.wording-filter')) {
+      currentOnlyChanges = target.checked;
     }
   });
 
@@ -119,16 +127,6 @@
         ev.preventDefault();
         tabs[next].focus();
         tabs[next].click();
-      }
-    });
-  }
-
-  // Period button clicks.
-  for (const btn of periodBtns) {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.comparisonTrigger;
-      if (targetId && targetId !== activeId) {
-        activate(targetId, { push: true });
       }
     });
   }
